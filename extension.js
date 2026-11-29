@@ -41,10 +41,10 @@ function activate(context) {
         customCssImports = [];
     }
 
-    // Add the new CSS import if it's not already in the array
-    if (!customCssImports.includes(cssPath) && !customCssImports.includes(jsPath)) {
-        customCssImports.filter(e => !e.includes('gental'));
-        
+    // Add our imports if either is missing, replacing entries from older Smooth UI versions.
+    if (!customCssImports.includes(cssPath) || !customCssImports.includes(jsPath)) {
+        customCssImports = customCssImports.filter(e => !e.includes('gental.smoothui'));
+
         customCssImports.push(cssPath);
         customCssImports.push(jsPath);
 
@@ -55,8 +55,6 @@ function activate(context) {
             }, (error) => {
                 vscode.window.showErrorMessage(`Failed to update settings: ${error.message}`);
             });
-
-        config.update('breadcrumbs.enabled', false, vscode.ConfigurationTarget.Global);
     }
 }
 

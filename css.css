@@ -1,8 +1,22 @@
-/* @import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap'); */
-@import url('https://fonts.cdnfonts.com/css/cascadia-code');
+/*
+ * Smooth UI, adjusted for Atelier Black.
+ * Shapes, blur and motion only. Every color comes from the active theme
+ * through VS Code's --vscode-* variables, so nothing here repaints the chrome.
+ */
 
-:root {
-    --back: rgba(var(--vscode-editor-background), 0.1);
+
+/* UI font: the macOS system font (San Francisco), same stack VS Code uses on Mac. */
+.monaco-workbench,
+.monaco-workbench .quick-input-widget,
+.monaco-workbench .quick-input-filter .monaco-inputbox input {
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+/* Remove the "+" new tab button. In single-tab mode VS Code forgets to hide
+   it when its menu is empty, so it lingers next to the breadcrumbs. */
+.monaco-workbench .tabs-bar-add-tab {
+    display: none !important;
 }
 
 
@@ -18,15 +32,7 @@
 }
 
 
-/* Add animations */
-.split-view-container {
-    background-color: var(--vscode-editor-background);
-}
-
-.split-view-view {
-    transition: left .5s, width .5s !important;
-}
-
+/* Animations */
 .monaco-list-row {
     transition: top .2s;
 }
@@ -37,81 +43,47 @@
 }
 
 
-/* Change font. */
-.windows {
-    font-family: "Cascadia Code" !important;
-    font-weight: 500 !important;
-}
-
-.monaco-workbench .part.titlebar {
-    font-family: 'Cascadia Code';
-}
-
-
 /* Code canvas top shadow */
 .monaco-editor .scroll-decoration {
     box-shadow: 0px 0px 11px 10px var(--vscode-editor-background) !important;
     top: -8px !important;
 }
 
-/* Code highlight */
+/* Code highlight: rounded, colors from the theme. */
 .cdr.selectionHighlight,
 .cdr.wordHighlight,
+.cdr.wordHighlightStrong,
 .bracket-highlighting-0,
 .cdr.hoverHighlight {
     border-radius: 5px !important;
     height: 95% !important;
 }
 
-.cdr.wordHighlightStrong {
-    border-radius: 6px;
-    background-color: #edd37e26;
+/* Floating widgets: rounded and blurred, on the theme's warm elevation greys. */
+.editor-widget.suggest-widget.visible {
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) 92%, transparent) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 10px !important;
 }
 
-/* Code suggestions. */
 .suggest-details {
-    background-color: var(--back) !important;
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) 92%, transparent) !important;
     backdrop-filter: blur(10px);
     margin-left: 8px !important;
     border-radius: 10px !important;
     padding: 4px !important;
-}
-
-.editor-widget.suggest-widget.visible {
-    background-color: var(--back) !important;
-    backdrop-filter: blur(10px);
-    border-radius: 10px !important;
 }
 
 .editor-widget.parameter-hints-widget.visible {
-    background-color: var(--back) !important;
+    background-color: color-mix(in srgb, var(--vscode-editorWidget-background) 92%, transparent) !important;
     backdrop-filter: blur(10px);
     border-radius: 10px !important;
     padding: 4px !important;
 }
 
-/* Fix some theme variables. */
-* {
-    --vscode-focusBorder: #ffffff00;
-    --vscode-editorHoverWidget-border: transparent;
-}
-
-/* Tabs. */
-.tab-border-top-container,
-.tab-border-bottom-container {
-    display: none !important;
-}
-
+/* Tabs: keep the theme's grey underline for the active tab. */
 .tab {
-    border-radius: 6px !important;
-    border: 1px solid transparent;
     margin-left: 8px !important;
-}
-
-.tab.selected {
-    border-radius: 6px !important;
-    background-color: #ffba970d !important;
-    border: 1px solid #b3b3b30d !important;
 }
 
 .tabs-container {
@@ -125,15 +97,11 @@
 
 /* Tooltip box style */
 .monaco-hover {
-    box-shadow: 0px 8px 32px rgba(0, 0, 0, .45) !important;
+    box-shadow: 0px 8px 32px var(--vscode-widget-shadow) !important;
     backdrop-filter: blur(16px) !important;
     border-radius: 8px !important;
     margin-bottom: 8px !important;
-    background-color: var(--back) !important;
-}
-
-.monaco-editor .monaco-resizable-hover > .monaco-hover {
-    border: 1px solid #ffffff0d;
+    background-color: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 92%, transparent) !important;
 }
 
 .monaco-resizable-hover {
@@ -145,28 +113,24 @@
     background: transparent !important;
 }
 
-/* Hide file explorer action buttons */
+/* Hide sidebar title action buttons */
 .monaco-workbench .part.sidebar .title-actions .actions-container {
     display: none;
 }
 
-/* Center Sidebar title. */
-.composite.title > .title-label {
-    width: 100% !important;
-    padding-left: 0px !important;
-    text-align: center !important;
-}
-
-/* Slim sliders. */
-.slider {
+/* Slim scrollbars, colors from the theme. */
+.monaco-scrollable-element > .scrollbar.vertical > .slider {
     width: 2px !important;
     right: 1px !important;
     left: auto !important;
     border-radius: 50px !important;
 }
 
-.slider.active {
-    background-color: rgba(255, 255, 255, 0.486) !important;
+.monaco-scrollable-element > .scrollbar.horizontal > .slider {
+    height: 2px !important;
+    bottom: 1px !important;
+    top: auto !important;
+    border-radius: 50px !important;
 }
 
 /* More rounded notifications. */
@@ -174,33 +138,24 @@
     border-radius: 10px !important;
 }
 
-/* Sidebar title. */
+/* Sidebar title: no uppercase. */
 .monaco-workbench .part.sidebar > .title > .title-label h2 {
     text-transform: none !important;
-    font-family: 'Cascadia Code';
-    font-size: 13px;
-    font-weight: 600;
 }
 
-/* File Explorer Selected Item */
-.monaco-list.list_id_1 .monaco-list-row.selected {
-    background-color: var(--vscode-editor-background) !important;
-    border-radius: 0px 6px 6px 0px !important;
-}
-
-.monaco-list.list_id_1 .monaco-list-row:hover {
-    background-color: #e9aea410 !important;
+/* File Explorer rows: rounded on the right, colors from the theme. */
+.explorer-folders-view .monaco-list-row.selected,
+.explorer-folders-view .monaco-list-row.focused,
+.explorer-folders-view .monaco-list-row:hover {
     border-radius: 0px 6px 6px 0px !important;
 }
 
 
-/* Command palette text input */
+/* Command palette */
 .quick-input-filter .monaco-inputbox {
     border-radius: 8px !important;
     padding: 4px !important;
-    border: 1px solid #3c3836 !important;
-    background-color: var(--vscode-editor-background) !important;
-    font-family: "Cascadia Code" !important;
+    border: 1px solid var(--vscode-input-border) !important;
     font-size: 14px !important;
     margin-bottom: 16px !important;
 }
@@ -208,7 +163,6 @@
 .quick-input-widget {
     top: 25% !important;
     border-radius: 8px !important;
-    border: 1px solid var !important;
 }
 
 a.action-label.codicon.codicon-gear {
@@ -220,15 +174,16 @@ a.action-label.codicon.codicon-gear {
     z-index: 100;
     width: 100%;
     height: 100%;
-    background: #11111169;
+    background: color-mix(in srgb, var(--vscode-editor-background) 45%, transparent);
     top: 0;
     left: 0;
     backdrop-filter: blur(8px);
+    transition: opacity .3s;
 }
 
-/* Command palette's input box placeholder. */
+/* Input placeholders */
 .monaco-inputbox input::placeholder {
-    color: rgba(255, 255, 255, .3) !important;
+    color: var(--vscode-input-placeholderForeground) !important;
 }
 
 
@@ -238,13 +193,7 @@ a.action-label.codicon.codicon-gear {
 }
 
 
-/* Status bar text color */
-footer {
-    color: #65615a !important;
-}
-
 /* Current line */
-
 @keyframes fadeInAnim {
     from {
         opacity: .8;
@@ -257,6 +206,5 @@ footer {
 
 .current-line.current-line-exact {
     border-radius: 4px;
-    opacity: 0;
     animation: fadeInAnim 0.25s forwards;
-}    
+}
