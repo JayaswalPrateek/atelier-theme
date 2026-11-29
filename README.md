@@ -12,6 +12,13 @@ code --install-extension jayaswalprateek.atelier-theme
 
 Then open **Preferences: Color Theme** and pick **Atelier Black**.
 
+## Companion extensions
+
+Two small extensions for a minimal, gutter-free layout. They live in [`extensions/`](https://github.com/JayaswalPrateek/atelier-theme/tree/main/extensions) and are published separately, so install only what you want:
+
+- [**Atelier Panel Toggle**](https://marketplace.visualstudio.com/items?itemName=jayaswalprateek.atelier-panel-toggle): one status bar button that shows and hides the bottom panel.
+- [**Atelier Auto Gutter**](https://marketplace.visualstudio.com/items?itemName=jayaswalprateek.atelier-auto-gutter): removes the empty column in front of each line and brings it back only while git change bars need it.
+
 Atelier started as a long-running personal patch of the (now archived) [Gruvbox Material](https://github.com/sainnhe/gruvbox-material-vscode) dark theme, hard contrast. The syntax colors are Gruvbox Material's. The workbench has been reworked around the rules below and audited against every color VS Code currently exposes.
 
 ## Design rules
@@ -39,6 +46,7 @@ tools/audit.js     resolves every VS Code color against the built theme and writ
 tools/extract-registry.js, tools/sync-vscode.sh   refresh the VS Code color registry and docs
 reference/         upstream docs, VS Code's default themes, the registry snapshot, COLORS.md
 atelier            the original patched Gruvbox Material JSON, kept for reference
+extensions/        the companion extensions, each packaged and published on its own
 ```
 
 `themes/atelier-dark-color-theme.json` is a build output. Edit `src/` and run `npm run build`.
@@ -78,8 +86,10 @@ Extracting the registry needs the TypeScript compiler. The script uses the copy 
 1. Bump `version` in `package.json` and add a `CHANGELOG.md` entry.
 2. Run `npm run package`. This runs `check` first and produces `atelier-theme-<version>.vsix`.
 3. Try it locally with `code --install-extension atelier-theme-<version>.vsix`.
-4. Publish to the Marketplace with `npm run publish:vsce` (after `npx @vscode/vsce login jayaswalprateek`).
+4. Publish to the Marketplace with `npm run publish:vsce` (after `npx @vscode/vsce login jayaswalprateek`). This uploads the `.vsix` from step 2.
 5. Publish to Open VSX with `npm run publish:ovsx -- -p <token>`.
+
+The companion extensions in `extensions/panel-toggle` and `extensions/auto-gutter` have the same `package`, `publish:vsce` and `publish:ovsx` scripts. Run them from each folder. Packaging uses `--no-gitHubIssueLinking`, because otherwise `vsce` turns hex values such as `#000000` in the README into links to GitHub issues.
 
 ## License
 

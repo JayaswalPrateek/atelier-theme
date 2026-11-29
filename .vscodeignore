@@ -9,3 +9,4 @@ atelier
 .DS_Store
 .gitignore
 images/icon.svg
+extensions/**

@@ -1,0 +1,71 @@
+{
+	"name": "atelier-panel-toggle",
+	"displayName": "Atelier Panel Toggle",
+	"description": "A single status bar button that shows and hides the bottom panel (Terminal, Problems, Output, Debug Console).",
+	"version": "0.1.0",
+	"publisher": "jayaswalprateek",
+	"author": {
+		"name": "Prateek Jayaswal"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/JayaswalPrateek/atelier-theme.git",
+		"directory": "extensions/panel-toggle"
+	},
+	"bugs": {
+		"url": "https://github.com/JayaswalPrateek/atelier-theme/issues"
+	},
+	"homepage": "https://github.com/JayaswalPrateek/atelier-theme/tree/main/extensions/panel-toggle#readme",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"panel",
+		"terminal",
+		"status bar",
+		"toggle",
+		"minimal"
+	],
+	"extensionKind": [
+		"ui"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./extension.js",
+	"contributes": {
+		"configuration": {
+			"title": "Atelier Panel Toggle",
+			"properties": {
+				"atelierPanelToggle.icon": {
+					"type": "string",
+					"default": "chevron-up",
+					"markdownDescription": "[Codicon](https://microsoft.github.io/vscode-codicons/dist/codicon.html) shown on the button, without `$()`."
+				},
+				"atelierPanelToggle.alignment": {
+					"type": "string",
+					"enum": [
+						"left",
+						"right"
+					],
+					"default": "left",
+					"description": "Which side of the status bar the button sits on."
+				},
+				"atelierPanelToggle.priority": {
+					"type": "number",
+					"default": 9999,
+					"markdownDescription": "Position within its side of the status bar. Higher numbers sit further left. The default `9999` lands just after the source control branch, which VS Code places at `10000`."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"package": "npx @vscode/vsce package --no-gitHubIssueLinking",
+		"publish:vsce": "npx @vscode/vsce publish --packagePath atelier-panel-toggle-$npm_package_version.vsix",
+		"publish:ovsx": "npx ovsx publish atelier-panel-toggle-$npm_package_version.vsix"
+	}
+}
