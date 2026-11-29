@@ -1,0 +1,96 @@
+# My VS Code customizations
+
+Everything changed on 2026-11-29 to tidy up the VS Code UI, where each piece
+lives, and how likely it is to break. Written so it can be picked up later
+without the original chat.
+
+This folder (`~/.config/vscode-ui/`) started as a copy of the Smooth UI
+project (see `README.md`). `css.css` and `js.js` are my edited versions, loaded
+into VS Code by the **Custom CSS and JS Loader** extension
+(`be5invis.vscode-custom-css`) through `vscode_custom_css.imports` in
+`settings.json`.
+
+
+## 1. Custom CSS (`~/.config/vscode-ui/css.css`, near the end of the file)
+
+| # | What it does | How |
+|---|---|---|
+| 1 | Bold label on the active bottom-panel tab (Terminal, Problems, Output, Debug Console) | `font-weight: 600` on `.part.panel .composite-bar .action-item.checked .action-label` |
+| 2 | No little "v" pointer under tooltips (status bar, activity bar, etc.) | Hides `.workbench-hover-pointer` everywhere |
+| 3 | Panel Toggle chevron points down while the panel is open (instant, no animation) | Rotates the icon when `.split-view-view.visible > #workbench\.parts\.panel` exists. Targets `.statusbar-item[id^="jayaswalprateek.atelier-panel-toggle."]` |
+| 4 | Space between inlay hint pills and the code around them | `margin: 0.3em` on the outer edges of `.view-line span[class*="dyn-rule-"]` runs (skips `.colorpicker-color-decoration`) |
+| 5 | Branch name in the status bar without the icon in front of it | Hides `.codicon` in `#status\.scm\.0` and sets its label to `white-space: nowrap` so the leftover space goes away |
+
+
+## 2. Settings (`~/Library/Application Support/Code/User/settings.json`)
+
+| Setting | Value | Why |
+|---|---|---|
+| `vscode_custom_css.statusbar` | `false` | Hides the paint-bucket status icon the Custom CSS extension adds (it only shows that injection is active; clicking does nothing) |
+| `editor.lineDecorationsWidth` | switched between `0` and `5` by Atelier Auto Gutter | The 10px column in front of each line (VS Code's default) is where git change bars are drawn |
+| `scm.diffDecorationsGutterWidth` | `5` (already set before) | Width of the git bars. Auto Gutter uses this as the "shown" width |
+| `activitusbar.views` | unchanged in the end | A toggle-panel entry was tried here, then replaced by the Panel Toggle extension so it could sit on the left |
+
+
+## 3. My extensions (published, publisher `jayaswalprateek`)
+
+Source: `~/Code/atelier/extensions/` in https://github.com/JayaswalPrateek/atelier-theme
+Release with all `.vsix` files: https://github.com/JayaswalPrateek/atelier-theme/releases/tag/v0.1.1
+
+| Extension | ID | What it does |
+|---|---|---|
+| Atelier Panel Toggle 0.1.0 | `jayaswalprateek.atelier-panel-toggle` | `$(chevron-up)` status bar button that runs `workbench.action.togglePanel` (same as Cmd+J). Default: left side, priority `9999`, which puts it right after the source control branch (`10000`) and before the Error Lens icons (`-9000`). Settings: `atelierPanelToggle.icon`, `.alignment`, `.priority` |
+| Atelier Auto Gutter 0.1.0 | `jayaswalprateek.atelier-auto-gutter` | Sets `editor.lineDecorationsWidth` to `scm.diffDecorationsGutterWidth` (5) while any visible editor shows a git-tracked file with changes (staged/unstaged) or unsaved edits, otherwise `0`. Untracked/ignored/non-repo files count as "no bars". Only the focused window writes the setting |
+| Atelier Black 0.1.1 (theme) | `jayaswalprateek.atelier-theme` | Not changed visually in this session. 0.1.1 fixes the Marketplace name (was "Atelier Dark") and the README hex values that had become GitHub issue links, and links the two extensions |
+
+The first local prototypes (`local.panel-toggle`, `local.auto-gutter`) were
+uninstalled and deleted; the published versions above replace them.
+
+Publishing: the Marketplace uploads were done by hand at
+https://marketplace.visualstudio.com/manage (publisher ⋯ → Update for the
+theme, + New extension → Visual Studio Code for new ones). Each extension
+folder also has `npm run package` / `publish:vsce` / `publish:ovsx` scripts.
+Packaging uses `--no-gitHubIssueLinking` so `#000000`-style text isn't turned
+into issue links. Open VSX was never published (needs a token from open-vsx.org).
+
+
+## 4. What can break with updates
+
+**Every VS Code update: all custom CSS/JS stops loading.** Updates replace
+VS Code's own files, which removes the injected CSS. Items 1-5 above and the
+older Smooth UI tweaks (blur, rounded widgets, fonts) disappear together.
+Fix: Command Palette → **Reload Custom CSS and JS**, then restart. Dismiss the
+"installation appears to be corrupt" warning; it's caused by the injection.
+
+**CSS relying on VS Code's internal DOM (may break in any release):**
+
+| Item | Risk | Depends on |
+|---|---|---|
+| 4 Inlay hint spacing | High | Generated `dyn-rule-*` class used for hint styling |
+| 3 Chevron flip | Medium | Panel inside a `.split-view-view.visible` slot, and the `jayaswalprateek.atelier-panel-toggle.` status bar id prefix |
+| 5 Branch icon | Medium | The branch item being `status.scm.0` |
+| 1 Bold panel tab | Low-medium | Panel tab bar selector |
+| 2 Tooltip pointer | Low-medium | `.workbench-hover-pointer` class |
+
+When one breaks it just stops working; nothing crashes. To fix: open
+Developer Tools (Help → Toggle Developer Tools), inspect the element, and
+update the selector in `css.css`.
+
+**Extensions (low risk, public API only):**
+- Panel Toggle's position assumes source control at priority `10000` and
+  Error Lens at `-9000`. If those change it moves, but still works. Adjust
+  `atelierPanelToggle.priority`.
+- Auto Gutter uses the built-in git extension API v1 and its status codes
+  (7 = untracked, 8 = ignored). If they change it may stick at 0 or 5.
+- After uninstalling Auto Gutter, `editor.lineDecorationsWidth` keeps its last
+  value; delete it from `settings.json` to get the default back.
+
+**Settings:** documented settings, survive updates.
+
+
+## 5. After a VS Code update, check
+
+1. Run **Reload Custom CSS and JS** and restart.
+2. Inlay hints have space around them.
+3. The panel chevron flips when the panel opens.
+4. The branch name has no icon.

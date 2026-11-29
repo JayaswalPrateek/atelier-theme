@@ -208,3 +208,50 @@ a.action-label.codicon.codicon-gear {
     border-radius: 4px;
     animation: fadeInAnim 0.25s forwards;
 }
+
+
+/* Panel tabs (Problems, Output, Debug Console, Terminal...): bold active label. */
+.monaco-workbench .part.panel .composite-bar .action-item.checked .action-label {
+    font-weight: 600 !important;
+}
+
+
+/* Hover tooltips: no little pointer arrow (the "v" under status bar tooltips). */
+.monaco-workbench .workbench-hover-pointer {
+    display: none !important;
+}
+
+
+/* Panel Toggle status bar button (Atelier Panel Toggle): the chevron points up
+   while the panel is closed and flips down while it is open. VS Code adds
+   .visible to the split-view slot that holds the panel when it is shown. */
+.monaco-workbench:has(.split-view-view.visible > #workbench\.parts\.panel)
+    .statusbar-item[id^="jayaswalprateek.atelier-panel-toggle."] .codicon {
+    transform: rotate(180deg);
+}
+
+
+/* Inlay hints: breathing room between the hint pill and the code around it.
+   VS Code styles each hint part with a generated "dyn-rule-*" class (the same
+   factory also paints color swatches, excluded here). A hint can be several
+   adjacent parts, so the margin goes only on the outer edges of each run. */
+.monaco-editor .view-line span[class*="dyn-rule-"]:not(.colorpicker-color-decoration):not(span[class*="dyn-rule-"] + span) {
+    margin-left: 0.3em;
+}
+
+.monaco-editor .view-line span[class*="dyn-rule-"]:not(.colorpicker-color-decoration):not(:has(+ span[class*="dyn-rule-"])) {
+    margin-right: 0.3em;
+}
+
+
+/* Source control branch item in the status bar: branch name only, no icon.
+   status.scm.0 is the checkout item; the sync item next to it is status.scm.1.
+   The label uses white-space: pre, so switch to nowrap to drop the space that
+   followed the icon. */
+.monaco-workbench .part.statusbar #status\.scm\.0 .codicon {
+    display: none !important;
+}
+
+.monaco-workbench .part.statusbar #status\.scm\.0 > .statusbar-item-label {
+    white-space: nowrap !important;
+}
