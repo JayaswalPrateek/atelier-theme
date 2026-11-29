@@ -2,7 +2,7 @@
 	"name": "atelier-auto-gutter",
 	"displayName": "Atelier Auto Gutter",
 	"description": "Removes the empty gutter column next to your code and brings it back only while git change bars need it.",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"publisher": "jayaswalprateek",
 	"author": {
 		"name": "Prateek Jayaswal"

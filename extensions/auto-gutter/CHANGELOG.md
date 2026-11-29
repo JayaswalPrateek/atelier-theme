@@ -1,10 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.1.1
 
-Fix: the column never hid. VS Code refuses to write `editor.lineDecorationsWidth` through the settings API because it is not a registered setting, so the extension now edits `settings.json` directly.
-
-Fix: in Restricted Mode the extension did not run, so the column kept the width set by another window. It now runs there and hides the column, since git draws no bars in Restricted Mode.
+- The column never hid. VS Code refuses to write `editor.lineDecorationsWidth` through the settings API because it is not a registered setting, so the extension now edits `settings.json` directly.
+- In Restricted Mode the extension did not run, so the column kept the width set by another window. It now runs there and hides the column, since git draws no bars in Restricted Mode.
 
 ## 0.1.0
 
