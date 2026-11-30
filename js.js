@@ -213,3 +213,112 @@
         return new DOMRect(rect.left, rect.top - pickerHeight - rect.height - 40, rect.width, rect.height);
     };
 })();
+
+// Editor selection status item: just "Ln X, Col Y". VS Code appends the
+// number of selected characters, "(N selected)", and has no setting to turn it
+// off, so the trailing "(...)" is cut from the label whenever VS Code renders
+// it. With several cursors the item reads "N selections" (the character count
+// in parentheses is cut there too). The cut is by shape, not by the English
+// words, so it works in any display language.
+(() => {
+    const ITEM_ID = "status.editor.selection";
+    const strip = (text) => text.replace(/\s*\([^()]*\)\s*$/, "");
+
+    function fix() {
+        const item = document.getElementById(ITEM_ID);
+        if (!item) return;
+        const label = item.querySelector(".statusbar-item-label");
+        if (label) {
+            const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+            let last = null;
+            while (walker.nextNode()) last = walker.currentNode;
+            if (last) {
+                const text = strip(last.data);
+                if (text !== last.data) last.data = text;
+            }
+        }
+        for (const el of [item, label]) {
+            const aria = el?.getAttribute("aria-label");
+            if (aria && strip(aria) !== aria) el.setAttribute("aria-label", strip(aria));
+        }
+    }
+
+    function start() {
+        const watch = (statusbar) => {
+            // Our own edits re-trigger this; fix() then finds nothing to change.
+            new MutationObserver(fix).observe(statusbar, { subtree: true, childList: true, characterData: true });
+            fix();
+        };
+        const statusbar = document.querySelector(".monaco-workbench .part.statusbar");
+        if (statusbar) return watch(statusbar);
+        const finder = new MutationObserver(() => {
+            const found = document.querySelector(".monaco-workbench .part.statusbar");
+            if (found) {
+                finder.disconnect();
+                watch(found);
+            }
+        });
+        finder.observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.body) start();
+    else document.addEventListener("DOMContentLoaded", start);
+})();
+
+// Breadcrumbs collapse to the lone chevron while the active editor has a
+// selection spanning several lines (CSS: #atelier-statusbar-breadcrumbs
+// .atelier-collapsed). There's no selection API from here, so this reads the
+// editor's selection layer: one .selected-text block per rendered line, so
+// blocks on two or more distinct lines mean a multi-line selection. Only the
+// rendered lines count, which covers any selection with at least two lines on
+// screen.
+(() => {
+    const SLOT_ID = "atelier-statusbar-breadcrumbs";
+    const CLASS = "atelier-collapsed";
+    let queued = false;
+
+    function multiLine() {
+        const editor = document.querySelector(
+            ".monaco-workbench .part.editor .editor-group-container.active .monaco-editor",
+        );
+        if (!editor) return false;
+        const lines = new Set();
+        for (const block of editor.querySelectorAll(".view-overlays .selected-text")) {
+            lines.add(block.parentElement);
+            if (lines.size > 1) return true;
+        }
+        return false;
+    }
+
+    function update() {
+        queued = false;
+        const slot = document.getElementById(SLOT_ID);
+        if (slot) slot.classList.toggle(CLASS, multiLine());
+    }
+
+    function schedule() {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(update);
+    }
+
+    function start() {
+        const watch = (part) => {
+            new MutationObserver(schedule).observe(part, { subtree: true, childList: true });
+            document.addEventListener("focusin", schedule, true);
+            schedule();
+        };
+        const find = () => document.querySelector(".monaco-workbench .part.editor");
+        if (find()) return watch(find());
+        const finder = new MutationObserver(() => {
+            if (find()) {
+                finder.disconnect();
+                watch(find());
+            }
+        });
+        finder.observe(document.body, { childList: true, subtree: true });
+    }
+
+    if (document.body) start();
+    else document.addEventListener("DOMContentLoaded", start);
+})();
