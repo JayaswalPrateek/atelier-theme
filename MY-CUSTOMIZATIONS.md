@@ -20,6 +20,13 @@ into VS Code by the **Custom CSS and JS Loader** extension
 | 3 | Panel Toggle chevron points down while the panel is open (instant, no animation) | Rotates the icon when `.split-view-view.visible > #workbench\.parts\.panel` exists. Targets `.statusbar-item[id^="jayaswalprateek.atelier-panel-toggle."]` |
 | 4 | Space between inlay hint pills and the code around them | `margin: 0.3em` on the outer edges of `.view-line span[class*="dyn-rule-"]` runs (skips `.colorpicker-color-decoration`) |
 | 5 | Branch name in the status bar without the icon in front of it | Hides `.codicon` in `#status\.scm\.0` and sets its label to `white-space: nowrap` so the leftover space goes away |
+| 6 | Status bar slot for the breadcrumbs (added 2026-11-30, see section 5) | Sizes `#atelier-statusbar-breadcrumbs` to its content (max 40vw, cuts from the left), hides the emptied `.breadcrumbs-below-tabs` rows, pins breadcrumb dropdowns just above the status bar, hides the slot while a modal editor is open |
+| 7 | Italic / strike-through on the Atelier File Label name | Matches the name item's `aria-label` ending in `(preview)` / `deleted)`; pulls the badge item 4px closer |
+
+
+## 1b. Custom JS (`~/.config/vscode-ui/js.js`, second block, added 2026-11-30)
+
+Breadcrumbs in the status bar: see section 5.
 
 
 ## 2. Settings (`~/Library/Application Support/Code/User/settings.json`)
@@ -41,6 +48,7 @@ Release with all `.vsix` files: https://github.com/JayaswalPrateek/atelier-theme
 |---|---|---|
 | Atelier Panel Toggle 0.1.0 | `jayaswalprateek.atelier-panel-toggle` | `$(chevron-up)` status bar button that runs `workbench.action.togglePanel` (same as Cmd+J). Default: left side, priority `9999`, which puts it right after the source control branch (`10000`) and before the Error Lens icons (`-9000`). Settings: `atelierPanelToggle.icon`, `.alignment`, `.priority` |
 | Atelier Auto Gutter 0.1.0 | `jayaswalprateek.atelier-auto-gutter` | Sets `editor.lineDecorationsWidth` to `scm.diffDecorationsGutterWidth` (5) while any visible editor shows a git-tracked file with changes (staged/unstaged) or unsaved edits, otherwise `0`. Untracked/ignored/non-repo files count as "no bars". Only the focused window writes the setting |
+| Atelier File Label 0.1.0 | `jayaswalprateek.atelier-file-label` | Status bar items for the no-tabs / no-title-bar layout. Right side: active editor name (priority `100.5002`, just left of Ln/Col at `100.5`) with the tab's git colors and badges (`100.5001`), read-only lock and deleted state (no problem counts: the status bar already has them); `+added −removed` lines vs HEAD, unsaved edits included (`100.4999`/`100.4998`, just right of Ln/Col). Left side: workspace name (`10000.5`, just before the branch). Installed locally from the `.vsix` on 2026-11-30, **not published** |
 | Atelier Black 0.1.1 (theme) | `jayaswalprateek.atelier-theme` | Not changed visually in this session. 0.1.1 fixes the Marketplace name (was "Atelier Dark") and the README hex values that had become GitHub issue links, and links the two extensions |
 
 The first local prototypes (`local.panel-toggle`, `local.auto-gutter`) were
@@ -71,6 +79,8 @@ Fix: Command Palette → **Reload Custom CSS and JS**, then restart. Dismiss the
 | 5 Branch icon | Medium | The branch item being `status.scm.0` |
 | 1 Bold panel tab | Low-medium | Panel tab bar selector |
 | 2 Tooltip pointer | Low-medium | `.workbench-hover-pointer` class |
+| 6 + js.js breadcrumbs | High | Breadcrumbs class internals and status bar layout, see section 5 |
+| 7 File Label styling | Low-medium | Status bar item ids and `aria-label` on the item element |
 
 When one breaks it just stops working; nothing crashes. To fix: open
 Developer Tools (Help → Toggle Developer Tools), inspect the element, and
@@ -88,9 +98,47 @@ update the selector in `css.css`.
 **Settings:** documented settings, survive updates.
 
 
-## 5. After a VS Code update, check
+## 5. No tab bar: file name and breadcrumbs in the status bar (2026-11-30)
+
+Goal: `workbench.editor.showTabs: "none"` with nothing above the code, and on
+the right of the status bar, in order: breadcrumbs, file name (with tab
+colors/badges), Ln/Col.
+
+- **Breadcrumbs** are VS Code's real widget, moved by `js.js`. With tabs set
+  to `none`, VS Code still builds a breadcrumbs bar per editor group and
+  reserves `BreadcrumbsControl.HEIGHT` (22px) above the code for it. The
+  script runs before VS Code's own code, catches that class when its static
+  block assigns `HEIGHT`, sets it to `0` (so the code gets the row), and wraps
+  `update`/`show`/`hide` to keep the active group's bar in the
+  `#atelier-statusbar-breadcrumbs` slot (inserted in the status bar's
+  `.right-items` right after the File Label name item). Breadcrumb dropdowns
+  only open downward, so while one opens (`_onSelectEvent`) the script reports
+  the item as sitting higher, and CSS pins the dropdown's bottom above the
+  status bar.
+- **File name** is the Atelier File Label extension. Extensions can't read
+  label decorations, so it rebuilds them from Git and the file's
+  state on disk, merged with VS Code's rules (worked out from the 1.148
+  source). Italic/strike-through need CSS item 7.
+- Needs `breadcrumbs.enabled` (default on). `breadcrumbs.filePath: "off"`
+  means the bar shows only symbols, so it is empty at the top of a file.
+- Not covered: auxiliary (floating) windows get no breadcrumbs, the name
+  can't show other extensions' decorations or a session-only read-only toggle,
+  and the name has no tab right-click menu / double-click pin / middle-click
+  close.
+
+**Risk: high.** It depends on the breadcrumbs class having `isHidden`,
+`_onSelectEvent`, `revealLast`, a static `HEIGHT = 22`, and the status bar's
+`.right-items` being `row-reverse`. If a release changes those, the script
+does nothing and the breadcrumbs row simply comes back above the code (no
+crash). Fix by inspecting with Developer Tools and adjusting the checks in
+`js.js`.
+
+
+## 6. After a VS Code update, check
 
 1. Run **Reload Custom CSS and JS** and restart.
 2. Inlay hints have space around them.
 3. The panel chevron flips when the panel opens.
 4. The branch name has no icon.
+5. No empty row above the code; breadcrumbs sit left of the file name in the
+   status bar, and clicking one opens its dropdown above the status bar.

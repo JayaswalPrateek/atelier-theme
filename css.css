@@ -43,12 +43,6 @@
 }
 
 
-/* Code canvas top shadow */
-.monaco-editor .scroll-decoration {
-    box-shadow: 0px 0px 11px 10px var(--vscode-editor-background) !important;
-    top: -8px !important;
-}
-
 /* Code highlight: rounded, colors from the theme. */
 .cdr.selectionHighlight,
 .cdr.wordHighlight,
@@ -254,4 +248,87 @@ a.action-label.codicon.codicon-gear {
 
 .monaco-workbench .part.statusbar #status\.scm\.0 > .statusbar-item-label {
     white-space: nowrap !important;
+}
+
+
+/* Breadcrumbs in the status bar (js.js moves the active editor's breadcrumbs
+   into #atelier-statusbar-breadcrumbs). Sized to their content, at most 40%
+   of the status bar; when longer, the start is cut so the innermost symbol
+   stays visible. */
+.monaco-workbench .part.statusbar #atelier-statusbar-breadcrumbs {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 40vw;
+    height: 100%;
+    overflow: hidden;
+}
+
+#atelier-statusbar-breadcrumbs .breadcrumbs-control {
+    display: flex;
+    height: 100%;
+    min-width: 0;
+}
+
+#atelier-statusbar-breadcrumbs .breadcrumbs-control.hidden {
+    display: none;
+}
+
+/* A modal editor (Settings etc. when workbench.editor.useModal is on) has its
+   own header; the slot would show the editor behind it. */
+.monaco-workbench:has(.modal-editor-part) #atelier-statusbar-breadcrumbs {
+    display: none;
+}
+
+/* VS Code sized these for the old row above the editor. */
+#atelier-statusbar-breadcrumbs .monaco-scrollable-element,
+#atelier-statusbar-breadcrumbs .monaco-breadcrumbs {
+    width: auto !important;
+    height: 100% !important;
+}
+
+#atelier-statusbar-breadcrumbs .monaco-breadcrumbs {
+    background-color: transparent !important;
+}
+
+/* The editor type picker ("Text Editor ⌄", shown when a file has several
+   editors) is capped at 40% of the bar it sits in; here that bar is only as
+   wide as its content, so the cap would cut the label. */
+#atelier-statusbar-breadcrumbs .breadcrumbs-editor-type {
+    max-width: none;
+}
+
+/* No empty breadcrumbs row left in editor groups. */
+.monaco-workbench .part.editor .editor-group-container > .title .breadcrumbs-below-tabs {
+    display: none !important;
+}
+
+/* Breadcrumb dropdowns open upward from the status bar: bottom edge pinned
+   just above it, no arrow (it would point up, away from the item). */
+.monaco-workbench > .context-view:has(> .monaco-breadcrumbs-picker) {
+    top: auto !important;
+    bottom: var(--atelier-breadcrumbs-picker-bottom, 32px) !important;
+}
+
+.monaco-breadcrumbs-picker > .arrow {
+    display: none !important;
+}
+
+/* Atelier File Label: italic name for preview editors, struck through for
+   files deleted on disk, like a tab. The extension puts the state in the
+   item's accessibility label. */
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.name"][aria-label$="(preview)"] .statusbar-item-label,
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.name"][aria-label$="(preview, deleted)"] .statusbar-item-label {
+    font-style: italic;
+}
+
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.name"][aria-label$="deleted)"] .statusbar-item-label {
+    text-decoration: line-through;
+}
+
+/* Badge right next to the name, like on a tab. */
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.badge"] {
+    margin-left: -4px;
 }
