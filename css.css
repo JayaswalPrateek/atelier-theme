@@ -325,13 +325,6 @@ a.action-label.codicon.codicon-gear {
     padding-right: 4px;
 }
 
-/* No ">" after the last crumb. Every crumb carries its own trailing
-   separator; VS Code hides the last one with a rule scoped to the editor
-   title, which doesn't match here. */
-#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item:last-child > .codicon-breadcrumb-separator {
-    display: none;
-}
-
 /* With no symbol to show, VS Code renders a single crumb holding a bare
    <span>…</span> followed by a ">" separator. Show only a chevron there
    (chevron-up, the Panel Toggle's icon), so the spot stays a
