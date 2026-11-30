@@ -325,6 +325,15 @@ a.action-label.codicon.codicon-gear {
     padding-right: 4px;
 }
 
+/* The ">" after the last crumb is kept as the divider before the file name,
+   but the glyph sits off-center in its 16px box and the name item adds its
+   own margin and padding: measured 5.8px of space before the glyph and
+   12.1px after it. Closing 7px of that (the crumbs move toward the name) makes both sides match, like the
+   gap between two crumbs. */
+#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item:last-child > .codicon-breadcrumb-separator {
+    margin-right: -7px;
+}
+
 /* With no symbol to show, VS Code renders a single crumb holding a bare
    <span>…</span> followed by a ">" separator. Show only a chevron there
    (chevron-up, the Panel Toggle's icon), so the spot stays a
