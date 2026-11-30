@@ -3,7 +3,7 @@
 	"displayName": "Atelier File Label",
 	"description": "Status bar items for layouts without tabs or a title bar: the active editor's name with the git colors and badges a tab shows, lines added and removed since the last commit, and the workspace name.",
 
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"publisher": "jayaswalprateek",
 	"author": {
 		"name": "Prateek Jayaswal"

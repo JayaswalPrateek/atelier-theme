@@ -221,7 +221,8 @@ async function update() {
 		deco = merge([...gitDecos, fileState]);
 	}
 
-	const plain = new vscode.ThemeColor("tab.activeForeground");
+	// No decoration: inherit statusBar.foreground like the items around it.
+	const plain = undefined;
 	const color = showColors && deco?.color ? deco.color : plain;
 
 	const title = hoverTitle(tab, uri);
