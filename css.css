@@ -332,3 +332,11 @@ a.action-label.codicon.codicon-gear {
 .monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.badge"] {
     margin-left: -4px;
 }
+
+
+/* Panel Toggle at the far left of the status bar. VS Code pins the remote
+   indicator there with priority Infinity, which no setting can beat, so the
+   button is moved with flex order instead. */
+.monaco-workbench .part.statusbar > .left-items > .statusbar-item[id^="jayaswalprateek.atelier-panel-toggle."] {
+    order: -1;
+}

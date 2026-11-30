@@ -22,6 +22,7 @@ into VS Code by the **Custom CSS and JS Loader** extension
 | 5 | Branch name in the status bar without the icon in front of it | Hides `.codicon` in `#status\.scm\.0` and sets its label to `white-space: nowrap` so the leftover space goes away |
 | 6 | Status bar slot for the breadcrumbs (added 2026-11-30, see section 5) | Sizes `#atelier-statusbar-breadcrumbs` to its content (max 40vw, cuts from the left), hides the emptied `.breadcrumbs-below-tabs` rows, pins breadcrumb dropdowns just above the status bar, hides the slot while a modal editor is open |
 | 7 | Italic / strike-through on the Atelier File Label name | Matches the name item's `aria-label` ending in `(preview)` / `deleted)`; pulls the badge item 4px closer |
+| 8 | Panel Toggle chevron at the far left of the status bar (added 2026-11-30) | `order: -1` on `.left-items > .statusbar-item[id^="jayaswalprateek.atelier-panel-toggle."]`. A priority setting can't do it: VS Code pins the remote indicator (`status.host`) at priority `Infinity` |
 
 
 ## 1b. Custom JS (`~/.config/vscode-ui/js.js`, second block, added 2026-11-30)
@@ -81,6 +82,7 @@ Fix: Command Palette → **Reload Custom CSS and JS**, then restart. Dismiss the
 | 2 Tooltip pointer | Low-medium | `.workbench-hover-pointer` class |
 | 6 + js.js breadcrumbs | High | Breadcrumbs class internals and status bar layout, see section 5 |
 | 7 File Label styling | Low-medium | Status bar item ids and `aria-label` on the item element |
+| 8 Panel Toggle far left | Low | `.left-items` being a flex row and the `jayaswalprateek.atelier-panel-toggle.` id prefix. If it breaks, the button goes back to after the branch |
 
 When one breaks it just stops working; nothing crashes. To fix: open
 Developer Tools (Help → Toggle Developer Tools), inspect the element, and
