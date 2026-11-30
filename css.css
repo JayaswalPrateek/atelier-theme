@@ -328,10 +328,13 @@ a.action-label.codicon.codicon-gear {
 /* The ">" after the last crumb is kept as the divider before the file name,
    but the glyph sits off-center in its 16px box and the name item adds its
    own margin and padding: measured 5.8px of space before the glyph and
-   12.1px after it. Closing 7px of that (the crumbs move toward the name) makes both sides match, like the
-   gap between two crumbs. */
-#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item:last-child > .codicon-breadcrumb-separator {
-    margin-right: -7px;
+   12.1px after it. The whole slot overlaps the name item by 6px (the crumbs
+   move toward the name) so both sides match, like the gap between two
+   crumbs. A negative margin on the ">" itself would push it past the slot's
+   overflow: hidden edge and clip its tip. Only while that ">" shows: not in
+   the lone-chevron states (empty or collapsed) or with the bar hidden. */
+#atelier-statusbar-breadcrumbs:not(.atelier-collapsed):has(.breadcrumbs-control:not(.hidden) .monaco-breadcrumb-item):not(:has(.monaco-breadcrumb-item > span:not([class]))) {
+    margin-right: -6px;
 }
 
 /* With no symbol to show, VS Code renders a single crumb holding a bare
