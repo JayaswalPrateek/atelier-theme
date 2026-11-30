@@ -402,6 +402,17 @@ a.action-label.codicon.codicon-gear {
     display: none !important;
 }
 
+/* Ln/Col keeps a fixed width so moving the cursor doesn't shift the file name
+   and breadcrumbs to its left (the right side of the status bar is laid out
+   from the right edge). Digits are already tabular (1ch each); 13.2ch fits
+   "Ln 9999, Col 999" (99px in the 12px system font, 13.04ch). The text stays
+   left-aligned with the spare room on its right; longer positions (5-digit
+   lines, 4-digit columns) still widen it. */
+.monaco-workbench .part.statusbar #status\.editor\.selection > .statusbar-item-label {
+    box-sizing: content-box;
+    min-width: 13.2ch;
+}
+
 /* Atelier File Label: italic name for preview editors, struck through for
    files deleted on disk, like a tab. The extension puts the state in the
    item's accessibility label. */
