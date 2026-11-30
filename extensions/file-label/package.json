@@ -1,0 +1,47 @@
+{
+	"name": "atelier-file-label",
+	"displayName": "Atelier File Label",
+	"description": "Status bar items for layouts without tabs or a title bar: the active editor's name with the git colors and badges a tab shows, lines added and removed since the last commit, and the workspace name.",
+
+	"version": "0.1.0",
+	"publisher": "jayaswalprateek",
+	"author": {
+		"name": "Prateek Jayaswal"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/JayaswalPrateek/atelier-theme.git",
+		"directory": "extensions/file-label"
+	},
+	"bugs": {
+		"url": "https://github.com/JayaswalPrateek/atelier-theme/issues"
+	},
+	"homepage": "https://github.com/JayaswalPrateek/atelier-theme/tree/main/extensions/file-label#readme",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"tabs",
+		"file name",
+		"status bar",
+		"decorations",
+		"minimal"
+	],
+	"extensionKind": [
+		"workspace",
+		"ui"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./extension.js",
+	"scripts": {
+		"package": "npx @vscode/vsce package --no-gitHubIssueLinking",
+		"publish:vsce": "npx @vscode/vsce publish --packagePath atelier-file-label-$npm_package_version.vsix",
+		"publish:ovsx": "npx ovsx publish atelier-file-label-$npm_package_version.vsix"
+	}
+}

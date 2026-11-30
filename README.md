@@ -14,10 +14,11 @@ Then open **Preferences: Color Theme** and pick **Atelier Black**.
 
 ## Companion extensions
 
-Two small extensions for a minimal, gutter-free layout. They live in [`extensions/`](https://github.com/JayaswalPrateek/atelier-theme/tree/main/extensions) and are published separately, so install only what you want:
+Three small extensions for a minimal layout. They live in [`extensions/`](https://github.com/JayaswalPrateek/atelier-theme/tree/main/extensions) and are published separately, so install only what you want:
 
 - [**Atelier Panel Toggle**](https://marketplace.visualstudio.com/items?itemName=jayaswalprateek.atelier-panel-toggle): one status bar button that shows and hides the bottom panel.
 - [**Atelier Auto Gutter**](https://marketplace.visualstudio.com/items?itemName=jayaswalprateek.atelier-auto-gutter): removes the empty column in front of each line and brings it back only while git change bars need it.
+- [**Atelier File Label**](https://marketplace.visualstudio.com/items?itemName=jayaswalprateek.atelier-file-label): for layouts without tabs or a title bar. Shows the active file's name with the git colors and badges a tab has, lines added and removed since the last commit, and the workspace name in the status bar.
 
 Atelier started as a long-running personal patch of the (now archived) [Gruvbox Material](https://github.com/sainnhe/gruvbox-material-vscode) dark theme, hard contrast. The syntax colors are Gruvbox Material's. The workbench has been reworked around the rules below and audited against every color VS Code currently exposes.
 
@@ -89,7 +90,7 @@ Extracting the registry needs the TypeScript compiler. The script uses the copy 
 4. Publish to the Marketplace with `npm run publish:vsce` (after `npx @vscode/vsce login jayaswalprateek`). This uploads the `.vsix` from step 2.
 5. Publish to Open VSX with `npm run publish:ovsx -- -p <token>`.
 
-The companion extensions in `extensions/panel-toggle` and `extensions/auto-gutter` have the same `package`, `publish:vsce` and `publish:ovsx` scripts. Run them from each folder. Packaging uses `--no-gitHubIssueLinking`, because otherwise `vsce` turns hex values such as `#000000` in the README into links to GitHub issues.
+The companion extensions in `extensions/panel-toggle`, `extensions/auto-gutter` and `extensions/file-label` have the same `package`, `publish:vsce` and `publish:ovsx` scripts. Run them from each folder. Packaging uses `--no-gitHubIssueLinking`, because otherwise `vsce` turns hex values such as `#000000` in the README into links to GitHub issues.
 
 ## License
 
