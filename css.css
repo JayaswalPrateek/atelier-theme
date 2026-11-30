@@ -407,6 +407,18 @@ a.action-label.codicon.codicon-gear {
     display: none !important;
 }
 
+/* Breadcrumb dropdown box: same glass as the hovers (.monaco-hover) instead
+   of VS Code's flat, square inline-styled container. The container is the
+   picker's only unclassed child, and its inline styles need !important. */
+.monaco-breadcrumbs-picker > div:not(.arrow) {
+    background: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 92%, transparent) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--vscode-editorHoverWidget-border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0px 8px 32px var(--vscode-widget-shadow) !important;
+    overflow: hidden;
+}
+
 /* Atelier File Label: italic name for preview editors, struck through for
    files deleted on disk, like a tab. The extension puts the state in the
    item's accessibility label. */
