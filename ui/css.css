@@ -5,19 +5,6 @@
  */
 
 
-/* UI font: Recursive Sans Linear Static (proportional Recursive, CASL 0), with the macOS system font as fallback.
-   VS Code sets its own font on .monaco-workbench.mac (two classes), which beats a
-   plain .monaco-workbench rule, so the platform classes are listed too. */
-.monaco-workbench,
-.monaco-workbench.mac,
-.monaco-workbench.windows,
-.monaco-workbench.linux,
-.monaco-workbench .quick-input-widget,
-.monaco-workbench .quick-input-filter .monaco-inputbox input {
-    font-family: 'Recursive Sans Linear Static', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-
 /* Remove the "+" new tab button. In single-tab mode VS Code forgets to hide
    it when its menu is empty, so it lingers next to the breadcrumbs. */
 .monaco-workbench .tabs-bar-add-tab {
