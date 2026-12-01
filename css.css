@@ -5,11 +5,11 @@
  */
 
 
-/* UI font: the macOS system font (San Francisco), same stack VS Code uses on Mac. */
+/* UI font: Recursive Sans Linear Static (proportional Recursive, CASL 0), with the macOS system font as fallback. */
 .monaco-workbench,
 .monaco-workbench .quick-input-widget,
 .monaco-workbench .quick-input-filter .monaco-inputbox input {
-    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Recursive Sans Linear Static', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 
