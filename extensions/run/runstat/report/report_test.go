@@ -94,14 +94,14 @@ func checkNoEmoji(t *testing.T, out string) {
 }
 
 func TestRenderWide(t *testing.T) {
-	out := Render(current(), past(), nil, 120)
+	out := Render(current(), past(), 120)
 	golden(t, "dev-120", out)
 	checkWidth(t, out, 120)
 	checkNoEmoji(t, out)
 }
 
 func TestRenderNarrow(t *testing.T) {
-	out := Render(current(), past(), nil, 80)
+	out := Render(current(), past(), 80)
 	golden(t, "dev-80", out)
 	checkWidth(t, out, 80)
 	checkNoEmoji(t, out)
@@ -110,7 +110,7 @@ func TestRenderNarrow(t *testing.T) {
 func TestRenderCrash(t *testing.T) {
 	c := current()
 	c.Run.Signal, c.Run.ExitCode = "SIGSEGV", 139
-	out := ansi.Strip(Render(c, past(), nil, 100))
+	out := ansi.Strip(Render(c, past(), 100))
 	if !strings.Contains(out, "SIGSEGV") || !strings.Contains(out, glyphFail) {
 		t.Errorf("crash header missing:\n%s", out)
 	}
@@ -119,7 +119,7 @@ func TestRenderCrash(t *testing.T) {
 func TestRenderBuildFailed(t *testing.T) {
 	c := current()
 	c.Build.Failed, c.Run = true, nil
-	out := ansi.Strip(Render(c, past(), nil, 100))
+	out := ansi.Strip(Render(c, past(), 100))
 	if !strings.Contains(out, "build failed") {
 		t.Errorf("no 'build failed':\n%s", out)
 	}
@@ -131,7 +131,7 @@ func TestRenderBuildFailed(t *testing.T) {
 func TestRenderTinyRun(t *testing.T) {
 	c := current()
 	c.Run = &measure.Result{WallNs: 400_000, ExitCode: 0}
-	out := ansi.Strip(Render(c, nil, nil, 100))
+	out := ansi.Strip(Render(c, nil, 100))
 	for _, bad := range []string{"NaN", "Inf", "GHz", "ipc"} {
 		if strings.Contains(out, bad) {
 			t.Errorf("tiny run shows %q:\n%s", bad, out)
@@ -141,7 +141,7 @@ func TestRenderTinyRun(t *testing.T) {
 }
 
 func TestRenderNoHistory(t *testing.T) {
-	out := ansi.Strip(Render(current(), nil, nil, 100))
+	out := ansi.Strip(Render(current(), nil, 100))
 	if !strings.Contains(out, "first run") {
 		t.Errorf("no 'first run':\n%s", out)
 	}
@@ -150,14 +150,12 @@ func TestRenderNoHistory(t *testing.T) {
 	}
 }
 
-func TestRenderFastVsDev(t *testing.T) {
-	other := current()
-	other.Profile = "fast"
-	other.Run = run(80)
-	other.Run.EnergyNJ = 250_000_000
-	out := ansi.Strip(Render(current(), past(), &other, 100))
-	if !strings.Contains(out, "×") || !(strings.Contains(out, "faster") || strings.Contains(out, "slower")) {
-		t.Errorf("no fast-vs-dev line:\n%s", out)
+func TestNoCrossProfileFooter(t *testing.T) {
+	out := ansi.Strip(Render(current(), past(), 100))
+	for _, w := range []string{"faster", "slower", "fast vs dev", "×"} {
+		if strings.Contains(out, w) {
+			t.Errorf("cross-profile comparison %q in report:\n%s", w, out)
+		}
 	}
 }
 
@@ -173,7 +171,7 @@ func TestGoldensClean(t *testing.T) {
 }
 
 func TestRenderNoTruncatedValuesAt100(t *testing.T) {
-	out := ansi.Strip(Render(current(), past(), nil, 100))
+	out := ansi.Strip(Render(current(), past(), 100))
 	for _, line := range strings.Split(out, "\n") {
 		if strings.Contains(line, "…") && !strings.Contains(line, "flags") {
 			t.Errorf("truncated value at width 100: %q", line)
@@ -187,7 +185,7 @@ func TestCrashedRunIsNotABaseline(t *testing.T) {
 	crashed.Run = run(50) // 50 ms then segfault
 	crashed.Run.Signal, crashed.Run.ExitCode = "SIGSEGV", 139
 	h = append(h, crashed)
-	out := ansi.Strip(Render(current(), h, nil, 100))
+	out := ansi.Strip(Render(current(), h, 100))
 	if strings.Contains(out, "+644%") || strings.Contains(out, "+644") {
 		t.Errorf("delta computed against a crashed run:\n%s", out)
 	}
@@ -199,25 +197,22 @@ func TestCrashedRunIsNotABaseline(t *testing.T) {
 func TestNoDeltasForCrashedCurrent(t *testing.T) {
 	c := current()
 	c.Run.Signal, c.Run.ExitCode = "SIGSEGV", 139
-	out := ansi.Strip(Render(c, past(), nil, 100))
+	out := ansi.Strip(Render(c, past(), 100))
 	if strings.Contains(out, "−8.4%") || strings.Contains(out, "≈") {
 		t.Errorf("deltas shown for a crashed run:\n%s", out)
 	}
 }
 
 func TestNoRedundancy(t *testing.T) {
-	other := current()
-	other.Profile = "fast"
-	other.Run = run(80)
-	out := ansi.Strip(Render(current(), past(), &other, 100))
+	out := ansi.Strip(Render(current(), past(), 100))
 	if n := strings.Count(out, "23.1.6"); n != 1 {
 		t.Errorf("toolchain version shown %d times, want once:\n%s", n, out)
 	}
 	if strings.Contains(out, "flags") || strings.Contains(out, "-O0") {
 		t.Errorf("compiler flags repeated in the report:\n%s", out)
 	}
-	if strings.Contains(out, glyphRocket) {
-		t.Errorf("rocket glyph in the footer:\n%s", out)
+	if strings.Contains(out, "\uf135") {
+		t.Errorf("rocket glyph in the report:\n%s", out)
 	}
 	if !strings.Contains(out, "412 KiB") {
 		t.Errorf("binary size missing:\n%s", out)

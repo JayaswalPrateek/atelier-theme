@@ -103,7 +103,7 @@ func TestWaitEnterFromPipe(t *testing.T) {
 	if code := run([]string{"wait-enter"}, &out); code != 0 {
 		t.Errorf("exit %d", code)
 	}
-	if !strings.Contains(out.String(), "enter to close") || strings.Contains(out.String(), "abc") {
+	if strings.Contains(out.String(), "close") || strings.Contains(out.String(), "abc") {
 		t.Errorf("output %q", out.String())
 	}
 }

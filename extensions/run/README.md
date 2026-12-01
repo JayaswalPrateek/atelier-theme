@@ -15,9 +15,19 @@ It was made alongside the [Atelier Black](https://marketplace.visualstudio.com/i
 
 ## Requirements
 
-- kitty, and fish at `/opt/homebrew/bin/fish`.
-- `runstat`, the measurer and report renderer, from this folder: `cd runstat && go install .` (puts it in `~/go/bin`).
-- A fish command per language that accepts `--stats FILE`: `cxx` (C++), `pyx` (Python), `jsx` (JS/TS), `gox` (Go), `javax` (Java). Each takes `PROFILE FILE [-- ARGS]` and has at least the `dev` and `fast` profiles.
+macOS with [kitty](https://sw.kovidgoyal.net/kitty/), [fish](https://fishshell.com) at `/opt/homebrew/bin/fish`, and two pieces from this folder:
+
+1. **runstat**, the measurer and report renderer (needs Go with cgo, which macOS has with the Xcode command line tools):
+
+   ```sh
+   go install github.com/JayaswalPrateek/atelier-theme/extensions/run/runstat@latest
+   ```
+
+   or download `runstat-darwin-arm64` from the [GitHub release](https://github.com/JayaswalPrateek/atelier-theme/releases) and put it on your `PATH`.
+
+2. **The fish commands** in [`fish/`](fish): `cxx` (C++), `pyx` (Python, through uv), `jsx` (JS/TS), `gox` (Go), `javax` (Java). Copy or symlink them into `~/.config/fish/functions/`. Each takes `PROFILE FILE [-- ARGS]`, has `--help`, and works on its own in any terminal. The buttons use the `dev` and `fast` profiles; the others (`san`, `prof`, `lint`, `test`, …) are for the command line.
+
+Toolchains the commands call: Homebrew LLVM (or Xcode clang, or g++), uv (+ ruff, pyright), Node (or Bun/Deno), Go (+ staticcheck), and a JDK.
 
 The kitty window uses your own kitty config, so it goes full-screen the way your kitty does (`macos_traditional_fullscreen` decides whether it gets its own Space).
 

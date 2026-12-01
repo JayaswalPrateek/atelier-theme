@@ -5,18 +5,15 @@ import (
 	"io"
 	"os"
 
-	"charm.land/lipgloss/v2"
 	"golang.org/x/sys/unix"
 )
 
-// cmdWaitEnter shows a quiet prompt and returns on Enter (or Ctrl+C / Ctrl+D).
-// Other keys are swallowed: no echo, no masking dots.
+// cmdWaitEnter waits silently for Enter (or Ctrl+C / Ctrl+D). Other keys are swallowed:
+// no echo, no masking dots, no prompt text; the cursor is hidden while it waits.
 func cmdWaitEnter(stdout io.Writer) int {
-	prompt := lipgloss.NewStyle().Foreground(lipgloss.BrightBlack).Render("  enter to close")
 	fd := int(os.Stdin.Fd())
 	old, err := unix.IoctlGetTermios(fd, unix.TIOCGETA)
 	if err != nil { // not a terminal: wait for a line
-		fmt.Fprint(stdout, prompt)
 		buf := make([]byte, 1)
 		for {
 			n, err := os.Stdin.Read(buf)
@@ -32,7 +29,7 @@ func cmdWaitEnter(stdout io.Writer) int {
 		return 1
 	}
 	defer unix.IoctlSetTermios(fd, unix.TIOCSETA, old)
-	fmt.Fprint(stdout, "\x1b[?25l"+prompt) // hide the cursor while waiting
+	fmt.Fprint(stdout, "\x1b[?25l") // hide the cursor while waiting
 	defer fmt.Fprint(stdout, "\x1b[?25h")
 	buf := make([]byte, 64)
 	for {

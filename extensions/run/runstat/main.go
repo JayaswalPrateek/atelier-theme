@@ -4,7 +4,7 @@
 //	runstat build-failed --out FILE [--build-ns N] [--toolchain S]
 //	runstat report [FILE] --source PATH --profile NAME
 //	runstat now                       print a nanosecond timestamp (for timing build steps)
-//	runstat wait-enter                quiet "enter to close" prompt; other keys are ignored
+//	runstat wait-enter                wait silently for Enter; other keys are ignored
 //	runstat -- PROG ARGS...           measure and report in one go
 package main
 
@@ -176,33 +176,13 @@ func cmdReport(args []string, stdout io.Writer) int {
 
 	dir := history.Dir()
 	hist, _ := history.Load(dir, rec.Source, rec.Profile)
-	var other *history.Record
-	if sib := sibling(rec.Profile); sib != "" {
-		oh, _ := history.Load(dir, rec.Source, sib)
-		for i := len(oh) - 1; i >= 0; i-- {
-			if oh[i].Run != nil && oh[i].Run.ExitCode == 0 && oh[i].SHA256 == rec.SHA256 {
-				other = &oh[i]
-				break
-			}
-		}
-	}
-	fmt.Fprint(stdout, report.Render(rec, hist, other, termWidth()))
+	fmt.Fprint(stdout, report.Render(rec, hist, termWidth()))
 	if rec.Run != nil {
 		if err := history.Append(dir, rec); err != nil {
 			fmt.Fprintln(os.Stderr, "runstat: history:", err)
 		}
 	}
 	return 0
-}
-
-func sibling(p string) string {
-	switch p {
-	case "dev":
-		return "fast"
-	case "fast":
-		return "dev"
-	}
-	return ""
 }
 
 func termWidth() int {

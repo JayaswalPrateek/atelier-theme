@@ -26,7 +26,6 @@ const (
 	glyphMemory = ""
 	glyphEnergy = ""
 	glyphStar   = ""
-	glyphRocket = "" // tests check it never appears
 )
 
 var (
@@ -128,8 +127,8 @@ func renderCard(c card, w int, deltas bool) string {
 }
 
 // Render draws the report for cur. hist holds earlier records of the same file and
-// profile (oldest first); other is the latest record of the sibling profile, if any.
-func Render(cur history.Record, hist []history.Record, other *history.Record, width int) string {
+// profile (oldest first); runs are only ever compared within one profile.
+func Render(cur history.Record, hist []history.Record, width int) string {
 	if width > 140 {
 		width = 140
 	}
@@ -185,9 +184,6 @@ func Render(cur history.Record, hist []history.Record, other *history.Record, wi
 				out = append(out, indent(s))
 			}
 		}
-	}
-	if f := footer(cur, other, width); f != "" {
-		out = append(out, "", f)
 	}
 	return strings.Join(out, "\n") + "\n"
 }
@@ -388,32 +384,4 @@ func memTimeline(s []measure.Sample) []float64 {
 		out[i] = float64(x.FootprintB)
 	}
 	return out
-}
-
-func footer(cur history.Record, other *history.Record, width int) string {
-	if other == nil || other.Run == nil || cur.Run == nil || other.Run.WallNs <= 0 || cur.Run.WallNs <= 0 ||
-		other.Run.ExitCode != 0 || cur.Run.ExitCode != 0 {
-		return ""
-	}
-	fast, slow := other, &cur
-	if cur.Profile == "fast" {
-		fast, slow = &cur, other
-	}
-	ratio := float64(slow.Run.WallNs) / float64(fast.Run.WallNs)
-	word := "faster"
-	if ratio < 1 {
-		ratio, word = 1/ratio, "slower"
-	}
-	parts := []string{value.Render(fmt.Sprintf("%.1f×", ratio)) + unit.Render(" "+word)}
-	if fast.Run.EnergyNJ > 0 && slow.Run.EnergyNJ > 0 {
-		diff := float64(slow.Run.EnergyNJ) - float64(fast.Run.EnergyNJ)
-		w := "less"
-		if diff < 0 {
-			diff, w = -diff, "more"
-		}
-		parts = append(parts, numUnit(fmtEnergy(diff))+unit.Render(" "+w+" energy"))
-	}
-	line := " " + dim.Render(fast.Profile+" vs "+slow.Profile+" on this code  ") +
-		strings.Join(parts, dim.Render("  ·  "))
-	return truncate(line, width)
 }

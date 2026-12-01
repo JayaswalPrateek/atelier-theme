@@ -68,7 +68,7 @@ test("Ctrl+C stops the program but still shows the report and waits for Enter", 
 	const out = execFileSync("python3", ["-I", path.join(__dirname, "pty_run.py"), script, "looping", "03"],
 		{ env: { ...process.env, XDG_STATE_HOME: dir } }).toString();
 	assert.match(out, /interrupted/, out);
-	assert.match(out, /enter to close/, out);
+	assert.ok(out.includes("\x1b[?25l"), "never reached the close wait: " + out);
 	assert.match(out, /\[exit 0\]/, out);
 });
 
@@ -96,10 +96,10 @@ test("keys typed at the close prompt are not echoed or masked", () => {
 	const file = path.join(dir, "hi.py");
 	fs.writeFileSync(file, 'print("hi there")\n');
 	const script = lib.wrapperScript(lib.commandFor(file, "dev", lib.DEFAULT_COMMANDS), file, "dev");
-	const out = execFileSync("python3", ["-I", path.join(__dirname, "pty_run.py"), script, "enter to close", "78797a"],
+	const out = execFileSync("python3", ["-I", path.join(__dirname, "pty_run.py"), script, "CLOSE_WAIT", "78797a"],
 		{ env: { ...process.env, XDG_STATE_HOME: dir } }).toString();
-	const tail = out.slice(out.indexOf("enter to close"));
-	assert.doesNotMatch(tail, /xyz|●/, tail);
+	const tail = out.slice(out.indexOf("\x1b[?25l"));
+	assert.doesNotMatch(tail, /xyz|●|close/, tail);
 	assert.match(out, /\[exit 0\]/, out);
 });
 
