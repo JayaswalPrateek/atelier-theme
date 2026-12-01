@@ -37,13 +37,13 @@ import (
 
 // rusageV6 holds the fields of rusage_info_v6 that runstat uses, with times already in ns.
 type rusageV6 struct {
-	UserNs, SysNs, PUserNs, PSysNs   uint64
-	Instructions, Cycles             uint64
-	PInstructions, PCycles           uint64
-	EnergyNJ, PEnergyNJ              uint64
-	PhysFootprintB, PeakFootprintB   uint64
-	Pageins, DiskReadB, DiskWriteB   uint64
-	RunnableNs                       uint64
+	UserNs, SysNs, PUserNs, PSysNs uint64
+	Instructions, Cycles           uint64
+	PInstructions, PCycles         uint64
+	EnergyNJ, PEnergyNJ            uint64
+	PhysFootprintB, PeakFootprintB uint64
+	Pageins, DiskReadB, DiskWriteB uint64
+	RunnableNs                     uint64
 }
 
 var (
@@ -61,7 +61,7 @@ func machToNs(v uint64) uint64 {
 			tbNum, tbDen = 1, 1
 		}
 	})
-	return v / tbDen * tbNum + v%tbDen*tbNum/tbDen
+	return v/tbDen*tbNum + v%tbDen*tbNum/tbDen
 }
 
 func readRusage(pid int) (rusageV6, error) {
