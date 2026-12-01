@@ -78,13 +78,16 @@ func Run(argv []string, every time.Duration) (Result, error) {
 	tick := time.NewTicker(every)
 	defer tick.Stop()
 	var waitErr error
+	gotINT := false
 loop:
 	for {
 		select {
 		case waitErr = <-exited:
 			break loop
 		case s := <-sigs:
-			if s != syscall.SIGINT {
+			if s == syscall.SIGINT {
+				gotINT = true // the terminal delivers it to the program too
+			} else {
 				syscall.Kill(pid, s.(syscall.Signal))
 			}
 		case <-tick.C:
@@ -137,6 +140,8 @@ loop:
 		res.Interrupted = ws.Signal() == syscall.SIGINT
 	default:
 		res.ExitCode = ws.ExitStatus()
+		// Programs that catch Ctrl+C (the JVM, Python's KeyboardInterrupt) exit normally.
+		res.Interrupted = gotINT && res.ExitCode != 0
 	}
 	return res, nil
 }

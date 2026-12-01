@@ -74,6 +74,12 @@ func Append(dir string, r Record) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
+	// Timelines are only drawn for the current run; keeping them would bloat every line.
+	if r.Run != nil && r.Run.Samples != nil {
+		run := *r.Run
+		run.Samples = nil
+		r.Run = &run
+	}
 	line, err := json.Marshal(r)
 	if err != nil {
 		return err
@@ -143,6 +149,7 @@ func Compare(cur, prev Record) []Delta {
 		band = 10.0
 	}
 	same := cur.SHA256 != "" && cur.SHA256 == prev.SHA256
+	tiny := cur.Run.WallNs < 50e6 || prev.Run.WallNs < 50e6
 	var out []Delta
 	for _, m := range metrics {
 		c, p := m.get(cur), m.get(prev)
@@ -154,6 +161,9 @@ func Compare(cur, prev Record) []Delta {
 		improved := (pct < 0) != m.higherBetter
 		switch {
 		case pct == 0 || (same && math.Abs(pct) < band):
+			d.Verdict = Noise
+		case same && m.name == "energy" && (tiny || math.Abs(pct) < 10):
+			// Energy counters swing far more than time on short runs.
 			d.Verdict = Noise
 		case improved:
 			d.Verdict = Better

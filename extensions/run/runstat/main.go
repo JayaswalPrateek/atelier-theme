@@ -177,7 +177,7 @@ func cmdReport(args []string, stdout io.Writer) int {
 	if sib := sibling(rec.Profile); sib != "" {
 		oh, _ := history.Load(dir, rec.Source, sib)
 		for i := len(oh) - 1; i >= 0; i-- {
-			if oh[i].Run != nil && oh[i].SHA256 == rec.SHA256 {
+			if oh[i].Run != nil && oh[i].Run.ExitCode == 0 && oh[i].SHA256 == rec.SHA256 {
 				other = &oh[i]
 				break
 			}

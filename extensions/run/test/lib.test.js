@@ -58,3 +58,34 @@ test("appBundleFrom finds the .app bundle", () => {
 	assert.equal(lib.appBundleFrom("/Applications/Visual Studio Code.app/Contents/Resources/app"), "/Applications/Visual Studio Code.app");
 	assert.equal(lib.appBundleFrom("/no/bundle/here"), null);
 });
+
+test("Ctrl+C stops the program but still shows the report and waits for Enter", () => {
+	const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atelier-pty-"));
+	const file = path.join(dir, "loop.py");
+	fs.writeFileSync(file, 'import time\nprint("looping", flush=True)\ntime.sleep(30)\n');
+	const script = lib.wrapperScript(lib.commandFor(file, "dev", lib.DEFAULT_COMMANDS), file, "dev");
+	const out = execFileSync("python3", ["-I", path.join(__dirname, "pty_run.py"), script, "looping", "03"],
+		{ env: { ...process.env, XDG_STATE_HOME: dir } }).toString();
+	assert.match(out, /interrupted/, out);
+	assert.match(out, /enter to close/, out);
+	assert.match(out, /\[exit 0\]/, out);
+});
+
+test("closing the window mid-run leaves no processes and no stats file", () => {
+	const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atelier-hup-"));
+	const file = path.join(dir, "hangs_" + process.pid + ".py");
+	fs.writeFileSync(file, 'import time\nprint("hanging", flush=True)\ntime.sleep(60)\n');
+	// macOS mktemp -t ignores TMPDIR and uses the per-user temp dir: compare before/after.
+	const statsFiles = () => new Set(fs.readdirSync(os.tmpdir()).filter(f => f.startsWith("atelier-run.")));
+	const before = statsFiles();
+	const script = lib.wrapperScript(lib.commandFor(file, "dev", lib.DEFAULT_COMMANDS), file, "dev");
+	execFileSync("python3", ["-I", path.join(__dirname, "pty_run.py"), script, "hanging", "HUP", "10"],
+		{ env: { ...process.env, XDG_STATE_HOME: dir } });
+	execFileSync("sleep", ["1"]);
+	let left = "";
+	try { left = execFileSync("pgrep", ["-f", path.basename(file)]).toString(); } catch { /* none */ }
+	assert.equal(left, "", "processes left: " + left);
+	assert.deepEqual([...statsFiles()].filter(f => !before.has(f)), [], "stats file left behind");
+});

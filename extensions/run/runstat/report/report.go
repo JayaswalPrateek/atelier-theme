@@ -138,11 +138,15 @@ func Render(cur history.Record, hist []history.Record, other *history.Record, wi
 	if width < 40 {
 		width = 40
 	}
+	// Only clean runs are compared: a crash or Ctrl+C says nothing about speed.
+	clean := func(r *measure.Result) bool { return r != nil && r.ExitCode == 0 && !r.Interrupted }
 	var prev *history.Record
-	for i := len(hist) - 1; i >= 0; i-- {
-		if hist[i].Run != nil {
-			prev = &hist[i]
-			break
+	if clean(cur.Run) {
+		for i := len(hist) - 1; i >= 0; i-- {
+			if clean(hist[i].Run) {
+				prev = &hist[i]
+				break
+			}
 		}
 	}
 	deltaOf := map[string]history.Delta{}
@@ -412,7 +416,8 @@ func memTimeline(s []measure.Sample) []float64 {
 }
 
 func footer(cur history.Record, other *history.Record, width int) string {
-	if other == nil || other.Run == nil || cur.Run == nil || other.Run.WallNs <= 0 || cur.Run.WallNs <= 0 {
+	if other == nil || other.Run == nil || cur.Run == nil || other.Run.WallNs <= 0 || cur.Run.WallNs <= 0 ||
+		other.Run.ExitCode != 0 || cur.Run.ExitCode != 0 {
 		return ""
 	}
 	fast, slow := other, &cur

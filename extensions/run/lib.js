@@ -45,7 +45,12 @@ function commandFor(filePath, profile, map) {
 // The fish script kitty runs: the command, the report, then wait for Enter.
 function wrapperScript(cmd, filePath, profile) {
 	return [
-		"set -l s (mktemp -t atelier-run)",
+		// fish -c has job control off, so Ctrl+C would also cancel this script and skip the
+		// report. With it on, the program runs in its own process group and gets Ctrl+C alone.
+		"status job-control full",
+		"set -g s (mktemp -t atelier-run)",
+		// Closing the window mid-run (SIGHUP) still removes the stats file.
+		"function __atelier_run_cleanup --on-signal HUP --on-signal TERM; rm -f $s; exit 129; end",
 		cmd,
 		"echo",
 		`runstat report $s --source ${fishQuote(filePath)} --profile ${profile}`,

@@ -1,6 +1,7 @@
 package measure
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -113,21 +114,60 @@ func TestForwardsHangup(t *testing.T) {
 	}
 }
 
-func TestInterrupt(t *testing.T) {
+// startInterruptible runs script under Run; the script must write its pid to $PIDFILE.
+func startInterruptible(t *testing.T, script string) (chan Result, int) {
+	t.Helper()
+	pidfile := filepath.Join(t.TempDir(), "pid")
+	t.Setenv("PIDFILE", pidfile)
 	done := make(chan Result, 1)
 	go func() {
-		r, _ := Run([]string{"/bin/sleep", "30"}, every)
+		r, _ := Run([]string{"sh", "-c", script}, every)
 		done <- r
 	}()
-	time.Sleep(200 * time.Millisecond)
-	out, _ := exec.Command("pkill", "-INT", "-f", "^/bin/sleep 30$").CombinedOutput()
-	_ = out
+	deadline := time.Now().Add(2 * time.Second)
+	for time.Now().Before(deadline) {
+		if b, err := os.ReadFile(pidfile); err == nil && len(b) > 0 {
+			var pid int
+			fmt.Sscan(string(b), &pid)
+			if pid > 0 {
+				return done, pid
+			}
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	t.Fatal("child never wrote its pid")
+	return nil, 0
+}
+
+// Ctrl+C in a terminal signals the whole foreground group: runstat and the program.
+func interruptGroup(child int) {
+	syscall.Kill(os.Getpid(), syscall.SIGINT)
+	syscall.Kill(child, syscall.SIGINT)
+}
+
+func TestInterrupt(t *testing.T) {
+	done, pid := startInterruptible(t, `echo $$ > "$PIDFILE"; exec sleep 30`)
+	interruptGroup(pid)
 	select {
 	case r := <-done:
 		if !r.Interrupted {
 			t.Errorf("Interrupted = false (Signal=%q)", r.Signal)
 		}
 	case <-time.After(2 * time.Second):
-		t.Fatal("Run did not return after SIGINT to child")
+		t.Fatal("Run did not return after SIGINT")
+	}
+}
+
+func TestInterruptHandledByProgram(t *testing.T) {
+	// Like the JVM: catches SIGINT and exits 130 instead of dying by the signal.
+	done, pid := startInterruptible(t, `echo $$ > "$PIDFILE"; trap 'exit 130' INT; while :; do sleep 0.05; done`)
+	interruptGroup(pid)
+	select {
+	case r := <-done:
+		if !r.Interrupted || r.ExitCode != 130 {
+			t.Errorf("Interrupted=%v ExitCode=%d, want true/130", r.Interrupted, r.ExitCode)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("Run did not return")
 	}
 }

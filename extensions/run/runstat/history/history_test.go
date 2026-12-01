@@ -143,3 +143,26 @@ func TestBestIgnoresFailures(t *testing.T) {
 		t.Errorf("Best = %d, want 5ms (crash excluded)", w)
 	}
 }
+
+func TestEnergyNoiseOnTinyRuns(t *testing.T) {
+	cur, prev := rec("s", 5), rec("s", 5)
+	prev.Run.EnergyNJ, cur.Run.EnergyNJ = 1_000_000, 1_520_000 // +52% on a 5 ms run
+	d, ok := find(Compare(cur, prev), "energy")
+	if !ok || d.Verdict != Noise {
+		t.Errorf("tiny-run energy +52%%: %+v, want Noise", d)
+	}
+}
+
+func TestAppendDropsSamples(t *testing.T) {
+	dir := t.TempDir()
+	r := rec("x", 1)
+	r.Run.Samples = make([]measure.Sample, 1000)
+	Append(dir, r)
+	got, _ := Load(dir, "/a/b c.cpp", "dev")
+	if len(got) != 1 || got[0].Run.Samples != nil {
+		t.Errorf("samples stored in history: %d", len(got[0].Run.Samples))
+	}
+	if len(r.Run.Samples) != 1000 {
+		t.Error("Append modified the caller's record")
+	}
+}

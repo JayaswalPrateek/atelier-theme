@@ -180,3 +180,27 @@ func TestRenderNoTruncatedValuesAt100(t *testing.T) {
 		}
 	}
 }
+
+func TestCrashedRunIsNotABaseline(t *testing.T) {
+	h := past()
+	crashed := current()
+	crashed.Run = run(50) // 50 ms then segfault
+	crashed.Run.Signal, crashed.Run.ExitCode = "SIGSEGV", 139
+	h = append(h, crashed)
+	out := ansi.Strip(Render(current(), h, nil, 100))
+	if strings.Contains(out, "+644%") || strings.Contains(out, "+644") {
+		t.Errorf("delta computed against a crashed run:\n%s", out)
+	}
+	if !strings.Contains(out, "−8.4%") {
+		t.Errorf("expected delta vs last clean run (−8.4%%):\n%s", out)
+	}
+}
+
+func TestNoDeltasForCrashedCurrent(t *testing.T) {
+	c := current()
+	c.Run.Signal, c.Run.ExitCode = "SIGSEGV", 139
+	out := ansi.Strip(Render(c, past(), nil, 100))
+	if strings.Contains(out, "−8.4%") || strings.Contains(out, "≈") {
+		t.Errorf("deltas shown for a crashed run:\n%s", out)
+	}
+}

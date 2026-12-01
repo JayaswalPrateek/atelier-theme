@@ -78,7 +78,15 @@ end
 function case_pyx_723_uses_uv
     set -l d (tmpwork); cd $d
     set -l out (pyx -n dev script723.py 2>&1)
-    check pyx_723_uses_uv string match -q '*uv run*--script*' -- "$out"
+    check pyx_723_uses_uv string match -q '*uv sync*--script*' -- "$out"
+end
+function case_pyx_723_measures_python
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    set -l out (pyx --stats $s dev script723.py 2>/dev/null)
+    set -l prog (jqget $s '.run.argv[0]')
+    check pyx_723_measures_python string match -q '*/bin/python*' -- $prog
+    and check pyx_723_runs_with_dev_flags test (jqget $s '.run.argv[1]') = -X
 end
 function case_pyx_stats
     set -l d (tmpwork); cd $d
@@ -188,6 +196,26 @@ function case_javax_stats
     set -l s (mktemp)
     javax --stats $s dev Hello.java >/dev/null 2>&1
     check javax_stats test (jqget $s .run.exit_code) = 0 -a (string match -q '*27*' -- (jqget $s .build.toolchain); and echo y; or echo n) = y
+end
+
+# ---- review fixes
+function case_jsx_fast_no_bogus_flags
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    jsx --stats $s fast hello.js >/dev/null 2>&1
+    check jsx_fast_no_bogus_flags test (jqget $s .build.flags) = null -a (jqget $s .run.exit_code) = 0
+end
+function case_javax_fast_no_bogus_flags
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    javax --stats $s fast Hello.java >/dev/null 2>&1
+    check javax_fast_no_bogus_flags test (jqget $s .build.flags) = null
+end
+function case_javax_toolchain_readable
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    javax --stats $s fast Hello.java >/dev/null 2>&1
+    check javax_toolchain_readable string match -qr '^OpenJDK 27' -- (jqget $s .build.toolchain)
 end
 
 set -l prefix $argv[1]
