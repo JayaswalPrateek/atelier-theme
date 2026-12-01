@@ -1,7 +1,7 @@
 ---
 # DO NOT TOUCH — Managed by doc writer
 ContentId: 113b458a-3692-4ccf-a181-048bd572a120
-DateApproved: 11/4/2026
+DateApproved: 11/25/2026
 
 # Summarize the whole topic in less than 300 characters for SEO purpose
 MetaDescription: A guide to creating Color Theme in Visual Studio Code
@@ -70,7 +70,7 @@ Enable semantic highlighting for a specific theme:
 },
 ```
 
-Themes can define theming rules for semantic tokens as described in the [Syntax Highlighting guide](/api/language-extensions/syntax-highlight-guide#semantic-theming).
+Themes can define theming rules for semantic tokens as described in the [Semantic Highlighting guide](/api/language-extensions/semantic-highlight-guide#theming).
 
 ## Create a new Color Theme
 

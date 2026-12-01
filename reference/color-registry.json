@@ -1,6 +1,6 @@
 {
- "vscodeCommit": "b4bd9bd3c0171f72f54d742b8152db735fd9ce0a",
- "extracted": "2026-11-08",
+ "vscodeCommit": "661626d0e72f97806550790a98fb87116c9db825",
+ "extracted": "2026-12-01",
  "colors": [
   {
    "id": "diffEditor.move.border",
@@ -947,7 +947,7 @@
    "id": "editorSuggestWidget.focusHighlightForeground",
    "file": "src/vs/editor/contrib/suggest/browser/suggestWidget.ts",
    "description": "Color of the match highlights in the suggest widget when an item is focused.",
-   "defaultsSrc": "({ dark: listFocusHighlightForeground, light: listFocusHighlightForeground, hcDark: editorSuggestWidgetSelectedForeground, hcLight: editorSuggestWidgetSelectedForeground })"
+   "defaultsSrc": "({ dark: editorSuggestWidgetFocusHighlightForegroundDefault, light: editorSuggestWidgetFocusHighlightForegroundDefault, hcDark: editorSuggestWidgetSelectedForeground, hcLight: editorSuggestWidgetSelectedForeground })"
   },
   {
    "id": "editorSuggestWidgetStatus.foreground",
@@ -3094,6 +3094,13 @@
    "defaultsSrc": "(overviewRulerInfo)"
   },
   {
+   "id": "agentSessionNeedsInput.foreground",
+   "constName": "agentSessionNeedsInputForeground",
+   "file": "src/vs/workbench/common/agentsColors.ts",
+   "description": "Foreground color of agent session indicators that need input, including row markers in high contrast themes.",
+   "defaultsSrc": "({ dark: listWarningForeground, light: '#B36B00', hcDark: editorWarningForeground, hcLight: '#806600' })"
+  },
+  {
    "id": "agents.background",
    "constName": "agentsBackground",
    "file": "src/vs/workbench/common/agentsColors.ts",
@@ -3141,6 +3148,20 @@
    "file": "src/vs/workbench/common/agentsColors.ts",
    "description": "Border color of the bottom panel in the agent sessions window.",
    "defaultsSrc": "(agentsPanelBorder)"
+  },
+  {
+   "id": "agentsActivityBar.background",
+   "constName": "agentsActivityBarBackground",
+   "file": "src/vs/workbench/common/agentsColors.ts",
+   "description": "Background color of the docked Session Activity Bar in the Agents window.",
+   "defaultsSrc": "(Color.transparent)"
+  },
+  {
+   "id": "agentsActivityBar.border",
+   "constName": "agentsActivityBarBorder",
+   "file": "src/vs/workbench/common/agentsColors.ts",
+   "description": "Border color of the docked Session Activity Bar in the Agents window.",
+   "defaultsSrc": "(Color.transparent)"
   },
   {
    "id": "agentsGradient.tintColor",
@@ -3405,7 +3426,7 @@
    "id": "tab.divider",
    "constName": "TAB_DIVIDER",
    "file": "src/vs/workbench/common/theme.ts",
-   "description": "Color of dividers between editor tabs.",
+   "description": "Color of dividers between tabs.",
    "defaultsSrc": "(TAB_BORDER)"
   },
   {
@@ -5022,6 +5043,13 @@
    "file": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
    "description": "Color of background for currently selected or hovered comment range.",
    "defaultsSrc": "(transparent(unresolvedCommentBorder, .1))"
+  },
+  {
+   "id": "editorCommentsWidget.rangeBorder",
+   "constName": "commentThreadRangeBorder",
+   "file": "src/vs/workbench/contrib/comments/browser/commentColors.ts",
+   "description": "Color of the outline around the code that a floating comment thread is about, and of the line connecting the thread to that code, when the thread is neither resolved nor unresolved.",
+   "defaultsSrc": "(unresolvedCommentBorder)"
   },
   {
    "id": "editorGutter.commentRangeForeground",
@@ -7045,6 +7073,9 @@
   "src/vs/editor/contrib/peekView/browser/peekView.ts": {
    "IPeekViewService": "(createDecorator('IPeekViewService'))",
    "defaultOptions": "({\n    headerBackgroundColor: Color.white,\n    primaryHeadingColor: Color.fromHex('#333333'),\n    secondaryHeadingColor: Color.fromHex('#6c6c6cb3')\n})"
+  },
+  "src/vs/editor/contrib/suggest/browser/suggestWidget.ts": {
+   "editorSuggestWidgetFocusHighlightForegroundDefault": "(ifDefinedThenElse(editorSuggestWidgetSelectedBackground, listFocusHighlightForeground, quickInputListFocusHighlightForeground))"
   },
   "src/vs/editor/contrib/wordHighlighter/browser/highlightDecorations.ts": {
    "_WRITE_OPTIONS": "(ModelDecorationOptions.register({\n    description: 'word-highlight-strong',\n    stickiness: TrackedRangeStickiness.NeverGrowsWhenTypingAtEdges,\n    className: 'wordHighlightStrong',\n    overviewRuler: {\n        color: themeColorFromId(overviewRulerWordHighlightStrongForeground),\n        position: OverviewRulerLane.Center\n    },\n    minimap: {\n        color: themeColorFromId(minimapSelectionOccurrenceHighlight),\n        position: MinimapPosition.Inline\n    },\n}))",
