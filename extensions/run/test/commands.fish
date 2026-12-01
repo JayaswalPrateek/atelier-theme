@@ -130,6 +130,41 @@ function case_jsx_prof_writes_cpuprofile
     check jsx_prof_writes_cpuprofile test (count $files) -ge 1
 end
 
+# ---- gox
+function case_gox_dev
+    set -l d (tmpwork); cd $d
+    set -l out (gox dev hello.go -- a 2>/dev/null)
+    check gox_dev string match -q '*hello from Go*a*' -- "$out"
+end
+function case_gox_race_detected
+    set -l d (tmpwork); cd $d
+    set -l out (gox dev race.go 2>&1)
+    set -l st $status
+    set -l races (string match '*DATA RACE*' -- $out | count)
+    check gox_race_detected test $st -eq 66 -a $races -ge 1
+end
+function case_gox_fast_binary_exists
+    set -l d (tmpwork); cd $d
+    gox fast hello.go >/dev/null 2>&1
+    check gox_fast_binary_exists test -x build/fast/hello
+end
+function case_gox_stats
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    gox --stats $s fast hello.go >/dev/null 2>&1
+    check gox_stats test (jqget $s .run.exit_code) = 0 -a (jqnum $s .build.binary_b) -gt 0 -a (jqnum $s .build.time_ns) -gt 0
+end
+function case_gox_lint
+    set -l d (tmpwork); cd $d
+    gox lint hello.go >/dev/null 2>&1
+    check gox_lint test $status -eq 0
+end
+function case_gox_test
+    set -l d (tmpwork); cd $d
+    set -l out (gox test hello_test.go 2>&1)
+    check gox_test string match -q '*ok*' -- "$out"
+end
+
 set -l prefix $argv[1]
 for f in (functions -a | string match -r '^case_.*' | sort)
     set -l name (string replace case_ '' $f)
