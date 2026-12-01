@@ -5,8 +5,13 @@
  */
 
 
-/* UI font: Recursive Sans Linear Static (proportional Recursive, CASL 0), with the macOS system font as fallback. */
+/* UI font: Recursive Sans Linear Static (proportional Recursive, CASL 0), with the macOS system font as fallback.
+   VS Code sets its own font on .monaco-workbench.mac (two classes), which beats a
+   plain .monaco-workbench rule, so the platform classes are listed too. */
 .monaco-workbench,
+.monaco-workbench.mac,
+.monaco-workbench.windows,
+.monaco-workbench.linux,
 .monaco-workbench .quick-input-widget,
 .monaco-workbench .quick-input-filter .monaco-inputbox input {
     font-family: 'Recursive Sans Linear Static', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -53,24 +58,27 @@
     height: 95% !important;
 }
 
-/* Floating widgets: rounded and blurred, on the theme's warm elevation greys. */
+/* Floating widgets: rounded and blurred, on the theme's warm elevation greys.
+   Same glass as VS Code's Modern UI pop-ups (menus, Command Palette, hovers,
+   notifications): their opacity comes from workbench.modernUIFrostedGlassOpacity
+   through --modern-ui-glass-opacity (92% if it isn't set), and a 12px blur. */
 .editor-widget.suggest-widget.visible {
-    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) 92%, transparent) !important;
-    backdrop-filter: blur(10px);
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) var(--modern-ui-glass-opacity, 92%), transparent) !important;
+    backdrop-filter: blur(12px);
     border-radius: 10px !important;
 }
 
 .suggest-details {
-    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) 92%, transparent) !important;
-    backdrop-filter: blur(10px);
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) var(--modern-ui-glass-opacity, 92%), transparent) !important;
+    backdrop-filter: blur(12px);
     margin-left: 8px !important;
     border-radius: 10px !important;
     padding: 4px !important;
 }
 
 .editor-widget.parameter-hints-widget.visible {
-    background-color: color-mix(in srgb, var(--vscode-editorWidget-background) 92%, transparent) !important;
-    backdrop-filter: blur(10px);
+    background-color: color-mix(in srgb, var(--vscode-editorWidget-background) var(--modern-ui-glass-opacity, 92%), transparent) !important;
+    backdrop-filter: blur(12px);
     border-radius: 10px !important;
     padding: 4px !important;
 }
@@ -89,13 +97,14 @@
     border-radius: 6px !important;
 }
 
-/* Tooltip box style */
+/* Tooltip box style. The glass itself (tint and blur) is VS Code's own Modern UI
+   one, painted on a ::before layer at workbench.modernUIFrostedGlassOpacity; it
+   makes the hover's own background transparent, so a background or a second
+   backdrop-filter here would only blur twice. */
 .monaco-hover {
     box-shadow: 0px 8px 32px var(--vscode-widget-shadow) !important;
-    backdrop-filter: blur(16px) !important;
     border-radius: 8px !important;
     margin-bottom: 8px !important;
-    background-color: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 92%, transparent) !important;
 }
 
 .monaco-resizable-hover {
@@ -411,8 +420,8 @@ a.action-label.codicon.codicon-gear {
    of VS Code's flat, square inline-styled container. The container is the
    picker's only unclassed child, and its inline styles need !important. */
 .monaco-breadcrumbs-picker > div:not(.arrow) {
-    background: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 92%, transparent) !important;
-    backdrop-filter: blur(16px) !important;
+    background: color-mix(in srgb, var(--vscode-editorHoverWidget-background) var(--modern-ui-glass-opacity, 92%), transparent) !important;
+    backdrop-filter: blur(12px) !important;
     border: 1px solid var(--vscode-editorHoverWidget-border) !important;
     border-radius: 8px !important;
     box-shadow: 0px 8px 32px var(--vscode-widget-shadow) !important;
