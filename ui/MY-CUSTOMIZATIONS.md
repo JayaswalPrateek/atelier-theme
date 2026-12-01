@@ -4,14 +4,14 @@ Everything changed on 2026-11-29 to tidy up the VS Code UI, where each piece
 lives, and how likely it is to break. Written so it can be picked up later
 without the original chat.
 
-This folder (`~/.config/vscode-ui/`) started as a copy of the Smooth UI
+This folder (`ui/` in the atelier repo, formerly `~/.config/vscode-ui/`) started as a copy of the Smooth UI
 project (see `README.md`). `css.css` and `js.js` are my edited versions, loaded
 into VS Code by the **Custom CSS and JS Loader** extension
 (`be5invis.vscode-custom-css`) through `vscode_custom_css.imports` in
 `settings.json`.
 
 
-## 1. Custom CSS (`~/.config/vscode-ui/css.css`, near the end of the file)
+## 1. Custom CSS (`ui/css.css`, near the end of the file)
 
 | # | What it does | How |
 |---|---|---|
@@ -29,7 +29,7 @@ into VS Code by the **Custom CSS and JS Loader** extension
 | 12 | Same chevron while a selection spans several lines (added 2026-11-30) | `js.js` adds `.atelier-collapsed` to the slot; every crumb after the first is hidden and the first shows only the chevron (its dropdown lists the top-level symbols) |
 
 
-## 1b. Custom JS (`~/.config/vscode-ui/js.js`, added 2026-11-30)
+## 1b. Custom JS (`ui/js.js`, added 2026-11-30)
 
 - Second block: breadcrumbs in the status bar, see section 5.
 - Third block: the editor selection item (`status.editor.selection`) shows

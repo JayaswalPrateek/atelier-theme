@@ -50,7 +50,10 @@ tools/extract-registry.js, tools/sync-vscode.sh   refresh the VS Code color regi
 reference/         upstream docs, VS Code's default themes, the registry snapshot, COLORS.md
 atelier            the original patched Gruvbox Material JSON, kept for reference
 extensions/        the companion extensions, each packaged and published on its own
+ui/                personal custom CSS/JS layer (not packaged), see below
 ```
+
+`ui/` is a git subtree of [Smooth UI](https://github.com/7hebel/vscode-ext-smooth-ui) by 7hebel, adapted to Atelier Black and loaded through the Custom CSS and JS Loader extension (`vscode_custom_css.imports` pointing at `ui/css.css` and `ui/js.js`). It is not part of any published extension. `ui/update.sh` merges new upstream commits into `ui/` only when they merge cleanly; `ui/MY-CUSTOMIZATIONS.md` lists every change.
 
 `themes/atelier-dark-color-theme.json` is a build output. Edit `src/` and run `npm run build`.
 

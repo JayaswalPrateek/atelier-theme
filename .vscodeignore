@@ -10,3 +10,4 @@ atelier
 .gitignore
 images/icon.svg
 extensions/**
+ui/**
