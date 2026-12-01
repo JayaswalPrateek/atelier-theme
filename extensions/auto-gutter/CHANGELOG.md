@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- `settings.json` no longer marks `editor.lineDecorationsWidth` as an "Unknown Configuration Setting". VS Code reads the setting but never declares it, so the extension now declares it.
+- The extension now writes the setting through the VS Code settings API instead of editing `settings.json` itself, so it also follows the active profile.
+
 ## 0.1.1
 
 - The column never hid. VS Code refuses to write `editor.lineDecorationsWidth` through the settings API because it is not a registered setting, so the extension now edits `settings.json` directly.

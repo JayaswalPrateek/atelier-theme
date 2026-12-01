@@ -2,7 +2,7 @@
 	"name": "atelier-auto-gutter",
 	"displayName": "Atelier Auto Gutter",
 	"description": "Removes the empty gutter column next to your code and brings it back only while git change bars need it.",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"publisher": "jayaswalprateek",
 	"author": {
 		"name": "Prateek Jayaswal"
@@ -43,6 +43,22 @@
 		"onStartupFinished"
 	],
 	"main": "./extension.js",
+	"contributes": {
+		"configuration": {
+			"title": "Atelier Auto Gutter",
+			"properties": {
+				"editor.lineDecorationsWidth": {
+					"type": [
+						"number",
+						"string"
+					],
+					"default": 10,
+					"scope": "language-overridable",
+					"markdownDescription": "Width of the column in front of each line where git draws its change bars, in pixels or as `\"<n>ch\"`. VS Code reads this setting but does not declare it, so Atelier Auto Gutter declares it to make VS Code accept it. The extension sets it to `0` while no visible file needs git bars and to `#scm.diffDecorationsGutterWidth#` while one does."
+				}
+			}
+		}
+	},
 	"scripts": {
 		"package": "npx @vscode/vsce package --no-gitHubIssueLinking",
 		"publish:vsce": "npx @vscode/vsce publish --packagePath atelier-auto-gutter-$npm_package_version.vsix",

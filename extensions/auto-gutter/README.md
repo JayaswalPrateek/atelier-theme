@@ -17,7 +17,7 @@ Untracked files, git-ignored files and files outside a repository never get bars
 
 ## Good to know
 
-- **It edits your user `settings.json` directly.** `editor.lineDecorationsWidth` is not a registered VS Code setting, so the settings API refuses to write it; the extension rewrites just that one line in the file instead (adding it at the top the first time). It skips the write while `settings.json` is open with unsaved changes. If you use Settings Sync, that line syncs too. VS Code has no per-editor gutter width, so a setting is the only lever.
+- **It changes your user settings.** VS Code reads `editor.lineDecorationsWidth` but never declares it, so the extension declares it. That way the settings API can write it and `settings.json` no longer marks it as an unknown setting. A write is skipped while `settings.json` is open with unsaved changes. If you use Settings Sync, the value syncs too. VS Code has no per-editor gutter width, so a setting is the only lever.
 - **One value for every editor.** With split editors, one changed file shows the column in all of them.
 - **One value for every window.** User settings are shared, so only the focused window updates the value.
 - **Text shifts sideways** by the bar width when the column appears or disappears.
