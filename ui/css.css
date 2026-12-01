@@ -1,0 +1,445 @@
+/*
+ * Smooth UI, adjusted for Atelier Black.
+ * Shapes, blur and motion only. Every color comes from the active theme
+ * through VS Code's --vscode-* variables, so nothing here repaints the chrome.
+ */
+
+
+/* UI font: Recursive Sans Linear Static (proportional Recursive, CASL 0), with the macOS system font as fallback. */
+.monaco-workbench,
+.monaco-workbench .quick-input-widget,
+.monaco-workbench .quick-input-filter .monaco-inputbox input {
+    font-family: 'Recursive Sans Linear Static', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+
+/* Remove the "+" new tab button. In single-tab mode VS Code forgets to hide
+   it when its menu is empty, so it lingers next to the breadcrumbs. */
+.monaco-workbench .tabs-bar-add-tab {
+    display: none !important;
+}
+
+
+/* Remove settings icon. */
+.action-label.codicon.codicon-settings-view-bar-icon {
+    display: none !important;
+}
+
+
+/* Remove tips from home page. */
+.watermark-box {
+    display: none !important;
+}
+
+
+/* Animations */
+.monaco-list-row {
+    transition: top .2s;
+}
+
+.tab,
+.tab.selected {
+    transition: background-color .4s, border .4s;
+}
+
+
+/* Code highlight: rounded, colors from the theme. */
+.cdr.selectionHighlight,
+.cdr.wordHighlight,
+.cdr.wordHighlightStrong,
+.bracket-highlighting-0,
+.cdr.hoverHighlight {
+    border-radius: 5px !important;
+    height: 95% !important;
+}
+
+/* Floating widgets: rounded and blurred, on the theme's warm elevation greys. */
+.editor-widget.suggest-widget.visible {
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) 92%, transparent) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 10px !important;
+}
+
+.suggest-details {
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) 92%, transparent) !important;
+    backdrop-filter: blur(10px);
+    margin-left: 8px !important;
+    border-radius: 10px !important;
+    padding: 4px !important;
+}
+
+.editor-widget.parameter-hints-widget.visible {
+    background-color: color-mix(in srgb, var(--vscode-editorWidget-background) 92%, transparent) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 10px !important;
+    padding: 4px !important;
+}
+
+/* Tabs: keep the theme's grey underline for the active tab. */
+.tab {
+    margin-left: 8px !important;
+}
+
+.tabs-container {
+    margin-bottom: 4px;
+}
+
+/* Color picker */
+.colorpicker-color-decoration {
+    border-radius: 6px !important;
+}
+
+/* Tooltip box style */
+.monaco-hover {
+    box-shadow: 0px 8px 32px var(--vscode-widget-shadow) !important;
+    backdrop-filter: blur(16px) !important;
+    border-radius: 8px !important;
+    margin-bottom: 8px !important;
+    background-color: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 92%, transparent) !important;
+}
+
+.monaco-resizable-hover {
+    padding: 4px !important;
+}
+
+/* Remove background for lists */
+.monaco-list-rows {
+    background: transparent !important;
+}
+
+/* Hide sidebar title action buttons */
+.monaco-workbench .part.sidebar .title-actions .actions-container {
+    display: none;
+}
+
+/* Slim scrollbars, colors from the theme. */
+.monaco-scrollable-element > .scrollbar.vertical > .slider {
+    width: 2px !important;
+    right: 1px !important;
+    left: auto !important;
+    border-radius: 50px !important;
+}
+
+.monaco-scrollable-element > .scrollbar.horizontal > .slider {
+    height: 2px !important;
+    bottom: 1px !important;
+    top: auto !important;
+    border-radius: 50px !important;
+}
+
+/* More rounded notifications. */
+.monaco-workbench > .notifications-toasts .notification-toast-container > .notification-toast {
+    border-radius: 10px !important;
+}
+
+/* Sidebar title: no uppercase. */
+.monaco-workbench .part.sidebar > .title > .title-label h2 {
+    text-transform: none !important;
+}
+
+/* File Explorer rows: rounded on the right, colors from the theme. */
+.explorer-folders-view .monaco-list-row.selected,
+.explorer-folders-view .monaco-list-row.focused,
+.explorer-folders-view .monaco-list-row:hover {
+    border-radius: 0px 6px 6px 0px !important;
+}
+
+
+/* Command palette */
+.quick-input-filter .monaco-inputbox {
+    border-radius: 8px !important;
+    padding: 4px !important;
+    border: 1px solid var(--vscode-input-border) !important;
+    font-size: 14px !important;
+    margin-bottom: 16px !important;
+}
+
+.quick-input-widget {
+    top: 25% !important;
+    border-radius: 8px !important;
+}
+
+a.action-label.codicon.codicon-gear {
+    opacity: .4;
+}
+
+#command-blur {
+    position: absolute;
+    z-index: 100;
+    width: 100%;
+    height: 100%;
+    background: color-mix(in srgb, var(--vscode-editor-background) 45%, transparent);
+    top: 0;
+    left: 0;
+    backdrop-filter: blur(8px);
+    transition: opacity .3s;
+}
+
+/* Input placeholders */
+.monaco-inputbox input::placeholder {
+    color: var(--vscode-input-placeholderForeground) !important;
+}
+
+
+/* Remove vscode icon */
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon:not(.codicon) {
+    background-image: none !important;
+}
+
+
+/* Current line */
+@keyframes fadeInAnim {
+    from {
+        opacity: .8;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.current-line.current-line-exact {
+    border-radius: 4px;
+    animation: fadeInAnim 0.25s forwards;
+}
+
+
+/* Panel tabs (Problems, Output, Debug Console, Terminal...): bold active label. */
+.monaco-workbench .part.panel .composite-bar .action-item.checked .action-label {
+    font-weight: 600 !important;
+}
+
+
+/* Hover tooltips: no little pointer arrow (the "v" under status bar tooltips). */
+.monaco-workbench .workbench-hover-pointer {
+    display: none !important;
+}
+
+
+/* Panel Toggle status bar button (Atelier Panel Toggle): the chevron points up
+   while the panel is closed and flips down while it is open. VS Code adds
+   .visible to the split-view slot that holds the panel when it is shown. */
+.monaco-workbench:has(.split-view-view.visible > #workbench\.parts\.panel)
+    .statusbar-item[id^="jayaswalprateek.atelier-panel-toggle."] .codicon {
+    transform: rotate(180deg);
+}
+
+
+/* Inlay hints: breathing room between the hint pill and the code around it.
+   VS Code styles each hint part with a generated "dyn-rule-*" class (the same
+   factory also paints color swatches, excluded here). A hint can be several
+   adjacent parts, so the margin goes only on the outer edges of each run. */
+.monaco-editor .view-line span[class*="dyn-rule-"]:not(.colorpicker-color-decoration):not(span[class*="dyn-rule-"] + span) {
+    margin-left: 0.3em;
+}
+
+.monaco-editor .view-line span[class*="dyn-rule-"]:not(.colorpicker-color-decoration):not(:has(+ span[class*="dyn-rule-"])) {
+    margin-right: 0.3em;
+}
+
+
+/* Source control branch item in the status bar: branch name only, no icon.
+   status.scm.0 is the checkout item; the sync item next to it is status.scm.1.
+   The label uses white-space: pre, so switch to nowrap to drop the space that
+   followed the icon. */
+.monaco-workbench .part.statusbar #status\.scm\.0 .codicon {
+    display: none !important;
+}
+
+.monaco-workbench .part.statusbar #status\.scm\.0 > .statusbar-item-label {
+    white-space: nowrap !important;
+}
+
+
+/* Breadcrumbs in the status bar (js.js moves the active editor's breadcrumbs
+   into #atelier-statusbar-breadcrumbs). Sized to their content, at most 40%
+   of the status bar; when longer, the start is cut so the innermost symbol
+   stays visible. */
+.monaco-workbench .part.statusbar #atelier-statusbar-breadcrumbs {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 40vw;
+    height: 100%;
+    overflow: hidden;
+}
+
+#atelier-statusbar-breadcrumbs .breadcrumbs-control {
+    display: flex;
+    height: 100%;
+    min-width: 0;
+}
+
+#atelier-statusbar-breadcrumbs .breadcrumbs-control.hidden {
+    display: none;
+}
+
+/* A modal editor (Settings etc. when workbench.editor.useModal is on) has its
+   own header; the slot would show the editor behind it. */
+.monaco-workbench:has(.modal-editor-part) #atelier-statusbar-breadcrumbs {
+    display: none;
+}
+
+/* VS Code sized these for the old row above the editor. */
+#atelier-statusbar-breadcrumbs .monaco-scrollable-element,
+#atelier-statusbar-breadcrumbs .monaco-breadcrumbs {
+    width: auto !important;
+    height: 100% !important;
+}
+
+#atelier-statusbar-breadcrumbs .monaco-breadcrumbs {
+    background-color: transparent !important;
+}
+
+/* Status bar colors instead of the slightly brighter breadcrumb ones: plain
+   crumbs, separators and the empty-crumb chevron use statusBar.foreground;
+   hovered, focused and selected ones the status bar hover color. The
+   breadcrumb widget reads these variables, so remapping them here covers
+   every crumb state. Symbol icons keep their own colors; the dropdown lives
+   outside this slot and is unaffected. */
+#atelier-statusbar-breadcrumbs {
+    --vscode-breadcrumb-foreground: var(--vscode-statusBar-foreground);
+    --vscode-breadcrumb-focusForeground: var(--vscode-statusBarItem-hoverForeground);
+    --vscode-breadcrumb-activeSelectionForeground: var(--vscode-statusBarItem-hoverForeground);
+}
+
+/* The editor type picker ("Text Editor ⌄", shown when a file has several
+   editors) is capped at 40% of the bar it sits in; here that bar is only as
+   wide as its content, so the cap would cut the label. */
+#atelier-statusbar-breadcrumbs .breadcrumbs-editor-type {
+    max-width: none;
+}
+
+/* Gap between a crumb's icon and its label. VS Code sets it with rules scoped
+   to the editor title (.part.editor ... .breadcrumbs-control), which stop
+   matching once the breadcrumbs live in the status bar, leaving symbol icons
+   flush against their names. Same gap for symbol and file icons. */
+#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item .outline-element-icon,
+#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item .codicon[class*="codicon-symbol-"] {
+    padding-right: 4px;
+}
+
+#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item .monaco-icon-label::before {
+    padding-right: 4px;
+}
+
+/* The ">" after the last crumb is kept as the divider before the file name,
+   but the glyph sits off-center in its 16px box and the name item adds its
+   own margin and padding: measured 5.8px of space before the glyph and
+   12.1px after it. The whole slot overlaps the name item by 6px (the crumbs
+   move toward the name) so both sides match, like the gap between two
+   crumbs. A negative margin on the ">" itself would push it past the slot's
+   overflow: hidden edge and clip its tip. Only while that ">" shows: not in
+   the lone-chevron states (empty or collapsed) or with the bar hidden. */
+#atelier-statusbar-breadcrumbs:not(.atelier-collapsed):has(.breadcrumbs-control:not(.hidden) .monaco-breadcrumb-item):not(:has(.monaco-breadcrumb-item > span:not([class]))) {
+    margin-right: -6px;
+}
+
+/* With no symbol to show, VS Code renders a single crumb holding a bare
+   <span>…</span> followed by a ">" separator. Show only a chevron there
+   (chevron-up, the Panel Toggle's icon), so the spot stays a
+   click target for the outline dropdown without the "… >". */
+#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item:has(> span:not([class])) > .codicon-breadcrumb-separator {
+    display: none;
+}
+
+/* The span is a flex box and the icon a fixed 16px block, centered in the
+   status bar height; as inline text the glyph sat on the 0px-font baseline
+   of the emptied span and rose above the bar. */
+#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item > span:not([class]) {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    font-size: 0;
+    line-height: 0;
+}
+
+#atelier-statusbar-breadcrumbs .monaco-breadcrumb-item > span:not([class])::before,
+#atelier-statusbar-breadcrumbs.atelier-collapsed .monaco-breadcrumb-item:first-of-type::before {
+    /* chevron-up from the Material Product Icons theme
+       (workbench.productIconTheme), which replaces codicons everywhere else,
+       Panel Toggle included. If that theme changes, use its font and glyph
+       (codicon's own chevron-up is "\eab7" in font codicon). */
+    content: "\ea26";
+    display: block;
+    width: 16px;
+    height: 16px;
+    font: 16px/16px pi-material-icons;
+    text-align: center;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Collapsed state: while the active editor has a selection spanning several
+   lines, js.js adds .atelier-collapsed to the slot and the crumbs fold into
+   the same lone chevron as the empty state. The first crumb stays as the
+   click target (its dropdown lists the top-level symbols); its content and
+   every later crumb are hidden. */
+#atelier-statusbar-breadcrumbs.atelier-collapsed .monaco-breadcrumb-item:not(:first-of-type),
+#atelier-statusbar-breadcrumbs.atelier-collapsed .monaco-breadcrumb-item:first-of-type > * {
+    display: none !important;
+}
+
+/* Flips down while the dropdown is open, like the Panel Toggle chevron.
+   Clicking the crumb again closes it (VS Code's own toggle behaviour). A
+   closed context view keeps its content but gets aria-hidden="true". */
+.monaco-workbench:has(.context-view:not([aria-hidden="true"]) > .monaco-breadcrumbs-picker)
+    #atelier-statusbar-breadcrumbs .monaco-breadcrumb-item > span:not([class])::before,
+.monaco-workbench:has(.context-view:not([aria-hidden="true"]) > .monaco-breadcrumbs-picker)
+    #atelier-statusbar-breadcrumbs.atelier-collapsed .monaco-breadcrumb-item:first-of-type::before {
+    transform: rotate(180deg);
+}
+
+/* No empty breadcrumbs row left in editor groups. */
+.monaco-workbench .part.editor .editor-group-container > .title .breadcrumbs-below-tabs {
+    display: none !important;
+}
+
+/* Breadcrumb dropdowns open upward from the status bar: bottom edge pinned
+   just above it, no arrow (it would point up, away from the item). */
+.monaco-workbench > .context-view:has(> .monaco-breadcrumbs-picker) {
+    top: auto !important;
+    bottom: var(--atelier-breadcrumbs-picker-bottom, 32px) !important;
+}
+
+.monaco-breadcrumbs-picker > .arrow {
+    display: none !important;
+}
+
+/* Breadcrumb dropdown box: same glass as the hovers (.monaco-hover) instead
+   of VS Code's flat, square inline-styled container. The container is the
+   picker's only unclassed child, and its inline styles need !important. */
+.monaco-breadcrumbs-picker > div:not(.arrow) {
+    background: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 92%, transparent) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--vscode-editorHoverWidget-border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0px 8px 32px var(--vscode-widget-shadow) !important;
+    overflow: hidden;
+}
+
+/* Atelier File Label: italic name for preview editors, struck through for
+   files deleted on disk, like a tab. The extension puts the state in the
+   item's accessibility label. */
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.name"][aria-label$="(preview)"] .statusbar-item-label,
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.name"][aria-label$="(preview, deleted)"] .statusbar-item-label {
+    font-style: italic;
+}
+
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.name"][aria-label$="deleted)"] .statusbar-item-label {
+    text-decoration: line-through;
+}
+
+/* Badge right next to the name, like on a tab. */
+.monaco-workbench .part.statusbar [id="jayaswalprateek.atelier-file-label.badge"] {
+    margin-left: -4px;
+}
+
+
+/* Panel Toggle at the far left of the status bar. VS Code pins the remote
+   indicator there with priority Infinity, which no setting can beat, so the
+   button is moved with flex order instead. */
+.monaco-workbench .part.statusbar > .left-items > .statusbar-item[id^="jayaswalprateek.atelier-panel-toggle."] {
+    order: -1;
+}
