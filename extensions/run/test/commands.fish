@@ -165,6 +165,31 @@ function case_gox_test
     check gox_test string match -q '*ok*' -- "$out"
 end
 
+# ---- javax
+function case_javax_dev
+    set -l d (tmpwork); cd $d
+    set -l out (javax dev Hello.java -- a b 2>/dev/null)
+    check javax_dev string match -q '*hello from Java a,b*' -- "$out"
+end
+function case_javax_fast_no_asserts
+    set -l d (tmpwork); cd $d
+    javax fast Assert.java >/dev/null 2>&1; set -l fast $status
+    javax dev Assert.java >/dev/null 2>&1; set -l dev $status
+    check javax_fast_no_asserts test $fast -eq 0 -a $dev -eq 1
+end
+function case_javax_lint_fails_on_warning
+    set -l d (tmpwork); cd $d
+    javax lint Warn.java >/dev/null 2>&1; set -l warn $status
+    javax lint Hello.java >/dev/null 2>&1; set -l clean $status
+    check javax_lint_fails_on_warning test $warn -ne 0 -a $clean -eq 0
+end
+function case_javax_stats
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    javax --stats $s dev Hello.java >/dev/null 2>&1
+    check javax_stats test (jqget $s .run.exit_code) = 0 -a (string match -q '*27*' -- (jqget $s .build.toolchain); and echo y; or echo n) = y
+end
+
 set -l prefix $argv[1]
 for f in (functions -a | string match -r '^case_.*' | sort)
     set -l name (string replace case_ '' $f)
