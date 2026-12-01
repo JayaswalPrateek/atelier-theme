@@ -63,6 +63,39 @@ function case_cxx_reads_stdin
     check cxx_reads_stdin test (jqget $s .run.exit_code) = 0
 end
 
+# ---- pyx
+function case_pyx_dev
+    set -l d (tmpwork); cd $d
+    set -l out (pyx dev hello.py 2>/dev/null)
+    check pyx_dev string match -q '*hello from Python*' -- "$out"
+end
+function case_pyx_fast_strips_asserts
+    set -l d (tmpwork); cd $d
+    pyx fast asserts.py >/dev/null 2>&1; set -l fast $status
+    pyx dev asserts.py >/dev/null 2>&1; set -l dev $status
+    check pyx_fast_strips_asserts test $fast -eq 0 -a $dev -eq 1
+end
+function case_pyx_723_uses_uv
+    set -l d (tmpwork); cd $d
+    set -l out (pyx -n dev script723.py 2>&1)
+    check pyx_723_uses_uv string match -q '*uv run*--script*' -- "$out"
+end
+function case_pyx_stats
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    pyx --stats $s dev hello.py >/dev/null 2>&1
+    check pyx_stats test (jqget $s .run.exit_code) = 0 -a (string sub -l 10 -- (jqget $s .build.toolchain)) = "Python 3.1"
+end
+function case_pyx_args
+    set -l d (tmpwork); cd $d
+    set -l out (pyx dev hello.py -- a b 2>/dev/null)
+    check pyx_args string match -q "*['a', 'b']*" -- "$out"
+end
+function case_pyx_help
+    set -l out (pyx -h 2>&1)
+    check pyx_help string match -q 'pyx:*' -- "$out[1]"
+end
+
 set -l prefix $argv[1]
 for f in (functions -a | string match -r '^case_.*' | sort)
     set -l name (string replace case_ '' $f)
