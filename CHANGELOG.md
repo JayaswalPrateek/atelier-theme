@@ -9,7 +9,6 @@
 - The theme is listed as **Atelier Black** in the color theme picker. The first Marketplace upload still called it Atelier Dark. If your `workbench.colorTheme` setting says `Atelier Dark`, pick **Atelier Black** again.
 - The Marketplace page no longer turns hex values like `#000000` into broken links to GitHub issues.
 - The README links two new companion extensions: Atelier Panel Toggle and Atelier Auto Gutter.
-- First release on Open VSX.
 
 ## 0.1.0
 

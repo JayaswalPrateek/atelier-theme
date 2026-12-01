@@ -4,7 +4,7 @@ A quiet, borderless dark theme for VS Code. One black surface, warm grey chrome,
 
 ## Install
 
-Install **Atelier Black** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=jayaswalprateek.atelier-theme), or from [Open VSX](https://open-vsx.org/extension/jayaswalprateek/atelier-theme) for VSCodium, Cursor and other forks. You can also run:
+Install **Atelier Black** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=jayaswalprateek.atelier-theme). You can also run:
 
 ```sh
 code --install-extension jayaswalprateek.atelier-theme
