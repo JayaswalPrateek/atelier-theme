@@ -171,3 +171,12 @@ func TestGoldensClean(t *testing.T) {
 		checkNoEmoji(t, string(b))
 	}
 }
+
+func TestRenderNoTruncatedValuesAt100(t *testing.T) {
+	out := ansi.Strip(Render(current(), past(), nil, 100))
+	for _, line := range strings.Split(out, "\n") {
+		if strings.Contains(line, "…") && !strings.Contains(line, "flags") {
+			t.Errorf("truncated value at width 100: %q", line)
+		}
+	}
+}

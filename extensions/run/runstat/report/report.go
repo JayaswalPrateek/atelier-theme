@@ -47,8 +47,8 @@ var (
 )
 
 const (
-	labelW = 14
-	deltaW = 7
+	labelW = 13
+	deltaW = 6
 	vizMax = 20
 )
 
@@ -104,11 +104,9 @@ func renderCard(c card, w int, deltas bool) string {
 	var lines []string
 	for _, r := range c.rows {
 		v := r.val
-		if r.viz != "" {
-			room := valW - lipgloss.Width(v) - 2
-			if room >= 4 {
-				v += "  " + truncate(r.viz, room)
-			}
+		// A visual that doesn't fit is left out rather than cut off.
+		if r.viz != "" && lipgloss.Width(v)+2+lipgloss.Width(r.viz) <= valW {
+			v += "  " + r.viz
 		}
 		line := fit(dim.Render(r.label), labelW, false) + fit(v, valW, false)
 		if deltas {
@@ -331,9 +329,9 @@ func buildCards(cur history.Record, hist []history.Record, dl func(string) strin
 			m.rows = append(m.rows, row{"resident", numUnit(fmtBytes(float64(r.MaxRSSB))), "", ""})
 		}
 		if r.MinorFaults+r.MajorFaults > 0 {
-			m.rows = append(m.rows, row{"page faults",
-				value.Render(fmtCount(float64(r.MinorFaults))) + unit.Render(" minor · ") +
-					value.Render(fmtCount(float64(r.MajorFaults))) + unit.Render(" major"), "", dl("major_faults")})
+			m.rows = append(m.rows,
+				row{"minor faults", value.Render(fmtCount(float64(r.MinorFaults))), "", ""},
+				row{"major faults", value.Render(fmtCount(float64(r.MajorFaults))), "", dl("major_faults")})
 		}
 		if tl := memTimeline(r.Samples); tl != nil {
 			m.rows = append(m.rows, row{"over time", accent["memory"].UnsetBold().Render(spark(tl, vizMax)), "", ""})
@@ -348,14 +346,15 @@ func buildCards(cur history.Record, hist []history.Record, dl func(string) strin
 			}
 		}
 		if r.VolCtx+r.InvolCtx > 0 {
-			e.rows = append(e.rows, row{"switches",
-				value.Render(fmtCount(float64(r.VolCtx))) + unit.Render(" waited · ") +
-					value.Render(fmtCount(float64(r.InvolCtx))) + unit.Render(" preempted"), "", ""})
+			e.rows = append(e.rows,
+				row{"waits", value.Render(fmtCount(float64(r.VolCtx))), "", ""},
+				row{"preemptions", value.Render(fmtCount(float64(r.InvolCtx))), "", ""})
 		}
-		if r.DiskReadB+r.DiskWriteB > 0 {
-			e.rows = append(e.rows, row{"disk",
-				numUnit(fmtBytes(float64(r.DiskReadB))) + unit.Render(" in · ") +
-					numUnit(fmtBytes(float64(r.DiskWriteB))) + unit.Render(" out"), "", ""})
+		if r.DiskReadB > 0 {
+			e.rows = append(e.rows, row{"disk read", numUnit(fmtBytes(float64(r.DiskReadB))), "", ""})
+		}
+		if r.DiskWriteB > 0 {
+			e.rows = append(e.rows, row{"disk written", numUnit(fmtBytes(float64(r.DiskWriteB))), "", ""})
 		}
 		cards = append(cards, e)
 	}

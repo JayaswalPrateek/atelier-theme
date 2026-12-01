@@ -1,34 +1,36 @@
    main.cpp   dev   clang 23.1.6      run 11 · vs last: same code ·  new best
 
  ╭─  time ────────────────────────────────────────────────────────────────────╮
- │ run           372 ms  ▆█▄▄▄▅▄▃▅▁                                  │   −8.4% │
- │ build         912 ms                                              │       ≈ │
- │ on cpu        368 ms                                              │   −8.4% │
- │ user · sys    361 ms · 7.44 ms                                    │         │
- │ best          395 ms                                              │         │
+ │ run          372 ms  ▆█▄▄▄▅▄▃▅▁                                    │  −8.4% │
+ │ build        912 ms                                                │      ≈ │
+ │ on cpu       368 ms                                                │  −8.4% │
+ │ user · sys   361 ms · 7.44 ms                                      │        │
+ │ best         395 ms                                                │        │
  ╰─────────────────────────────────────────────────────────────────────────────╯
  ╭─  cpu ─────────────────────────────────────────────────────────────────────╮
- │ cores busy    0.99 / 10  █░░░░░░░░░                               │         │
- │ p / e core    100% / 0%  ██████████                               │         │
- │ instructions  4.74 G                                              │       ≈ │
- │ ipc           7.17                                                │       ≈ │
- │ clock         1.79 GHz                                            │         │
- │ over time     ▅▅▅▅▅▅▅▅▅▅▅▅▅                                       │         │
+ │ cores busy   0.99 / 10  █░░░░░░░░░                                 │        │
+ │ p / e core   100% / 0%  ██████████                                 │        │
+ │ instructions 4.74 G                                                │      ≈ │
+ │ ipc          7.17                                                  │      ≈ │
+ │ clock        1.79 GHz                                              │        │
+ │ over time    ▅▅▅▅▅▅▅▅▅▅▅▅▅                                         │        │
  ╰─────────────────────────────────────────────────────────────────────────────╯
  ╭─  memory ──────────────────────────────────────────────────────────────────╮
- │ peak          81.9 MiB                                            │       ≈ │
- │ resident      89.3 MiB                                            │         │
- │ page faults   6.33 k minor · 89 major                             │       ≈ │
- │ over time     ▁▁▁▁▁▂▂▃▃▄▅▆▇█                                      │         │
+ │ peak         81.9 MiB                                              │      ≈ │
+ │ resident     89.3 MiB                                              │        │
+ │ minor faults 6.33 k                                                │        │
+ │ major faults 89                                                    │      ≈ │
+ │ over time    ▁▁▁▁▁▂▂▃▃▄▅▆▇█                                        │        │
  ╰─────────────────────────────────────────────────────────────────────────────╯
  ╭─  energy & os ─────────────────────────────────────────────────────────────╮
- │ energy        1.2 J                                               │       ≈ │
- │ avg power     3.22 W                                              │         │
- │ switches      10 waited · 37 preempted                            │         │
- │ disk          44 KiB in · 0 B out                                 │         │
+ │ energy       1.2 J                                                 │      ≈ │
+ │ avg power    3.22 W                                                │        │
+ │ waits        10                                                    │        │
+ │ preemptions  37                                                    │        │
+ │ disk read    44 KiB                                                │        │
  ╰─────────────────────────────────────────────────────────────────────────────╯
  ╭─  build ───────────────────────────────────────────────────────────────────╮
- │ toolchain     clang 23.1.6                                                  │
- │ binary        412 KiB                                                       │
- │ flags         -O0 -g3 -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG │
+ │ toolchain    clang 23.1.6                                                   │
+ │ binary       412 KiB                                                        │
+ │ flags        -O0 -g3 -D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_DEBUG  │
  ╰─────────────────────────────────────────────────────────────────────────────╯
