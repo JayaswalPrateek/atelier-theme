@@ -44,4 +44,22 @@ module.exports = {
   dimAqua: "#72966c",
   dimBlue: "#68948a",
   dimPurple: "#ab6c7d",
+
+  // Integrated terminal text, matched to the kitty theme (~/.config/kitty/kitty.conf)
+  // so a shell looks the same in VS Code and in kitty. Only what the shell draws
+  // uses these; the terminal's chrome (decorations, rulers, find, borders) stays
+  // on the palette above. Kitty's bright colors equal the normal ones except
+  // black and white, so only those two get a bright variant.
+  termFg: "#ffffff",
+  termBlack: "#000000",
+  termBrightBlack: "#545652",
+  termRed: "#ef2828",
+  termGreen: "#89e234",
+  termYellow: "#fbe84f",
+  termBlue: "#729ecf",
+  termMagenta: "#ac7ea8",
+  termCyan: "#34e2e2",
+  termWhite: "#d3d6cf",
+  termBrightWhite: "#ffffff",
+  termSelection: "#545652",
 };

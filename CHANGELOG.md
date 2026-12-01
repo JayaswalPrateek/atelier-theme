@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- The integrated terminal uses the kitty color scheme: white text, kitty's 16 ANSI colors, a `#545652` selection with white text and a white cursor. Terminal chrome (command decorations, find matches, overview ruler) keeps the Atelier palette.
+
 ## 0.1.1
 
 - The theme is listed as **Atelier Black** in the color theme picker. The first Marketplace upload still called it Atelier Dark. If your `workbench.colorTheme` setting says `Atelier Dark`, pick **Atelier Black** again.

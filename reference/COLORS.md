@@ -923,33 +923,33 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | --- | --- | --- | --- | --- |
 | `terminal.background` | — | not drawn | — | The background color of the terminal, this allows coloring the terminal differently to the panel. |
 | `terminal.border` | `#000000` | inherited | panel.border | The color of the border that separates split panes within the terminal. This defaults to panel.border. |
-| `terminal.foreground` | `#d4be98` | **set** | #CCCCCC | The foreground color of the terminal. |
-| `terminal.ansiBlack` | `#2a2827` | **set** | #000000 | 'Black' ANSI color in the terminal. |
-| `terminal.ansiBlue` | `#7daea3` | **set** | #2472c8 | 'Blue' ANSI color in the terminal. |
-| `terminal.ansiBrightBlack` | `#928374` | **set** | #666666 | 'BrightBlack' ANSI color in the terminal. |
-| `terminal.ansiBrightBlue` | `#7daea3` | **set** | #3b8eea | 'BrightBlue' ANSI color in the terminal. |
-| `terminal.ansiBrightCyan` | `#89b482` | **set** | #29b8db | 'BrightCyan' ANSI color in the terminal. |
-| `terminal.ansiBrightGreen` | `#a9b665` | **set** | #23d18b | 'BrightGreen' ANSI color in the terminal. |
-| `terminal.ansiBrightMagenta` | `#d3869b` | **set** | #d670d6 | 'BrightMagenta' ANSI color in the terminal. |
-| `terminal.ansiBrightRed` | `#ea6962` | **set** | #f14c4c | 'BrightRed' ANSI color in the terminal. |
-| `terminal.ansiBrightWhite` | `#ddc7a1` | **set** | #e5e5e5 | 'BrightWhite' ANSI color in the terminal. |
-| `terminal.ansiBrightYellow` | `#d8a657` | **set** | #f5f543 | 'BrightYellow' ANSI color in the terminal. |
-| `terminal.ansiCyan` | `#89b482` | **set** | #11a8cd | 'Cyan' ANSI color in the terminal. |
-| `terminal.ansiGreen` | `#a9b665` | **set** | #0DBC79 | 'Green' ANSI color in the terminal. |
-| `terminal.ansiMagenta` | `#d3869b` | **set** | #bc3fbc | 'Magenta' ANSI color in the terminal. |
-| `terminal.ansiRed` | `#ea6962` | **set** | #cd3131 | 'Red' ANSI color in the terminal. |
-| `terminal.ansiWhite` | `#d4be98` | **set** | #e5e5e5 | 'White' ANSI color in the terminal. |
-| `terminal.ansiYellow` | `#d8a657` | **set** | #e5e510 | 'Yellow' ANSI color in the terminal. |
-| `terminal.selectionBackground` | `#46403db0` | inherited | editor.selectionBackground | The selection background color of the terminal. |
-| `terminal.selectionForeground` | — | not drawn | — | The selection foreground color of the terminal. When this is null the selection foreground will be retained and have the minimum contrast ratio feature applied. |
-| `terminal.inactiveSelectionBackground` | `#46403d58` | inherited | transparent(terminal.selectionBackground, 0.5) | The selection background color of the terminal when it does not have focus. |
+| `terminal.foreground` | `#ffffff` | **set** | #CCCCCC | The foreground color of the terminal. |
+| `terminal.ansiBlack` | `#000000` | **set** | #000000 | 'Black' ANSI color in the terminal. |
+| `terminal.ansiBlue` | `#729ecf` | **set** | #2472c8 | 'Blue' ANSI color in the terminal. |
+| `terminal.ansiBrightBlack` | `#545652` | **set** | #666666 | 'BrightBlack' ANSI color in the terminal. |
+| `terminal.ansiBrightBlue` | `#729ecf` | **set** | #3b8eea | 'BrightBlue' ANSI color in the terminal. |
+| `terminal.ansiBrightCyan` | `#34e2e2` | **set** | #29b8db | 'BrightCyan' ANSI color in the terminal. |
+| `terminal.ansiBrightGreen` | `#89e234` | **set** | #23d18b | 'BrightGreen' ANSI color in the terminal. |
+| `terminal.ansiBrightMagenta` | `#ac7ea8` | **set** | #d670d6 | 'BrightMagenta' ANSI color in the terminal. |
+| `terminal.ansiBrightRed` | `#ef2828` | **set** | #f14c4c | 'BrightRed' ANSI color in the terminal. |
+| `terminal.ansiBrightWhite` | `#ffffff` | **set** | #e5e5e5 | 'BrightWhite' ANSI color in the terminal. |
+| `terminal.ansiBrightYellow` | `#fbe84f` | **set** | #f5f543 | 'BrightYellow' ANSI color in the terminal. |
+| `terminal.ansiCyan` | `#34e2e2` | **set** | #11a8cd | 'Cyan' ANSI color in the terminal. |
+| `terminal.ansiGreen` | `#89e234` | **set** | #0DBC79 | 'Green' ANSI color in the terminal. |
+| `terminal.ansiMagenta` | `#ac7ea8` | **set** | #bc3fbc | 'Magenta' ANSI color in the terminal. |
+| `terminal.ansiRed` | `#ef2828` | **set** | #cd3131 | 'Red' ANSI color in the terminal. |
+| `terminal.ansiWhite` | `#d3d6cf` | **set** | #e5e5e5 | 'White' ANSI color in the terminal. |
+| `terminal.ansiYellow` | `#fbe84f` | **set** | #e5e510 | 'Yellow' ANSI color in the terminal. |
+| `terminal.selectionBackground` | `#545652` | **set** | editor.selectionBackground | The selection background color of the terminal. |
+| `terminal.selectionForeground` | `#ffffff` | **set** | — | The selection foreground color of the terminal. When this is null the selection foreground will be retained and have the minimum contrast ratio feature applied. |
+| `terminal.inactiveSelectionBackground` | `#54565280` | inherited | transparent(terminal.selectionBackground, 0.5) | The selection background color of the terminal when it does not have focus. |
 | `terminal.findMatchBackground` | `#bd6f3e40` | inherited | editor.findMatchBackground | Color of the current search match in the terminal. The color must not be opaque so as not to hide underlying terminal content. |
 | `terminal.findMatchBorder` | — | not drawn | — | Border color of the current search match in the terminal. |
 | `terminal.findMatchHighlightBackground` | `#8f9a5240` | inherited | editor.findMatchHighlightBackground | Color of the other search matches in the terminal. The color must not be opaque so as not to hide underlying terminal content. |
 | `terminal.findMatchHighlightBorder` | — | not drawn | — | Border color of the other search matches in the terminal. |
 | `terminal.hoverHighlightBackground` | `#46403d58` | inherited | transparent(editor.hoverHighlightBackground, 0.5) | Highlight below the word for which a hover is shown. The color must not be opaque so as not to hide underlying decorations. |
 | `terminalCursor.background` | — | not drawn | — | The background color of the terminal cursor. Allows customizing the color of a character overlapped by a block cursor. |
-| `terminalCursor.foreground` | `#d4be98` | **set** | — | The foreground color of the terminal cursor. |
+| `terminalCursor.foreground` | `#ffffff` | **set** | — | The foreground color of the terminal cursor. |
 | `terminal.dropBackground` | `#3d383560` | inherited | editorGroup.dropBackground | Background color when dragging on top of terminals. The color should have transparency so that the terminal contents can still shine through. |
 | `terminal.tab.activeBorder` | `#a89984` | inherited | tab.activeBorder | Border on the side of the terminal tab in the panel. This defaults to tab.activeBorder. |
 | `terminalCommandDecoration.defaultBackground` | `#7c6f64` | **set** | #ffffff40 | The default terminal command decoration background color. |

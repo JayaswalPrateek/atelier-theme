@@ -34,11 +34,12 @@ These rules decide every value in `src/workbench.js`. New colors should follow t
 6. **Status never repaints the bar.** Debugging, offline and no-folder states keep the black status bar and change only the text color.
 7. **Controls are outlines.** Inputs and dropdowns have a transparent or black fill with a `bg5` outline. Settings-editor controls use `bg7`.
 8. **One loud element.** Inlay hints are solid pills with black text: green for general hints, purple for types, `fg` for parameters.
+9. **The terminal matches kitty.** What the shell draws in the integrated terminal (foreground, the 16 ANSI colors, selection, cursor) uses the `term*` colors, a copy of the kitty theme, so a shell looks the same in VS Code and in kitty. The terminal's chrome (command decorations, overview ruler, find matches, sticky scroll, borders) follows the rules above. Both sit on the same black.
 
 ## Layout
 
 ```
-src/palette.js     every hex value, named (bg, line, sunken, bg0..bg9, grey0..2, fg*, accents)
+src/palette.js     every hex value, named (bg, line, sunken, bg0..bg9, grey0..2, fg*, accents, term* for the terminal)
 src/workbench.js   UI colors, grouped like the official theme-color reference
 src/syntax.js      TextMate tokenColors
 src/semantic.js    semanticTokenColors
