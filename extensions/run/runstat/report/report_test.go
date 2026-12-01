@@ -204,3 +204,22 @@ func TestNoDeltasForCrashedCurrent(t *testing.T) {
 		t.Errorf("deltas shown for a crashed run:\n%s", out)
 	}
 }
+
+func TestNoRedundancy(t *testing.T) {
+	other := current()
+	other.Profile = "fast"
+	other.Run = run(80)
+	out := ansi.Strip(Render(current(), past(), &other, 100))
+	if n := strings.Count(out, "23.1.6"); n != 1 {
+		t.Errorf("toolchain version shown %d times, want once:\n%s", n, out)
+	}
+	if strings.Contains(out, "flags") || strings.Contains(out, "-O0") {
+		t.Errorf("compiler flags repeated in the report:\n%s", out)
+	}
+	if strings.Contains(out, glyphRocket) {
+		t.Errorf("rocket glyph in the footer:\n%s", out)
+	}
+	if !strings.Contains(out, "412 KiB") {
+		t.Errorf("binary size missing:\n%s", out)
+	}
+}

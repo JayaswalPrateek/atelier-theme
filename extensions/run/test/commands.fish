@@ -218,6 +218,21 @@ function case_javax_toolchain_readable
     check javax_toolchain_readable string match -qr '^OpenJDK 27' -- (jqget $s .build.toolchain)
 end
 
+# ---- pyx always goes through uv
+function case_pyx_uses_uv_python
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    pyx --stats $s dev hello.py >/dev/null 2>&1
+    set -l want (uv python find 2>/dev/null)
+    check pyx_uses_uv_python test (jqget $s '.run.argv[0]') = "$want"
+    check pyx_toolchain_says_uv string match -q '*uv*' -- (jqget $s .build.toolchain)
+end
+function case_pyx_test_uses_uv
+    set -l d (tmpwork); cd $d
+    set -l out (pyx -n test hello.py 2>&1)
+    check pyx_test_uses_uv string match -q '*uv run*--with pytest*' -- "$out"
+end
+
 set -l prefix $argv[1]
 for f in (functions -a | string match -r '^case_.*' | sort)
     set -l name (string replace case_ '' $f)

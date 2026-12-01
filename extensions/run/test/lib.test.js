@@ -43,7 +43,7 @@ test("wrapper quotes awkward paths", () => {
 	const script = lib.wrapperScript(cmd, awkward, "dev");
 	execFileSync("/opt/homebrew/bin/fish", ["--no-config", "-n", "-c", script]); // parses
 	assert.ok(script.includes("runstat report $s --source " + lib.fishQuote(awkward) + " --profile dev"));
-	assert.ok(script.includes("read"));
+	assert.ok(script.includes("runstat wait-enter"));
 });
 
 test("kittyArgs opens a fullscreen window that quits with its last window", () => {
@@ -88,4 +88,43 @@ test("closing the window mid-run leaves no processes and no stats file", () => {
 	try { left = execFileSync("pgrep", ["-f", path.basename(file)]).toString(); } catch { /* none */ }
 	assert.equal(left, "", "processes left: " + left);
 	assert.deepEqual([...statsFiles()].filter(f => !before.has(f)), [], "stats file left behind");
+});
+
+test("keys typed at the close prompt are not echoed or masked", () => {
+	const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atelier-keys-"));
+	const file = path.join(dir, "hi.py");
+	fs.writeFileSync(file, 'print("hi there")\n');
+	const script = lib.wrapperScript(lib.commandFor(file, "dev", lib.DEFAULT_COMMANDS), file, "dev");
+	const out = execFileSync("python3", ["-I", path.join(__dirname, "pty_run.py"), script, "enter to close", "78797a"],
+		{ env: { ...process.env, XDG_STATE_HOME: dir } }).toString();
+	const tail = out.slice(out.indexOf("enter to close"));
+	assert.doesNotMatch(tail, /xyz|●/, tail);
+	assert.match(out, /\[exit 0\]/, out);
+});
+
+test("buttons sit right after Ln/Col (100.5) and before Activitus Bar (100)", () => {
+	const pkg = require("../package.json");
+	const p = pkg.contributes.configuration.properties["atelierRun.priority"].default;
+	assert.ok(p < 100.5 && p - lib.BUTTON_GAP > 100, `priority ${p}`);
+});
+
+test("shortcuts are contributed, scoped to runnable files, and shown in tooltips", () => {
+	const pkg = require("../package.json");
+	const kb = Object.fromEntries(pkg.contributes.keybindings.map(k => [k.command, k]));
+	assert.equal(kb["atelierRun.run"].mac, "ctrl+alt+r");
+	assert.equal(kb["atelierRun.fast"].mac, "ctrl+alt+shift+r");
+	for (const k of Object.values(kb)) {
+		assert.match(k.when, /editorTextFocus/);
+		assert.match(k.when, /resourceExtname/);
+	}
+	assert.match(lib.TOOLTIPS.run, /⌃⌥R/);
+	assert.match(lib.TOOLTIPS.fast, /⌃⌥⇧R/);
+});
+
+test("shortcut scope covers every mapped extension", () => {
+	const when = require("../package.json").contributes.keybindings[0].when;
+	const re = new RegExp(when.match(/=~ \/(.*)\/i$/)[1], "i");
+	for (const ext of Object.keys(lib.DEFAULT_COMMANDS)) assert.match(ext, re, ext);
+	assert.doesNotMatch(".h", re);
 });

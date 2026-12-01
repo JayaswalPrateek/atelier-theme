@@ -3,6 +3,14 @@ const path = require("path");
 
 const FISH = "/opt/homebrew/bin/fish";
 
+// The two buttons sit side by side; the second one's priority is this much lower.
+const BUTTON_GAP = 0.01;
+
+const TOOLTIPS = {
+	run: "Run with safety checks  ⌃⌥R",
+	fast: "Run optimized  ⌃⌥⇧R",
+};
+
 // File extension → command template. {profile} and {file} are filled in per run.
 const DEFAULT_COMMANDS = {
 	".cpp": "cxx -r {profile} {file}",
@@ -42,7 +50,7 @@ function commandFor(filePath, profile, map) {
 	return [name, '--stats "$s"', ...args].join(" ");
 }
 
-// The fish script kitty runs: the command, the report, then wait for Enter.
+// The fish script kitty runs: the command, the report, then wait for Enter (other keys ignored).
 function wrapperScript(cmd, filePath, profile) {
 	return [
 		// fish -c has job control off, so Ctrl+C would also cancel this script and skip the
@@ -55,8 +63,7 @@ function wrapperScript(cmd, filePath, profile) {
 		"echo",
 		`runstat report $s --source ${fishQuote(filePath)} --profile ${profile}`,
 		"rm -f $s",
-		"set_color brblack; echo -n '  enter to close'; set_color normal",
-		"read -s -P '' __atelier_run_done",
+		"runstat wait-enter",
 	].join("\n");
 }
 
@@ -81,4 +88,4 @@ function appBundleFrom(appRoot) {
 	return null;
 }
 
-module.exports = { DEFAULT_COMMANDS, mergeCommands, fishQuote, commandFor, wrapperScript, kittyArgs, appBundleFrom };
+module.exports = { BUTTON_GAP, TOOLTIPS, DEFAULT_COMMANDS, mergeCommands, fishQuote, commandFor, wrapperScript, kittyArgs, appBundleFrom };

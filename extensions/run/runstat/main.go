@@ -4,6 +4,7 @@
 //	runstat build-failed --out FILE [--build-ns N] [--toolchain S]
 //	runstat report [FILE] --source PATH --profile NAME
 //	runstat now                       print a nanosecond timestamp (for timing build steps)
+//	runstat wait-enter                quiet "enter to close" prompt; other keys are ignored
 //	runstat -- PROG ARGS...           measure and report in one go
 package main
 
@@ -36,7 +37,7 @@ func main() {
 }
 
 func usage(w io.Writer) int {
-	fmt.Fprintln(w, "usage: runstat measure|build-failed|report|now ... (see source header), or runstat -- PROG ARGS...")
+	fmt.Fprintln(w, "usage: runstat measure|build-failed|report|now|wait-enter ... (see source header), or runstat -- PROG ARGS...")
 	return 2
 }
 
@@ -51,6 +52,8 @@ func run(args []string, stdout io.Writer) int {
 		return cmdBuildFailed(args[1:])
 	case "report":
 		return cmdReport(args[1:], stdout)
+	case "wait-enter":
+		return cmdWaitEnter(stdout)
 	case "now":
 		fmt.Fprintln(stdout, time.Now().UnixNano())
 		return 0

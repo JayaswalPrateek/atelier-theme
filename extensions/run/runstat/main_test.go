@@ -91,3 +91,19 @@ func TestNow(t *testing.T) {
 		t.Errorf("now = %q, want ns timestamp", out.String())
 	}
 }
+
+func TestWaitEnterFromPipe(t *testing.T) {
+	pr, pw, _ := os.Pipe()
+	pw.WriteString("abc\n")
+	pw.Close()
+	old := os.Stdin
+	os.Stdin = pr
+	defer func() { os.Stdin = old }()
+	var out bytes.Buffer
+	if code := run([]string{"wait-enter"}, &out); code != 0 {
+		t.Errorf("exit %d", code)
+	}
+	if !strings.Contains(out.String(), "enter to close") || strings.Contains(out.String(), "abc") {
+		t.Errorf("output %q", out.String())
+	}
+}

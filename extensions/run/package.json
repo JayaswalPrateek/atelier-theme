@@ -71,11 +71,25 @@
 				},
 				"atelierRun.priority": {
 					"type": "number",
-					"default": 100,
-					"markdownDescription": "Position within the right side of the status bar. Higher numbers sit further left."
+					"default": 100.49,
+					"markdownDescription": "Position on the right side of the status bar; higher sits further left. The default `100.49` puts the buttons right after Ln/Col (`100.5`) and before items at `100` and below."
 				}
 			}
-		}
+		},
+		"keybindings": [
+			{
+				"command": "atelierRun.run",
+				"key": "ctrl+alt+r",
+				"mac": "ctrl+alt+r",
+				"when": "editorTextFocus && resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx|c\\+\\+|py|js|mjs|cjs|ts|mts|go|java)$/i"
+			},
+			{
+				"command": "atelierRun.fast",
+				"key": "ctrl+alt+shift+r",
+				"mac": "ctrl+alt+shift+r",
+				"when": "editorTextFocus && resourceScheme == file && resourceExtname =~ /^\\.(cpp|cc|cxx|c\\+\\+|py|js|mjs|cjs|ts|mts|go|java)$/i"
+			}
+		]
 	},
 	"scripts": {
 		"test": "node --test test/",

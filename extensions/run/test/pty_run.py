@@ -2,7 +2,7 @@
 
 usage: python3 -I pty_run.py SCRIPT WAIT_FOR KEYS_HEX [TIMEOUT]
 Waits until WAIT_FOR appears in the output, sends KEYS (hex), then sends Enter once
-"enter to close" shows up, and prints the whole transcript.
+"enter to close" shows up (and stays up for a moment), and prints the whole transcript.
 """
 import os, pty, select, sys, time
 
@@ -33,6 +33,7 @@ while time.time() < end:
         os.write(fd, keys)
         sent_keys = True
     if sent_keys and not sent_enter and b"enter to close" in out:
+        time.sleep(0.3)
         os.write(fd, b"\r")
         sent_enter = True
 _, status = os.waitpid(pid, 0)

@@ -24,14 +24,18 @@ function createItems() {
 	const { priority } = config();
 	const mk = (id, icon, tooltip, prio) => {
 		const item = vscode.window.createStatusBarItem(id, vscode.StatusBarAlignment.Right, prio);
-		item.name = `Atelier Run: ${tooltip}`;
+		item.name = id === "atelierRun.run" ? "Atelier Run" : "Atelier Run Optimized";
 		item.text = `$(${icon})`;
 		item.tooltip = tooltip;
 		item.command = id;
 		return item;
 	};
-	// On the right side, higher priority sits further left: play, then rocket.
-	items = [mk("atelierRun.run", "play", "Run", priority), mk("atelierRun.fast", "rocket", "Run optimized", priority - 1)];
+	// On the right side, higher priority sits further left: play, then rocket, between
+	// Ln/Col (100.5) and everything at 100 or below.
+	items = [
+		mk("atelierRun.run", "play", lib.TOOLTIPS.run, priority),
+		mk("atelierRun.fast", "rocket", lib.TOOLTIPS.fast, priority - lib.BUTTON_GAP),
+	];
 	refresh();
 }
 

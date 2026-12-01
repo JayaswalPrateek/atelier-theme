@@ -25,9 +25,8 @@ const (
 	glyphCPU    = ""
 	glyphMemory = ""
 	glyphEnergy = ""
-	glyphBuild  = ""
 	glyphStar   = ""
-	glyphRocket = ""
+	glyphRocket = "" // tests check it never appears
 )
 
 var (
@@ -42,7 +41,6 @@ var (
 		"cpu":    lipgloss.NewStyle().Foreground(lipgloss.Cyan).Bold(true),
 		"memory": lipgloss.NewStyle().Foreground(lipgloss.Magenta).Bold(true),
 		"energy": lipgloss.NewStyle().Foreground(lipgloss.Yellow).Bold(true),
-		"build":  lipgloss.NewStyle().Foreground(lipgloss.Green).Bold(true),
 	}
 )
 
@@ -164,12 +162,7 @@ func Render(cur history.Record, hist []history.Record, other *history.Record, wi
 	showDeltas := prev != nil
 	if width >= 100 && len(cards) > 2 {
 		colW := (width - 3) / 2
-		var grid []card
-		for _, c := range cards {
-			if c.key != "build" {
-				grid = append(grid, c)
-			}
-		}
+		grid := cards
 		// Cards sit in rows of two; the shorter card of a row is padded to match.
 		for i := 0; i < len(grid); i += 2 {
 			if i+1 == len(grid) {
@@ -186,14 +179,9 @@ func Render(cur history.Record, hist []history.Record, other *history.Record, wi
 			out = append(out, indent(lipgloss.JoinHorizontal(lipgloss.Top,
 				renderCard(a, colW, showDeltas), " ", renderCard(b, colW, showDeltas))))
 		}
-		for _, c := range cards {
-			if c.key == "build" {
-				out = append(out, indent(renderCard(c, colW*2+1, false)))
-			}
-		}
 	} else {
 		for _, c := range cards {
-			if s := renderCard(c, width-1, showDeltas && c.key != "build"); s != "" {
+			if s := renderCard(c, width-1, showDeltas); s != "" {
 				out = append(out, indent(s))
 			}
 		}
@@ -332,6 +320,9 @@ func buildCards(cur history.Record, hist []history.Record, dl func(string) strin
 		if r.MaxRSSB > 0 {
 			m.rows = append(m.rows, row{"resident", numUnit(fmtBytes(float64(r.MaxRSSB))), "", ""})
 		}
+		if b != nil && b.BinaryB > 0 {
+			m.rows = append(m.rows, row{"binary", numUnit(fmtBytes(float64(b.BinaryB))), "", ""})
+		}
 		if r.MinorFaults+r.MajorFaults > 0 {
 			m.rows = append(m.rows,
 				row{"minor faults", value.Render(fmtCount(float64(r.MinorFaults))), "", ""},
@@ -363,22 +354,6 @@ func buildCards(cur history.Record, hist []history.Record, dl func(string) strin
 		cards = append(cards, e)
 	}
 
-	if b != nil {
-		bc := card{key: "build", title: "build", glyph: glyphBuild}
-		if b.Toolchain != "" {
-			bc.rows = append(bc.rows, row{"toolchain", value.Render(shortToolchain(b.Toolchain)), "", ""})
-		}
-		if b.BinaryB > 0 {
-			bc.rows = append(bc.rows, row{"binary", numUnit(fmtBytes(float64(b.BinaryB))), "", ""})
-		}
-		if b.Flags != "" {
-			bc.rows = append(bc.rows, row{"flags", unit.Render(b.Flags), "", ""})
-		}
-		if b.Failed && b.TimeNs > 0 {
-			bc.rows = append(bc.rows, row{"failed after", numUnit(fmtDur(float64(b.TimeNs))), "", ""})
-		}
-		cards = append(cards, bc)
-	}
 	var kept []card
 	for _, c := range cards {
 		if len(c.rows) > 0 {
@@ -438,7 +413,7 @@ func footer(cur history.Record, other *history.Record, width int) string {
 		}
 		parts = append(parts, numUnit(fmtEnergy(diff))+unit.Render(" "+w+" energy"))
 	}
-	line := " " + accent["energy"].Render(glyphRocket) + "  " + dim.Render(fast.Profile+" vs "+slow.Profile+" on this code  ") +
+	line := " " + dim.Render(fast.Profile+" vs "+slow.Profile+" on this code  ") +
 		strings.Join(parts, dim.Render("  ·  "))
 	return truncate(line, width)
 }
