@@ -1,0 +1,86 @@
+{
+	"name": "atelier-run",
+	"displayName": "Atelier Run",
+	"description": "Two status bar buttons that run the current C++, Python, JS/TS, Go or Java file in a full-screen kitty window and finish with a detailed execution report.",
+	"version": "0.1.0",
+	"publisher": "jayaswalprateek",
+	"author": {
+		"name": "Prateek Jayaswal"
+	},
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/JayaswalPrateek/atelier-theme.git",
+		"directory": "extensions/run"
+	},
+	"bugs": {
+		"url": "https://github.com/JayaswalPrateek/atelier-theme/issues"
+	},
+	"homepage": "https://github.com/JayaswalPrateek/atelier-theme/tree/main/extensions/run#readme",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"keywords": [
+		"run",
+		"kitty",
+		"terminal",
+		"benchmark",
+		"status bar"
+	],
+	"os": [
+		"darwin"
+	],
+	"extensionKind": [
+		"ui"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "atelierRun.run",
+				"title": "Atelier Run: Run Current File",
+				"icon": "$(play)"
+			},
+			{
+				"command": "atelierRun.fast",
+				"title": "Atelier Run: Run Current File Optimized",
+				"icon": "$(rocket)"
+			}
+		],
+		"configuration": {
+			"title": "Atelier Run",
+			"properties": {
+				"atelierRun.commands": {
+					"type": "object",
+					"default": {},
+					"additionalProperties": {
+						"type": "string"
+					},
+					"markdownDescription": "Extra or replacement commands by file extension, merged over the built-in ones. Use `{profile}` (`dev` or `fast`) and `{file}`, e.g. `{ \".py\": \"pyx -p python3.14 {profile} {file}\" }`. The command must accept `--stats FILE` as its first option."
+				},
+				"atelierRun.kitty": {
+					"type": "string",
+					"default": "/opt/homebrew/bin/kitty",
+					"description": "Path to the kitty executable."
+				},
+				"atelierRun.priority": {
+					"type": "number",
+					"default": 100,
+					"markdownDescription": "Position within the right side of the status bar. Higher numbers sit further left."
+				}
+			}
+		}
+	},
+	"scripts": {
+		"test": "node --test test/",
+		"package": "npx @vscode/vsce package --no-gitHubIssueLinking",
+		"publish:vsce": "npx @vscode/vsce publish --packagePath atelier-run-$npm_package_version.vsix",
+		"publish:ovsx": "npx ovsx publish atelier-run-$npm_package_version.vsix"
+	}
+}
