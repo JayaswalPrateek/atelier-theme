@@ -165,12 +165,12 @@ func Compare(cur, prev Record) []Delta {
 	return out
 }
 
-// Best returns the lowest wall time among records that ran.
+// Best returns the lowest wall time among runs that exited cleanly.
 func Best(h []Record) (int64, bool) {
 	var best int64
 	ok := false
 	for _, r := range h {
-		if r.Run == nil || r.Run.WallNs <= 0 {
+		if r.Run == nil || r.Run.WallNs <= 0 || r.Run.ExitCode != 0 {
 			continue
 		}
 		if !ok || r.Run.WallNs < best {

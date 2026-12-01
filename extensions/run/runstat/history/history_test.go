@@ -134,3 +134,12 @@ func TestBest(t *testing.T) {
 		t.Errorf("Best = %d", w)
 	}
 }
+
+func TestBestIgnoresFailures(t *testing.T) {
+	crashed := rec("a", 1)
+	crashed.Run.ExitCode = 139
+	w, ok := Best([]Record{rec("a", 5), crashed})
+	if !ok || w != 5e6 {
+		t.Errorf("Best = %d, want 5ms (crash excluded)", w)
+	}
+}

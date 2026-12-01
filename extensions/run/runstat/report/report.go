@@ -212,7 +212,7 @@ func header(cur history.Record, hist []history.Record, prev *history.Record, wid
 	r := cur.Run
 	switch {
 	case cur.Build != nil && cur.Build.Failed:
-		status = bad.Render(glyphFail+" build failed")
+		status = bad.Render(glyphFail + " build failed")
 	case r == nil:
 		status = bad.Render(glyphFail + " no run")
 	case r.Interrupted:
