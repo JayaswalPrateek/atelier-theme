@@ -96,6 +96,40 @@ function case_pyx_help
     check pyx_help string match -q 'pyx:*' -- "$out[1]"
 end
 
+# ---- jsx
+function case_jsx_dev_js
+    set -l d (tmpwork); cd $d
+    set -l out (jsx dev hello.js -- x 2>/dev/null)
+    check jsx_dev_js string match -q "*hello from JS*'x'*" -- "$out"
+end
+function case_jsx_dev_ts
+    set -l d (tmpwork); cd $d
+    set -l out (jsx dev hello.ts 2>/dev/null)
+    check jsx_dev_ts string match -q '*hello from TS*' -- "$out"
+end
+function case_jsx_runtime_bun
+    set -l d (tmpwork); cd $d
+    set -l out (jsx -R bun fast hello.ts 2>&1)
+    check jsx_runtime_bun string match -q '*bun run*hello from TS*' -- "$out"
+end
+function case_jsx_throw_nonzero
+    set -l d (tmpwork); cd $d
+    jsx dev throws.mjs >/dev/null 2>&1
+    check jsx_throw_nonzero test $status -ne 0
+end
+function case_jsx_stats
+    set -l d (tmpwork); cd $d
+    set -l s (mktemp)
+    jsx --stats $s dev hello.js >/dev/null 2>&1
+    check jsx_stats test (jqget $s .run.exit_code) = 0 -a (string sub -l 5 -- (jqget $s .build.toolchain)) = "Node "
+end
+function case_jsx_prof_writes_cpuprofile
+    set -l d (tmpwork); cd $d
+    jsx prof hello.js >/dev/null 2>&1
+    set -l files build/prof/*.cpuprofile
+    check jsx_prof_writes_cpuprofile test (count $files) -ge 1
+end
+
 set -l prefix $argv[1]
 for f in (functions -a | string match -r '^case_.*' | sort)
     set -l name (string replace case_ '' $f)
