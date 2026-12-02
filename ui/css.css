@@ -100,6 +100,37 @@
     line-height: var(--atelier-over-code-line-height) !important;
 }
 
+/* Same size for the other pop-ups that copy the editor's font: the rename box,
+   the problem box (Go to Next Problem) and a plain value in the debugger hover.
+   The rename box's key hint is 12px, like the notes inside code. */
+.monaco-editor .rename-box .rename-input,
+.monaco-editor .marker-widget .descriptioncontainer,
+.monaco-editor .marker-widget .descriptioncontainer .message,
+.monaco-editor .marker-widget .descriptioncontainer .message *,
+.monaco-editor .debug-hover-widget > .monaco-scrollable-element > .value {
+    font-size: var(--atelier-over-code-font-size) !important;
+    line-height: var(--atelier-over-code-line-height) !important;
+}
+
+.monaco-editor .rename-box .rename-label {
+    font-size: 12px !important;
+    padding: 2px 0;
+}
+
+/* Overload switcher on the left (arrows and "1/2"): the 12px of the inlay hints,
+   in the secondary grey, so it reads as a control and not as part of the signature. */
+.editor-widget.parameter-hints-widget .overloads,
+.editor-widget.parameter-hints-widget .controls .button.codicon {
+    font-size: 12px !important;
+    color: var(--vscode-descriptionForeground);
+}
+
+.editor-widget.parameter-hints-widget .controls .button.codicon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* Editor hover: VS Code paints its glass from this variable; only the tint is denser. */
 .monaco-workbench .monaco-editor .monaco-resizable-hover {
     --modern-ui-glass-background: color-mix(in srgb, var(--atelier-hover-tint) var(--atelier-over-code-opacity), transparent) !important;
