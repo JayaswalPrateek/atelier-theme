@@ -48,26 +48,80 @@
 /* Floating widgets: rounded and blurred, on the theme's warm elevation greys.
    Same glass as VS Code's Modern UI pop-ups (menus, Command Palette, hovers,
    notifications): their opacity comes from workbench.modernUIFrostedGlassOpacity
-   through --modern-ui-glass-opacity (92% if it isn't set), and a 12px blur. */
+   through --modern-ui-glass-opacity (92% if it isn't set), and a 12px blur.
+   Pop-ups that sit on top of code (suggest, its details, parameter hints, editor
+   hover) share one denser tint so the code behind them reads as a soft blur, one
+   shadow that separates them from it, and one text size below the editor's. The
+   suggest list's size is the editor.suggestFontSize setting; keep them equal. */
+.monaco-workbench {
+    --atelier-over-code-opacity: max(80%, var(--modern-ui-glass-opacity, 92%));
+    --atelier-over-code-shadow: 0 8px 28px rgb(0 0 0 / 80%);
+    --atelier-over-code-font-size: 18px;
+    --atelier-over-code-line-height: 26px;
+}
+
 .editor-widget.suggest-widget.visible {
-    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) var(--modern-ui-glass-opacity, 92%), transparent) !important;
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) var(--atelier-over-code-opacity), transparent) !important;
     backdrop-filter: blur(12px);
+    box-shadow: var(--atelier-over-code-shadow) !important;
     border-radius: 10px !important;
 }
 
+/* Only the selected row is lit; a resting mouse pointer does not light a second one. */
+.editor-widget.suggest-widget .monaco-list .monaco-list-row:hover:not(.focused) {
+    background-color: transparent !important;
+}
+
 .suggest-details {
-    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) var(--modern-ui-glass-opacity, 92%), transparent) !important;
+    background-color: color-mix(in srgb, var(--vscode-editorSuggestWidget-background) var(--atelier-over-code-opacity), transparent) !important;
     backdrop-filter: blur(12px);
+    box-shadow: var(--atelier-over-code-shadow) !important;
     margin-left: 8px !important;
     border-radius: 10px !important;
     padding: 4px !important;
 }
 
 .editor-widget.parameter-hints-widget.visible {
-    background-color: color-mix(in srgb, var(--vscode-editorWidget-background) var(--modern-ui-glass-opacity, 92%), transparent) !important;
+    background-color: color-mix(in srgb, var(--vscode-editorWidget-background) var(--atelier-over-code-opacity), transparent) !important;
     backdrop-filter: blur(12px);
+    box-shadow: var(--atelier-over-code-shadow) !important;
     border-radius: 10px !important;
     padding: 4px !important;
+}
+
+/* Parameter hints and the editor hover take the editor's own font size. VS Code
+   sets it inline on the parameter hints root, and its description inherits it. */
+.editor-widget.parameter-hints-widget,
+.editor-widget.parameter-hints-widget .code,
+.monaco-editor .monaco-resizable-hover .monaco-hover-content,
+.monaco-editor .monaco-resizable-hover .monaco-tokenized-source,
+.monaco-editor .monaco-resizable-hover .code {
+    font-size: var(--atelier-over-code-font-size) !important;
+    line-height: var(--atelier-over-code-line-height) !important;
+}
+
+/* Editor hover: VS Code paints its glass from this variable; only the tint is denser. */
+.monaco-workbench .monaco-editor .monaco-resizable-hover {
+    --modern-ui-glass-background: color-mix(in srgb, var(--atelier-hover-tint) var(--atelier-over-code-opacity), transparent) !important;
+    box-shadow: var(--atelier-over-code-shadow) !important;
+}
+
+/* The outer box already has the shadow; a second one draws a box inside it. */
+.monaco-resizable-hover > .monaco-hover {
+    box-shadow: none !important;
+}
+
+/* VS Code makes the hover background transparent inside the hover, so read it outside. */
+.monaco-workbench .monaco-editor {
+    --atelier-hover-tint: var(--vscode-editorHoverWidget-background);
+}
+
+/* Debugger inline values: a small pill like the inlay hints (same 12px, same
+   corner), in the theme's quiet grey instead of a solid color. */
+.monaco-workbench .debug-inline-value {
+    font-size: 12px !important;
+    border-radius: 3px;
+    padding: 1px 4px;
 }
 
 /* Tabs: keep the theme's grey underline for the active tab. */

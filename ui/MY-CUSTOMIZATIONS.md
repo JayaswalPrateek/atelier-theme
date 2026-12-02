@@ -27,6 +27,8 @@ into VS Code by the **Custom CSS and JS Loader** extension
 | 10 | 4px gap between a crumb's icon and its name (added 2026-11-30) | VS Code's own rule is scoped to the editor title, so it's redone for `#atelier-statusbar-breadcrumbs`. The `>` after the last crumb is kept on purpose: it separates the breadcrumbs from the file name. `margin-right: -6px` on the slot (only while that `>` shows) evens the space on its two sides (measured 5.8px before vs 12.1px after). Not on the `>` itself: the slot's `overflow: hidden` would clip its tip |
 | 11 | Empty breadcrumbs become one chevron (added 2026-11-30) | When there's no symbol to show, VS Code renders `<span>…</span>` plus a `>`. Both are hidden and a `chevron-up` is drawn in their place, flipping down while the outline dropdown is open (`.context-view:not([aria-hidden="true"]) > .monaco-breadcrumbs-picker`). Clicking it again closes the dropdown. The glyph is hard-coded from the **Material Product Icons** font (`pi-material-icons`, `\ea26`) so it matches the Panel Toggle; if `workbench.productIconTheme` changes, update the font and glyph (codicon's is `\eab7` in `codicon`) |
 | 12 | Same chevron while a selection spans several lines (added 2026-11-30) | `js.js` adds `.atelier-collapsed` to the slot; every crumb after the first is hidden and the first shows only the chevron (its dropdown lists the top-level symbols) |
+| 13 | Pop-ups over code separate from it (added 2026-12-02) | Suggest list, its details, parameter hints and editor hover share `--atelier-over-code-*` variables: an 80% tint (the 12px blur stays), one dark shadow, 18px text. Menus, Command Palette and tooltips keep `workbench.modernUIFrostedGlassOpacity`. A hovered suggest row is not lit, only the selected one. Keep the 18px equal to `editor.suggestFontSize` |
+| 14 | Debugger inline values as small pills (added 2026-12-02) | 12px and rounded on `.debug-inline-value`, the size of the inlay hints |
 
 
 ## 1b. Custom JS (`ui/js.js`, added 2026-11-30)
@@ -50,6 +52,9 @@ into VS Code by the **Custom CSS and JS Loader** extension
 | `editor.lineDecorationsWidth` | switched between `0` and `5` by Atelier Auto Gutter | The 10px column in front of each line (VS Code's default) is where git change bars are drawn |
 | `scm.diffDecorationsGutterWidth` | `5` (already set before) | Width of the git bars. Auto Gutter uses this as the "shown" width |
 | `activitusbar.views` | `outline` entry removed (2026-11-30) | The breadcrumb chevron (CSS item 11/12) opens the outline dropdown instead. A toggle-panel entry was tried here earlier, then replaced by the Panel Toggle extension so it could sit on the left |
+| `editor.suggestFontSize` / `editor.suggestLineHeight` | `18` / `28` | Suggestions smaller than the 24px code (2026-12-02) |
+| `errorLens.fontSize` | `12px` | Same size as inlay hints and code lenses (2026-12-02) |
+| `git.blame.editorDecoration.enabled` | `false` | Blame looked like code at the end of the line; the status bar already shows it (2026-12-02) |
 | `errorLens.enabledDiagnosticLevels` | `["info", "hint"]` | Intentional: Error Lens shows only info/hint inline; errors and warnings stay as squiggles and in Problems |
 
 
