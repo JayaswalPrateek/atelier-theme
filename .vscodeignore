@@ -11,3 +11,5 @@ atelier
 images/icon.svg
 extensions/**
 ui/**
+docs/**
+.superpowers/**

@@ -22,7 +22,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
-| `focusBorder` | `#3d383500` | **set** | #007FD4 | Overall border color for focused elements. This color is only used if not overridden by a component. |
+| `focusBorder` | `#5a524c` | **set** | #007FD4 | Overall border color for focused elements. This color is only used if not overridden by a component. |
 | `foreground` | `#a89984` | **set** | #CCCCCC | Overall foreground color. This color is only used if not overridden by a component. |
 | `disabledForeground` | `#665c54` | **set** | #CCCCCC80 | Overall foreground for disabled elements. This color is only used if not overridden by a component. |
 | `widget.border` | — | not drawn | — | Border color of widgets such as find/replace inside the editor. |
@@ -50,25 +50,25 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `editor.border` | `#000000` | inherited | surface.border | Border color of the editor surface in the modern layout. |
 | `modernPanel.border` | `#000000` | inherited | surface.border | Border color of the panel surface when the modern UI is enabled. |
 | `modernSash.gripForeground` | `#a8998466` | inherited | transparent(foreground, 0.4) | Color of the grip handles marking the resizable boundaries between workbench parts when the modern UI is enabled. |
-| `modernTab.activeBackground` | `#3d383548` | inherited | list.inactiveSelectionBackground | Background color of active tabs when the modern tab style is enabled. |
+| `modernTab.activeBackground` | `#665c5460` | inherited | list.inactiveSelectionBackground | Background color of active tabs when the modern tab style is enabled. |
 | `modernTab.activeForeground` | `#a89984` | inherited | oneOf(list.inactiveSelectionForeground, foreground) | Foreground color of active tabs when the modern tab style is enabled. |
-| `modernTab.hoverBackground` | `#00000000` | transparent | list.hoverBackground | Background color of tabs when hovering and the modern tab style is enabled. |
+| `modernTab.hoverBackground` | `#665c5450` | inherited | list.hoverBackground | Background color of tabs when hovering and the modern tab style is enabled. |
 | `modernTab.hoverForeground` | `#d4be98` | inherited | oneOf(list.hoverForeground, foreground) | Foreground color of tabs when hovering and the modern tab style is enabled. |
-| `modernEditorTab.activeBackground` | `#3d383548` | inherited | modernTab.activeBackground | Background color of active editor tabs when the modern tab style is enabled. |
-| `modernEditorTab.activeActionBackground` | `#110f0e` | inherited | opaque(modernEditorTab.activeBackground on editor.background) | Opaque background color of tab actions on active editor tabs when the modern tab style is enabled. |
+| `modernEditorTab.activeBackground` | `#665c5460` | inherited | modernTab.activeBackground | Background color of active editor tabs when the modern tab style is enabled. |
+| `modernEditorTab.activeActionBackground` | `#26221f` | inherited | opaque(modernEditorTab.activeBackground on editor.background) | Opaque background color of tab actions on active editor tabs when the modern tab style is enabled. |
 | `modernEditorTab.activeForeground` | `#a89984` | inherited | modernTab.activeForeground | Foreground color of active editor tabs when the modern tab style is enabled. |
 | `modernEditorTab.inactiveBackground` | `#00000000` | transparent | #00000000 | Background color of inactive editor tabs when the modern tab style is enabled. |
-| `modernEditorTab.hoverBackground` | `#00000000` | transparent | modernTab.hoverBackground | Background color of editor tabs when hovering and the modern tab style is enabled. |
-| `modernEditorTab.hoverActionBackground` | `#000000` | inherited | opaque(modernEditorTab.hoverBackground on editor.background) | Opaque background color of tab actions on editor tabs when hovering and the modern tab style is enabled. |
+| `modernEditorTab.hoverBackground` | `#665c5450` | inherited | modernTab.hoverBackground | Background color of editor tabs when hovering and the modern tab style is enabled. |
+| `modernEditorTab.hoverActionBackground` | `#201c1a` | inherited | opaque(modernEditorTab.hoverBackground on editor.background) | Opaque background color of tab actions on editor tabs when hovering and the modern tab style is enabled. |
 | `modernEditorTab.hoverForeground` | `#d4be98` | inherited | modernTab.hoverForeground | Foreground color of editor tabs when hovering and the modern tab style is enabled. |
-| `modernEditorTab.activeHoverBackground` | `#00000000` | transparent | modernEditorTab.hoverBackground | Background color of active editor tabs when hovering and the modern tab style is enabled. |
-| `modernEditorTab.activeHoverActionBackground` | `#000000` | inherited | opaque(modernEditorTab.activeHoverBackground on editor.background) | Opaque background color of tab actions on active editor tabs when hovering and the modern tab style is enabled. |
-| `modernEditorTab.selectedActionBackground` | `#110f0e` | inherited | opaque(tab.selectedBackground on editor.background) | Opaque background color of tab actions on selected editor tabs when the modern tab style is enabled. |
+| `modernEditorTab.activeHoverBackground` | `#665c5450` | inherited | modernEditorTab.hoverBackground | Background color of active editor tabs when hovering and the modern tab style is enabled. |
+| `modernEditorTab.activeHoverActionBackground` | `#201c1a` | inherited | opaque(modernEditorTab.activeHoverBackground on editor.background) | Opaque background color of tab actions on active editor tabs when hovering and the modern tab style is enabled. |
+| `modernEditorTab.selectedActionBackground` | `#26221f` | inherited | opaque(tab.selectedBackground on editor.background) | Opaque background color of tab actions on selected editor tabs when the modern tab style is enabled. |
 | `modernActivityBar.background` | `#000000` | inherited | activityBar.background | Background color of the Activity bar in the default side position when the modern UI is enabled. |
 | `modernActivityBar.inactiveBackground` | `#000000` | inherited | modernActivityBar.background | Background color of the Activity bar in an inactive window when it is in the default side position and the modern UI is enabled. |
-| `modernActivityBarItem.activeBackground` | `#3d383548` | inherited | oneOf(modernActivityBar.activeBackground, modernTab.activeBackground) | Background color of active Activity bar items in the default side position when the modern UI is enabled. |
+| `modernActivityBarItem.activeBackground` | `#665c5460` | inherited | oneOf(modernActivityBar.activeBackground, modernTab.activeBackground) | Background color of active Activity bar items in the default side position when the modern UI is enabled. |
 | `modernActivityBarItem.activeForeground` | `#a89984` | inherited | oneOf(modernActivityBar.activeForeground, modernTab.activeForeground) | Foreground color of active Activity bar items in the default side position when the modern UI is enabled. |
-| `modernActivityBarItem.hoverBackground` | `#00000000` | transparent | oneOf(modernActivityBar.hoverBackground, modernTab.hoverBackground) | Background color of Activity bar items in the default side position when hovering and the modern UI is enabled. |
+| `modernActivityBarItem.hoverBackground` | `#665c5450` | inherited | oneOf(modernActivityBar.hoverBackground, modernTab.hoverBackground) | Background color of Activity bar items in the default side position when hovering and the modern UI is enabled. |
 | `modernActivityBarItem.hoverForeground` | `#d4be98` | inherited | oneOf(modernActivityBar.hoverForeground, modernTab.hoverForeground) | Foreground color of Activity bar items in the default side position when hovering and the modern UI is enabled. |
 | `modernActivityBar.border` | `#000000` | inherited | surface.border | Border color of the Activity bar in the default side position when the modern UI is enabled. |
 | `modernUI.shellBackground` | `#000000` | inherited | titleBar.activeBackground | Background color of the shell visible around floating workbench surfaces when the modern UI is enabled. |
@@ -96,13 +96,13 @@ Values are the dark defaults. Alpha is the last two hex digits.
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
-| `toolbar.hoverBackground` | `#2e2c2b` | **set** | #5a5d5e50 | Toolbar background when hovering over actions using the mouse |
+| `toolbar.hoverBackground` | `#665c5480` | **set** | #5a5d5e50 | Toolbar background when hovering over actions using the mouse |
 | `toolbar.hoverOutline` | — | not drawn | — | Toolbar outline when hovering over actions using the mouse |
-| `toolbar.activeBackground` | `#33302f` | inherited | lighten(toolbar.hoverBackground, 0.1) | Toolbar background when holding the mouse over actions |
+| `toolbar.activeBackground` | `#70655c80` | inherited | lighten(toolbar.hoverBackground, 0.1) | Toolbar background when holding the mouse over actions |
 | `editorActionList.background` | `#2a2827` | inherited | editorWidget.background | Action List background color. |
 | `editorActionList.foreground` | `#d4be98` | inherited | editorWidget.foreground | Action List foreground color. |
 | `editorActionList.focusForeground` | `#d4be98` | inherited | list.activeSelectionForeground | Action List foreground color for the focused item. |
-| `editorActionList.focusBackground` | `#3d383560` | inherited | list.activeSelectionBackground | Action List background color for the focused item. |
+| `editorActionList.focusBackground` | `#665c5480` | inherited | list.activeSelectionBackground | Action List background color for the focused item. |
 
 ## Button control
 
@@ -114,9 +114,9 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `button.separator` | `#00000066` | inherited | transparent(button.foreground, 0.4) | Button separator color. |
 | `button.hoverBackground` | `#928374` | **set** | lighten(button.background, 0.2) | Button background color when hovering. |
 | `button.secondaryForeground` | `#d4be98` | **set** | foreground | Secondary button foreground color. |
-| `button.secondaryBackground` | `#32302f` | **set** | list.hoverBackground | Secondary button background color. |
-| `button.secondaryHoverBackground` | `#3d3835` | **set** | lighten(list.hoverBackground, 0.2) | Secondary button background color when hovering. |
-| `button.secondaryBorder` | `#32302f` | **set** | transparent(foreground, 0.15) | Secondary button border color. |
+| `button.secondaryBackground` | `#3d3835` | **set** | list.hoverBackground | Secondary button background color. |
+| `button.secondaryHoverBackground` | `#514945` | **set** | lighten(list.hoverBackground, 0.2) | Secondary button background color when hovering. |
+| `button.secondaryBorder` | `#3d3835` | **set** | transparent(foreground, 0.15) | Secondary button border color. |
 | `checkbox.background` | `#000000` | **set** | dropdown.background | Background color of checkbox widget. |
 | `checkbox.foreground` | `#e78a4e` | **set** | dropdown.foreground | Foreground color of checkbox widget. |
 | `checkbox.disabled.background` | `#32302f` | **set** | mix(checkbox.background, checkbox.foreground, 0.33) | Background of a disabled checkbox. |
@@ -148,18 +148,18 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `input.background` | `#00000000` | **set** | #3C3C3C | Input box background. |
 | `input.border` | `#3d3835` | **set** | — | Input box border. |
 | `input.foreground` | `#d4be98` | **set** | foreground | Input box foreground. |
-| `input.placeholderForeground` | `#7c6f64` | **set** | transparent(foreground, 0.5) | Input box foreground color for placeholder text. |
-| `inputOption.activeBackground` | `#3d383500` | transparent | transparent(focusBorder, 0.4) | Background hover color of options in input fields. |
+| `input.placeholderForeground` | `#928374` | **set** | transparent(foreground, 0.5) | Input box foreground color for placeholder text. |
+| `inputOption.activeBackground` | `#5a524c66` | inherited | transparent(focusBorder, 0.4) | Background hover color of options in input fields. |
 | `inputOption.activeBorder` | `#89b482` | **set** | #007ACC | Border color of activated options in input fields. |
 | `inputOption.activeForeground` | `#d4be98` | **set** | #ffffff | Foreground color of activated options in input fields. |
 | `inputOption.hoverBackground` | `#373432` | **set** | #5a5d5e80 | Background color of activated options in input fields. |
-| `inputValidation.errorBackground` | `#b85651` | **set** | #5A1D1D | Input validation background color for error severity. |
+| `inputValidation.errorBackground` | `#2a2827` | **set** | #5A1D1D | Input validation background color for error severity. |
 | `inputValidation.errorForeground` | `#d4be98` | **set** | — | Input validation foreground color for error severity. |
 | `inputValidation.errorBorder` | `#ea6962` | **set** | #BE1100 | Input validation border color for error severity. |
-| `inputValidation.infoBackground` | `#68948a` | **set** | #063B49 | Input validation background color for information severity. |
+| `inputValidation.infoBackground` | `#2a2827` | **set** | #063B49 | Input validation background color for information severity. |
 | `inputValidation.infoForeground` | `#d4be98` | **set** | — | Input validation foreground color for information severity. |
 | `inputValidation.infoBorder` | `#7daea3` | **set** | #007acc | Input validation border color for information severity. |
-| `inputValidation.warningBackground` | `#c18f41` | **set** | #352A05 | Input validation background color for warning severity. |
+| `inputValidation.warningBackground` | `#2a2827` | **set** | #352A05 | Input validation background color for warning severity. |
 | `inputValidation.warningForeground` | `#d4be98` | **set** | — | Input validation foreground color for warning severity. |
 | `inputValidation.warningBorder` | `#d8a657` | **set** | #B89500 | Input validation border color for warning severity. |
 
@@ -169,9 +169,9 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | --- | --- | --- | --- | --- |
 | `scrollbar.background` | — | not drawn | — | Scrollbar track background color. |
 | `scrollbar.shadow` | `#56565675` | **set** | #000000 | Scrollbar shadow to indicate that the view is scrolled. |
-| `scrollbarSlider.activeBackground` | `#7c6f6464` | **set** | #bfbfbf66 | Scrollbar slider background color when clicked on. |
+| `scrollbarSlider.activeBackground` | `#7c6f64c0` | **set** | #bfbfbf66 | Scrollbar slider background color when clicked on. |
 | `scrollbarSlider.background` | `#7c6f6464` | **set** | #79797966 | Scrollbar slider background color. |
-| `scrollbarSlider.hoverBackground` | `#7c6f6464` | **set** | #646464b3 | Scrollbar slider background color when hovering. |
+| `scrollbarSlider.hoverBackground` | `#7c6f6490` | **set** | #646464b3 | Scrollbar slider background color when hovering. |
 
 ## Badge
 
@@ -190,22 +190,22 @@ Values are the dark defaults. Alpha is the last two hex digits.
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
-| `list.activeSelectionBackground` | `#3d383560` | **set** | #04395E | List/Tree background color for the selected item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
+| `list.activeSelectionBackground` | `#665c5480` | **set** | #04395E | List/Tree background color for the selected item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
 | `list.activeSelectionForeground` | `#d4be98` | **set** | #ffffff | List/Tree foreground color for the selected item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
 | `list.activeSelectionIconForeground` | — | not drawn | — | List/Tree icon foreground color for the selected item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
-| `list.dropBackground` | `#2a282780` | **set** | #062F4A | List/Tree drag and drop background when moving items over other items when using the mouse. |
-| `list.focusBackground` | `#3d383560` | **set** | — | List/Tree background color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
+| `list.dropBackground` | `#665c5460` | **set** | #062F4A | List/Tree drag and drop background when moving items over other items when using the mouse. |
+| `list.focusBackground` | `#665c5460` | **set** | — | List/Tree background color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
 | `list.focusForeground` | `#d4be98` | **set** | — | List/Tree foreground color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
 | `list.focusHighlightForeground` | `#a9b665` | inherited | list.highlightForeground | List/Tree foreground color of the match highlights on actively focused items when searching inside the list/tree. |
-| `list.focusOutline` | `#3d383500` | transparent | focusBorder | List/Tree outline color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
+| `list.focusOutline` | `#00000000` | **set** | focusBorder | List/Tree outline color for the focused item when the list/tree is active. An active list/tree has keyboard focus, an inactive does not. |
 | `list.focusAndSelectionOutline` | — | not drawn | — | List/Tree outline color for the focused item when the list/tree is active and selected. An active list/tree has keyboard focus, an inactive does not. |
 | `list.highlightForeground` | `#a9b665` | **set** | #2AAAFF | List/Tree foreground color of the match highlights when searching inside the list/tree. |
-| `list.hoverBackground` | `#00000000` | **set** | #2A2D2E | List/Tree background when hovering over items using the mouse. |
+| `list.hoverBackground` | `#665c5450` | **set** | #2A2D2E | List/Tree background when hovering over items using the mouse. |
 | `list.hoverForeground` | `#d4be98` | **set** | — | List/Tree foreground when hovering over items using the mouse. |
-| `list.inactiveSelectionBackground` | `#3d383548` | **set** | #37373D | List/Tree background color for the selected item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
+| `list.inactiveSelectionBackground` | `#665c5460` | **set** | #37373D | List/Tree background color for the selected item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
 | `list.inactiveSelectionForeground` | `#a89984` | **set** | — | List/Tree foreground color for the selected item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
 | `list.inactiveSelectionIconForeground` | — | not drawn | — | List/Tree icon foreground color for the selected item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
-| `list.inactiveFocusBackground` | `#3d383548` | **set** | — | List/Tree background color for the focused item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
+| `list.inactiveFocusBackground` | `#665c5460` | **set** | — | List/Tree background color for the focused item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
 | `list.inactiveFocusOutline` | — | not drawn | — | List/Tree outline color for the focused item when the list/tree is inactive. An active list/tree has keyboard focus, an inactive does not. |
 | `list.invalidItemForeground` | `#b85651` | **set** | #B89500 | List/Tree foreground color for invalid items, for example an unresolved root in explorer. |
 | `list.errorForeground` | `#ea6962` | **set** | #F88070 | Foreground color of list items containing errors. |
@@ -263,7 +263,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `sideBar.background` | `#000000` | **set** | #252526 | Side bar background color. The side bar is the container for views like explorer and search. |
 | `sideBar.foreground` | `#928374` | **set** | — | Side bar foreground color. The side bar is the container for views like explorer and search. |
 | `sideBar.border` | — | not drawn | — | Side bar border color on the side separating to the editor. The side bar is the container for views like explorer and search. |
-| `sideBar.dropBackground` | `#3d383560` | inherited | editorGroup.dropBackground | Drag and drop feedback color for the side bar sections. The color should have transparency so that the side bar sections can still shine through. The side bar is the container for views like explorer and search. Side bar sections are views nested within the side bar. |
+| `sideBar.dropBackground` | `#665c5450` | inherited | editorGroup.dropBackground | Drag and drop feedback color for the side bar sections. The color should have transparency so that the side bar sections can still shine through. The side bar is the container for views like explorer and search. Side bar sections are views nested within the side bar. |
 | `sideBarTitle.foreground` | `#a89984` | **set** | sideBar.foreground | Side bar title foreground color. The side bar is the container for views like explorer and search. |
 | `sideBarSectionHeader.background` | `#00000000` | **set** | #80808033 | Side bar section header background color. The side bar is the container for views like explorer and search. Side bar sections are views nested within the side bar. |
 | `sideBarSectionHeader.foreground` | `#a89984` | **set** | sideBar.foreground | Side bar section header foreground color. The side bar is the container for views like explorer and search. Side bar sections are views nested within the side bar. |
@@ -284,7 +284,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `minimap.errorHighlight` | `#b8565180` | **set** | #ff1212b3 | Minimap marker color for errors. |
 | `minimap.warningHighlight` | `#c18f4180` | **set** | editorWarning.foreground | Minimap marker color for warnings. |
 | `minimap.background` | — | not drawn | — | Minimap background color. |
-| `minimap.selectionOccurrenceHighlight` | `#46403d58` | inherited | editor.selectionHighlightBackground | Minimap marker color for repeating editor selections. |
+| `minimap.selectionOccurrenceHighlight` | `#46403d80` | inherited | editor.selectionHighlightBackground | Minimap marker color for repeating editor selections. |
 | `minimap.foregroundOpacity` | `#000000` | transparent | #000000 | Opacity of foreground elements rendered in the minimap. For example, "#000000c0" will render the elements with 75% opacity. |
 | `minimap.infoHighlight` | `#68948a` | inherited | editorInfo.foreground | Minimap marker color for infos. |
 | `minimap.chatEditHighlight` | `#00000099` | inherited | transparent(editor.background, 0.6) | Color of pending edit regions in the minimap |
@@ -294,14 +294,14 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `minimapGutter.addedBackground` | `#8f9a52a0` | **set** | editorGutter.addedBackground | Minimap gutter background color for lines that are added. |
 | `minimapGutter.modifiedBackground` | `#68948aa0` | **set** | editorGutter.modifiedBackground | Minimap gutter background color for lines that are modified. |
 | `minimapGutter.deletedBackground` | `#b85651a0` | **set** | editorGutter.deletedBackground | Minimap gutter background color for lines that are deleted. |
-| `editorMinimap.inlineChatInserted` | `#72966c27` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Minimap marker color for inline chat inserted content. |
+| `editorMinimap.inlineChatInserted` | `#72966c35` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Minimap marker color for inline chat inserted content. |
 
 ## Editor Groups & Tabs
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
 | `editorGroup.border` | `#070808` | **set** | #444444 | Color to separate multiple editor groups from each other. Editor groups are the containers of editors. |
-| `editorGroup.dropBackground` | `#3d383560` | **set** | #53595d80 | Background color when dragging editors around. The color should have transparency so that the editor contents can still shine through. |
+| `editorGroup.dropBackground` | `#665c5450` | **set** | #53595d80 | Background color when dragging editors around. The color should have transparency so that the editor contents can still shine through. |
 | `editorGroupHeader.noTabsBackground` | `#000000` | **set** | editor.background | Background color of the editor group title header when (`"workbench.editor.showTabs": "single"`). Editor groups are the containers of editors. |
 | `editorGroupHeader.tabsBackground` | `#000000` | **set** | #252526 | Background color of the editor group title header when tabs are enabled. Editor groups are the containers of editors. |
 | `editorGroupHeader.tabsBorder` | — | not drawn | — | Border color of the editor group title header when tabs are enabled. Editor groups are the containers of editors. |
@@ -316,8 +316,8 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `tab.activeForeground` | `#d4be98` | **set** | #ffffff | Active tab foreground color in an active group. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
 | `tab.border` | `#000000` | **set** | #252526 | Border around tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
 | `tab.activeBorder` | `#a89984` | **set** | — | Border on the bottom of an active tab. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
-| `tab.selectedBorderTop` | `#3d383500` | transparent | focusBorder | Border to the top of a selected tab. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
-| `tab.selectedBackground` | `#3d383548` | inherited | list.inactiveSelectionBackground | Background of a selected tab. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
+| `tab.selectedBorderTop` | `#00000000` | **set** | focusBorder | Border to the top of a selected tab. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
+| `tab.selectedBackground` | `#665c5460` | inherited | list.inactiveSelectionBackground | Background of a selected tab. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
 | `tab.selectedForeground` | `#d4be98` | inherited | tab.activeForeground | Foreground of a selected tab. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
 | `tab.dragAndDropBorder` | `#d4be98` | inherited | tab.activeForeground | Border between tabs to indicate that a tab can be inserted between two tabs. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
 | `tab.unfocusedActiveBorder` | `#928374` | **set** | transparent(tab.activeBorder, 0.5) | Border on the bottom of an active tab in an unfocused group. Tabs are the containers for editors in the editor area. Multiple tabs can be opened in one editor group. There can be multiple editor groups. |
@@ -351,7 +351,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | --- | --- | --- | --- | --- |
 | `editor.background` | `#000000` | **set** | #1E1E1E | Editor background color. |
 | `editor.foreground` | `#d4be98` | **set** | #BBBBBB | Editor default foreground color. |
-| `editorLineNumber.foreground` | `#665c54` | **set** | #858585 | Color of editor line numbers. |
+| `editorLineNumber.foreground` | `#7c6f64` | **set** | #858585 | Color of editor line numbers. |
 | `editorLineNumber.activeForeground` | `#928374` | **set** | editorActiveLineNumber.foreground | Color of editor active line number |
 | `editorLineNumber.dimmedForeground` | — | not drawn | — | Color of the final editor line when editor.renderFinalNewline is set to dimmed. |
 | `editorCursor.background` | — | not drawn | — | The background color of the editor cursor. Allows customizing the color of a character overlapped by a block cursor. |
@@ -360,20 +360,20 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `editorMultiCursor.primary.background` | — | not drawn | editorCursor.background | The background color of the primary editor cursor when multiple cursors are present. Allows customizing the color of a character overlapped by a block cursor. |
 | `editorMultiCursor.secondary.foreground` | `#d4be98` | inherited | editorCursor.foreground | Color of secondary editor cursors when multiple cursors are present. |
 | `editorMultiCursor.secondary.background` | — | not drawn | editorCursor.background | The background color of secondary editor cursors when multiple cursors are present. Allows customizing the color of a character overlapped by a block cursor. |
-| `editor.placeholder.foreground` | `#665c54` | inherited | editorGhostText.foreground | Foreground color of the placeholder text in the editor. |
+| `editor.placeholder.foreground` | `#7c6f64` | inherited | editorGhostText.foreground | Foreground color of the placeholder text in the editor. |
 | `editor.compositionBorder` | `#d4be98` | **set** | #ffffff | The border color for an IME composition. |
 | `editor.selectionBackground` | `#46403db0` | **set** | #264F78 | Color of the editor selection. |
 | `editor.selectionForeground` | — | not drawn | — | Color of the selected text for high contrast. |
-| `editor.inactiveSelectionBackground` | `#46403d58` | **set** | transparent(editor.selectionBackground, 0.5) | Color of the selection in an inactive editor. The color must not be opaque so as not to hide underlying decorations. |
-| `editor.selectionHighlightBackground` | `#46403d58` | **set** | lessProminent(editor.selectionBackground, editor.background) | Color for regions with the same content as the selection. The color must not be opaque so as not to hide underlying decorations. |
+| `editor.inactiveSelectionBackground` | `#46403d80` | **set** | transparent(editor.selectionBackground, 0.5) | Color of the selection in an inactive editor. The color must not be opaque so as not to hide underlying decorations. |
+| `editor.selectionHighlightBackground` | `#46403d80` | **set** | lessProminent(editor.selectionBackground, editor.background) | Color for regions with the same content as the selection. The color must not be opaque so as not to hide underlying decorations. |
 | `editor.selectionHighlightBorder` | — | not drawn | — | Border color for regions with the same content as the selection. |
-| `editor.wordHighlightBackground` | `#46403d58` | **set** | #575757B8 | Background color of a symbol during read-access, like reading a variable. The color must not be opaque so as not to hide underlying decorations. |
+| `editor.wordHighlightBackground` | `#46403d80` | **set** | #575757B8 | Background color of a symbol during read-access, like reading a variable. The color must not be opaque so as not to hide underlying decorations. |
 | `editor.wordHighlightBorder` | — | not drawn | — | Border color of a symbol during read-access, like reading a variable. |
 | `editor.wordHighlightStrongBackground` | `#46403db0` | **set** | #004972B8 | Background color of a symbol during write-access, like writing to a variable. The color must not be opaque so as not to hide underlying decorations. |
 | `editor.wordHighlightStrongBorder` | — | not drawn | — | Border color of a symbol during write-access, like writing to a variable. |
-| `editor.wordHighlightTextBackground` | `#46403d58` | inherited | editor.wordHighlightBackground | Background color of a textual occurrence for a symbol. The color must not be opaque so as not to hide underlying decorations. |
+| `editor.wordHighlightTextBackground` | `#46403d80` | inherited | editor.wordHighlightBackground | Background color of a textual occurrence for a symbol. The color must not be opaque so as not to hide underlying decorations. |
 | `editor.wordHighlightTextBorder` | — | not drawn | editor.wordHighlightBorder | Border color of a textual occurrence for a symbol. |
-| `editor.findMatchBackground` | `#bd6f3e40` | **set** | #515C6A | Color of the current search match. |
+| `editor.findMatchBackground` | `#bd6f3e80` | **set** | #515C6A | Color of the current search match. |
 | `editor.findMatchForeground` | — | not drawn | — | Text color of the current search match. |
 | `editor.findMatchHighlightForeground` | — | not drawn | — | Foreground color of the other search matches. |
 | `editor.findMatchHighlightBackground` | `#8f9a5240` | **set** | #EA5C0055 | Color of the other search matches. The color must not be opaque so as not to hide underlying decorations. |
@@ -419,7 +419,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `editorInlayHint.parameterBackground` | `#d4be98` | **set** | editorInlayHint.background | Background color of inline hints for parameters |
 | `editorRuler.foreground` | `#5a524ca0` | **set** | #5A5A5A | Color of the editor rulers. |
 | `editor.linkedEditingBackground` | `#b8565140` | **set** | #ff00004d | Background color when the editor auto renames on type. |
-| `editorCodeLens.foreground` | `#665c54` | **set** | #999999 | Foreground color of editor CodeLens |
+| `editorCodeLens.foreground` | `#7c6f64` | **set** | #999999 | Foreground color of editor CodeLens |
 | `editorLightBulb.foreground` | `#d8a657` | **set** | #FFCC00 | The color used for the lightbulb actions icon. |
 | `editorLightBulbAutoFix.foreground` | `#89b482` | **set** | #75BEFF | The color used for the lightbulb auto fix actions icon. |
 | `editorLightBulbAi.foreground` | `#d8a657` | inherited | editorLightBulb.foreground | The color used for the lightbulb AI icon. |
@@ -462,8 +462,8 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `editorOverviewRuler.warningForeground` | `#d8a657` | **set** | editorWarning.foreground | Overview ruler marker color for warnings. |
 | `editorOverviewRuler.infoForeground` | `#d3869b` | **set** | editorInfo.foreground | Overview ruler marker color for infos. |
 | `editorOverviewRuler.bracketMatchForeground` | `#7c6f64` | **set** | #A0A0A0 | Overview ruler marker color for matching brackets. |
-| `editorOverviewRuler.inlineChatInserted` | `#72966c27` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Overview ruler marker color for inline chat inserted content. |
-| `editorOverviewRuler.inlineChatRemoved` | `#b8565127` | inherited | transparent(diffEditor.removedTextBackground, 0.6) | Overview ruler marker color for inline chat removed content. |
+| `editorOverviewRuler.inlineChatInserted` | `#72966c35` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Overview ruler marker color for inline chat inserted content. |
+| `editorOverviewRuler.inlineChatRemoved` | `#b8565135` | inherited | transparent(diffEditor.removedTextBackground, 0.6) | Overview ruler marker color for inline chat removed content. |
 | `editorOverviewRuler.commentDraftForeground` | `#7c6f64` | inherited | editorOverviewRuler.commentUnresolvedForeground | Editor overview ruler decoration color for comment threads with draft comments. This color should be opaque. |
 | `editorError.foreground` | `#b85651` | **set** | #F14C4C | Foreground color of error squigglies in the editor. |
 | `editorError.border` | — | not drawn | — | If set, color of double underlines for errors in the editor. |
@@ -493,7 +493,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `editorGutter.commentUnresolvedGlyphForeground` | `#d4be98` | inherited | editorGutter.commentGlyphForeground | Editor gutter decoration color for commenting glyphs for unresolved comment threads. |
 | `editorGutter.foldingControlForeground` | `#a89984` | inherited | icon.foreground | Color of the folding control in the editor gutter. |
 | `editorGutter.itemGlyphForeground` | `#d4be98` | inherited | editor.foreground | Editor gutter decoration color for gutter item glyphs. |
-| `editorGutter.itemBackground` | `#110f0e` | inherited | opaque(list.inactiveSelectionBackground on editor.background) | Editor gutter decoration color for gutter item background. This color should be opaque. |
+| `editorGutter.itemBackground` | `#26221f` | inherited | opaque(list.inactiveSelectionBackground on editor.background) | Editor gutter decoration color for gutter item background. This color should be opaque. |
 | `editorGutter.commentDraftGlyphForeground` | `#d4be98` | inherited | editorGutter.commentGlyphForeground | Editor gutter decoration color for commenting glyphs for comment threads with draft comments. |
 | `editorCommentsWidget.resolvedBorder` | `#665c54` | inherited | commentsView.resolvedIcon | Color of borders and arrow for resolved comments. |
 | `editorCommentsWidget.unresolvedBorder` | `#3d3835` | **set** | commentsView.unresolvedIcon | Color of borders and arrow for unresolved comments. |
@@ -503,23 +503,23 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `inlineEdit.gutterIndicator.primaryBorder` | `#a89984` | inherited | button.background | Border color for the primary inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.primaryForeground` | `#d4be98` | **set** | button.foreground | Foreground color for the primary inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.primaryBackground` | `#a8998466` | inherited | transparent(inlineEdit.gutterIndicator.primaryBorder, 0.4) | Background color for the primary inline edit gutter indicator. |
-| `inlineEdit.gutterIndicator.secondaryBorder` | `#46403d` | inherited | editorHoverWidget.border | Border color for the secondary inline edit gutter indicator. |
+| `inlineEdit.gutterIndicator.secondaryBorder` | `#514945` | inherited | editorHoverWidget.border | Border color for the secondary inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.secondaryForeground` | `#d4be98` | inherited | editorHoverWidget.foreground | Foreground color for the secondary inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.secondaryBackground` | `#2a2827` | inherited | editorHoverWidget.background | Background color for the secondary inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.successfulBorder` | `#a89984` | inherited | button.background | Border color for the successful inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.successfulForeground` | `#000000` | inherited | button.foreground | Foreground color for the successful inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.successfulBackground` | `#a89984` | inherited | inlineEdit.gutterIndicator.successfulBorder | Background color for the successful inline edit gutter indicator. |
 | `inlineEdit.gutterIndicator.background` | `#00000080` | inherited | transparent(tab.inactiveBackground, 0.5) | Background color for the inline edit gutter indicator. |
-| `inlineEdit.originalBackground` | `#b856510d` | inherited | transparent(diffEditor.removedTextBackground, 0.2) | Background color for the original text in inline edits. |
-| `inlineEdit.modifiedBackground` | `#72966c13` | inherited | transparent(diffEditor.insertedTextBackground, 0.3) | Background color for the modified text in inline edits. |
-| `inlineEdit.originalChangedLineBackground` | `#b8565133` | inherited | transparent(diffEditor.removedTextBackground, 0.8) | Background color for the changed lines in the original text of inline edits. |
-| `inlineEdit.originalChangedTextBackground` | `#b8565133` | inherited | transparent(diffEditor.removedTextBackground, 0.8) | Overlay color for the changed text in the original text of inline edits. |
-| `inlineEdit.modifiedChangedLineBackground` | `#72966c16` | inherited | transparent(diffEditor.insertedLineBackground, 0.7) | Background color for the changed lines in the modified text of inline edits. |
-| `inlineEdit.modifiedChangedTextBackground` | `#72966c2d` | inherited | transparent(diffEditor.insertedTextBackground, 0.7) | Overlay color for the changed text in the modified text of inline edits. |
-| `inlineEdit.originalBorder` | `#b8565140` | inherited | diffEditor.removedTextBackground | Border color for the original text in inline edits. |
-| `inlineEdit.modifiedBorder` | `#72966c40` | inherited | diffEditor.insertedTextBackground | Border color for the modified text in inline edits. |
-| `inlineEdit.tabWillAcceptModifiedBorder` | `#72966c40` | inherited | darken(inlineEdit.modifiedBorder, 0) | Modified border color for the inline edits widget when tab will accept it. |
-| `inlineEdit.tabWillAcceptOriginalBorder` | `#b8565140` | inherited | darken(inlineEdit.originalBorder, 0) | Original border color for the inline edits widget over the original text when tab will accept it. |
+| `inlineEdit.originalBackground` | `#b8565112` | inherited | transparent(diffEditor.removedTextBackground, 0.2) | Background color for the original text in inline edits. |
+| `inlineEdit.modifiedBackground` | `#72966c1b` | inherited | transparent(diffEditor.insertedTextBackground, 0.3) | Background color for the modified text in inline edits. |
+| `inlineEdit.originalChangedLineBackground` | `#b8565146` | inherited | transparent(diffEditor.removedTextBackground, 0.8) | Background color for the changed lines in the original text of inline edits. |
+| `inlineEdit.originalChangedTextBackground` | `#b8565146` | inherited | transparent(diffEditor.removedTextBackground, 0.8) | Overlay color for the changed text in the original text of inline edits. |
+| `inlineEdit.modifiedChangedLineBackground` | `#72966c22` | inherited | transparent(diffEditor.insertedLineBackground, 0.7) | Background color for the changed lines in the modified text of inline edits. |
+| `inlineEdit.modifiedChangedTextBackground` | `#72966c3d` | inherited | transparent(diffEditor.insertedTextBackground, 0.7) | Overlay color for the changed text in the modified text of inline edits. |
+| `inlineEdit.originalBorder` | `#b8565158` | inherited | diffEditor.removedTextBackground | Border color for the original text in inline edits. |
+| `inlineEdit.modifiedBorder` | `#72966c58` | inherited | diffEditor.insertedTextBackground | Border color for the modified text in inline edits. |
+| `inlineEdit.tabWillAcceptModifiedBorder` | `#72966c58` | inherited | darken(inlineEdit.modifiedBorder, 0) | Modified border color for the inline edits widget when tab will accept it. |
+| `inlineEdit.tabWillAcceptOriginalBorder` | `#b8565158` | inherited | darken(inlineEdit.originalBorder, 0) | Original border color for the inline edits widget over the original text when tab will accept it. |
 | `editorCommentsWidget.rangeBorder` | `#3d3835` | inherited | editorCommentsWidget.unresolvedBorder | Color of the outline around the code that a floating comment thread is about, and of the line connecting the thread to that code, when the thread is neither resolved nor unresolved. |
 | `editorOverviewRuler.agentFeedbackForeground` | `#d3869b` | inherited | editorOverviewRuler.infoForeground | Editor overview ruler decoration color for agent feedback. This color should be opaque. |
 
@@ -527,14 +527,14 @@ Values are the dark defaults. Alpha is the last two hex digits.
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
-| `diffEditor.insertedTextBackground` | `#72966c40` | **set** | #9ccc2c33 | Background color for text that got inserted. The color must not be opaque so as not to hide underlying decorations. |
+| `diffEditor.insertedTextBackground` | `#72966c58` | **set** | #9ccc2c33 | Background color for text that got inserted. The color must not be opaque so as not to hide underlying decorations. |
 | `diffEditor.insertedTextBorder` | — | not drawn | — | Outline color for the text that got inserted. |
-| `diffEditor.removedTextBackground` | `#b8565140` | **set** | #ff000033 | Background color for text that got removed. The color must not be opaque so as not to hide underlying decorations. |
+| `diffEditor.removedTextBackground` | `#b8565158` | **set** | #ff000033 | Background color for text that got removed. The color must not be opaque so as not to hide underlying decorations. |
 | `diffEditor.removedTextBorder` | — | not drawn | — | Outline color for text that got removed. |
 | `diffEditor.border` | — | not drawn | — | Border color between the two text editors. |
 | `diffEditor.diagonalFill` | `#46403d` | **set** | #cccccc33 | Color of the diff editor's diagonal fill. The diagonal fill is used in side-by-side diff views. |
-| `diffEditor.insertedLineBackground` | `#72966c20` | **set** | #9bb95533 | Background color for lines that got inserted. The color must not be opaque so as not to hide underlying decorations. |
-| `diffEditor.removedLineBackground` | `#b8565120` | **set** | #ff000033 | Background color for lines that got removed. The color must not be opaque so as not to hide underlying decorations. |
+| `diffEditor.insertedLineBackground` | `#72966c30` | **set** | #9bb95533 | Background color for lines that got inserted. The color must not be opaque so as not to hide underlying decorations. |
+| `diffEditor.removedLineBackground` | `#b8565130` | **set** | #ff000033 | Background color for lines that got removed. The color must not be opaque so as not to hide underlying decorations. |
 | `diffEditorGutter.insertedLineBackground` | — | not drawn | — | Background color for the margin where lines got inserted. |
 | `diffEditorGutter.removedLineBackground` | — | not drawn | — | Background color for the margin where lines got removed. |
 | `diffEditorOverview.insertedForeground` | — | not drawn | — | Diff overview ruler foreground for inserted content. |
@@ -605,12 +605,12 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `agentsChatInput.background` | `#00000000` | transparent | input.background | Background color of the chat input field in the agent sessions window. |
 | `agentsChatInput.foreground` | `#d4be98` | inherited | input.foreground | Foreground color of the chat input field in the agent sessions window. |
 | `agentsChatInput.border` | `#3d3835` | inherited | input.border | Border color of the chat input field in the agent sessions window. |
-| `agentsChatInput.focusBorder` | `#3d383500` | transparent | focusBorder | Border color of the chat input field when focused in the agent sessions window. |
-| `agentsChatInput.placeholderForeground` | `#7c6f64` | inherited | input.placeholderForeground | Placeholder text color in the chat input field in the agent sessions window. |
+| `agentsChatInput.focusBorder` | `#5a524c` | inherited | focusBorder | Border color of the chat input field when focused in the agent sessions window. |
+| `agentsChatInput.placeholderForeground` | `#928374` | inherited | input.placeholderForeground | Placeholder text color in the chat input field in the agent sessions window. |
 | `agentsNewSessionButton.background` | `#00000000` | transparent | #00000000 | Background color of the New Session button in the agent sessions sidebar. |
 | `agentsNewSessionButton.foreground` | `#928374` | inherited | sideBar.foreground | Foreground color of the New Session button in the agent sessions sidebar. |
-| `agentsNewSessionButton.border` | `#32302f` | inherited | button.secondaryBorder | Border color of the New Session button in the agent sessions sidebar. |
-| `agentsNewSessionButton.hoverBackground` | `#2e2c2b` | inherited | toolbar.hoverBackground | Background color of the New Session button when hovered in the agent sessions sidebar. |
+| `agentsNewSessionButton.border` | `#3d3835` | inherited | button.secondaryBorder | Border color of the New Session button in the agent sessions sidebar. |
+| `agentsNewSessionButton.hoverBackground` | `#665c5480` | inherited | toolbar.hoverBackground | Background color of the New Session button when hovered in the agent sessions sidebar. |
 | `agentsBadge.background` | `#a89984` | inherited | activityBarBadge.background | Background color of badges in the agent sessions window. |
 | `agentsBadge.foreground` | `#000000` | inherited | activityBarBadge.foreground | Foreground color of badges in the agent sessions window. |
 | `agentsUnreadBadge.background` | `#a89984` | inherited | activityBarBadge.background | Background color of the unread sessions count badge on the sidebar toggle. |
@@ -632,18 +632,18 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `inlineChat.border` | `#2a2827` | **set** | editorWidget.border | Border color of the interactive editor widget |
 | `inlineChat.shadow` | `#5a524c75` | inherited | widget.shadow | Shadow color of the interactive editor widget |
 | `inlineChatInput.border` | `#3d3835` | **set** | editorWidget.border | Border color of the interactive editor input |
-| `inlineChatInput.focusBorder` | `#3d383500` | transparent | focusBorder | Border color of the interactive editor input when focused |
-| `inlineChatInput.placeholderForeground` | `#7c6f64` | inherited | input.placeholderForeground | Foreground color of the interactive editor input placeholder |
+| `inlineChatInput.focusBorder` | `#5a524c` | inherited | focusBorder | Border color of the interactive editor input when focused |
+| `inlineChatInput.placeholderForeground` | `#928374` | inherited | input.placeholderForeground | Foreground color of the interactive editor input placeholder |
 | `inlineChatInput.background` | `#00000000` | transparent | input.background | Background color of the interactive editor input |
-| `inlineChatDiff.inserted` | `#72966c20` | inherited | transparent(diffEditor.insertedTextBackground, 0.5) | Background color of inserted text in the interactive editor input |
-| `inlineChatDiff.removed` | `#b8565120` | inherited | transparent(diffEditor.removedTextBackground, 0.5) | Background color of removed text in the interactive editor input |
+| `inlineChatDiff.inserted` | `#72966c2c` | inherited | transparent(diffEditor.insertedTextBackground, 0.5) | Background color of inserted text in the interactive editor input |
+| `inlineChatDiff.removed` | `#b856512c` | inherited | transparent(diffEditor.removedTextBackground, 0.5) | Background color of removed text in the interactive editor input |
 
 ## Panel Chat colors
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
 | `interactive.activeCodeBorder` | `#32302f` | inherited | peekView.border defined ? peekView.border : #007acc | The border color for the current interactive code cell when the editor has focus. |
-| `interactive.inactiveCodeBorder` | `#3d383548` | inherited | list.inactiveSelectionBackground defined ? list.inactiveSelectionBackground : #37373D | The border color for the current interactive code cell when the editor does not have focus. |
+| `interactive.inactiveCodeBorder` | `#665c5460` | inherited | list.inactiveSelectionBackground defined ? list.inactiveSelectionBackground : #37373D | The border color for the current interactive code cell when the editor does not have focus. |
 
 ## Editor widget colors
 
@@ -654,22 +654,22 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `editorWidget.border` | `#665c54` | **set** | transparent(editorWidget.foreground, 0.2) | Border color of editor widgets. The color is only used if the widget chooses to have a border and if the color is not overridden by a widget. |
 | `editorWidget.resizeBorder` | — | not drawn | — | Border color of the resize bar of editor widgets. The color is only used if the widget chooses to have a resize border and if the color is not overridden by a widget. |
 | `editorSuggestWidget.background` | `#2e2c2b` | **set** | editorWidget.background | Background color of the suggest widget. |
-| `editorSuggestWidget.border` | `#2e2c2b` | **set** | editorWidget.border | Border color of the suggest widget. |
+| `editorSuggestWidget.border` | `#514945` | **set** | editorWidget.border | Border color of the suggest widget. |
 | `editorSuggestWidget.foreground` | `#d4be98` | **set** | editor.foreground | Foreground color of the suggest widget. |
 | `editorSuggestWidget.focusHighlightForeground` | `#a9b665` | inherited | editorSuggestWidget.selectedBackground defined ? list.focusHighlightForeground : quickInputList.focusHighlightForeground | Color of the match highlights in the suggest widget when an item is focused. |
 | `editorSuggestWidget.highlightForeground` | `#a9b665` | **set** | list.highlightForeground | Color of the match highlights in the suggest widget. |
-| `editorSuggestWidget.selectedBackground` | `#3d3835` | **set** | quickInputList.focusBackground | Background color of the selected entry in the suggest widget. |
+| `editorSuggestWidget.selectedBackground` | `#665c5480` | **set** | quickInputList.focusBackground | Background color of the selected entry in the suggest widget. |
 | `editorSuggestWidget.selectedForeground` | `#d4be98` | inherited | quickInputList.focusForeground | Foreground color of the selected entry in the suggest widget. |
 | `editorSuggestWidget.selectedIconForeground` | — | not drawn | quickInputList.focusIconForeground | Icon foreground color of the selected entry in the suggest widget. |
 | `editorSuggestWidgetStatus.foreground` | `#d4be9880` | inherited | transparent(editorSuggestWidget.foreground, 0.5) | Foreground color of the suggest widget status. |
 | `editorHoverWidget.foreground` | `#d4be98` | inherited | editorWidget.foreground | Foreground color of the editor hover. |
 | `editorHoverWidget.background` | `#2a2827` | **set** | editorWidget.background | Background color of the editor hover. |
-| `editorHoverWidget.border` | `#46403d` | **set** | editorWidget.border | Border color of the editor hover. |
+| `editorHoverWidget.border` | `#514945` | **set** | editorWidget.border | Border color of the editor hover. |
 | `editorHoverWidget.highlightForeground` | `#a9b665` | inherited | list.highlightForeground | Foreground color of the active item in the parameter hint. |
 | `editorHoverWidget.statusBarBackground` | `#33302f` | inherited | lighten(editorHoverWidget.background, 0.2) | Background color of the editor hover status bar. |
 | `editorGhostText.border` | — | not drawn | — | Border color of ghost text in the editor. |
 | `editorGhostText.background` | `#00000000` | **set** | — | Background color of the ghost text in the editor. |
-| `editorGhostText.foreground` | `#665c54` | **set** | #ffffff56 | Foreground color of the ghost text in the editor. |
+| `editorGhostText.foreground` | `#7c6f64` | **set** | #ffffff56 | Foreground color of the ghost text in the editor. |
 | `editorStickyScroll.background` | `#000000` | inherited | editor.background | Background color of sticky scroll in the editor |
 | `editorStickyScroll.border` | — | not drawn | — | Border color of sticky scroll in the editor |
 | `editorStickyScroll.shadow` | `#56565675` | inherited | scrollbar.shadow |  Shadow color of sticky scroll in the editor |
@@ -713,13 +713,13 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | --- | --- | --- | --- | --- |
 | `merge.currentHeaderBackground` | `#68948a80` | **set** | #40c8ae80 | Current header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
 | `merge.currentContentBackground` | `#68948a40` | **set** | transparent(merge.currentHeaderBackground, 0.4) | Current content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
-| `merge.incomingHeaderBackground` | `#72966c80` | **set** | #40a6ff80 | Incoming header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
-| `merge.incomingContentBackground` | `#72966c40` | **set** | transparent(merge.incomingHeaderBackground, 0.4) | Incoming content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
+| `merge.incomingHeaderBackground` | `#8f9a5280` | **set** | #40a6ff80 | Incoming header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
+| `merge.incomingContentBackground` | `#8f9a5240` | **set** | transparent(merge.incomingHeaderBackground, 0.4) | Incoming content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
 | `merge.border` | `#00000000` | **set** | — | Border color on headers and the splitter in inline merge-conflicts. |
 | `merge.commonContentBackground` | `#7c6f6440` | **set** | transparent(merge.commonHeaderBackground, 0.4) | Common ancestor content background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
 | `merge.commonHeaderBackground` | `#7c6f6480` | **set** | #60606066 | Common ancestor header background in inline merge-conflicts. The color must not be opaque so as not to hide underlying decorations. |
 | `editorOverviewRuler.currentContentForeground` | `#68948a` | **set** | transparent(merge.currentHeaderBackground, 1) | Current overview ruler foreground for inline merge-conflicts. |
-| `editorOverviewRuler.incomingContentForeground` | `#72966c` | **set** | transparent(merge.incomingHeaderBackground, 1) | Incoming overview ruler foreground for inline merge-conflicts. |
+| `editorOverviewRuler.incomingContentForeground` | `#8f9a52` | **set** | transparent(merge.incomingHeaderBackground, 1) | Incoming overview ruler foreground for inline merge-conflicts. |
 | `editorOverviewRuler.commonContentForeground` | `#928374` | **set** | transparent(merge.commonHeaderBackground, 1) | Common ancestor overview ruler foreground for inline merge-conflicts. |
 | `editorOverviewRuler.commentForeground` | `#7c6f64` | inherited | editorGutter.commentRangeForeground | Editor overview ruler decoration color for resolved comments. This color should be opaque. |
 | `editorOverviewRuler.commentUnresolvedForeground` | `#7c6f64` | inherited | editorOverviewRuler.commentForeground | Editor overview ruler decoration color for unresolved comments. This color should be opaque. |
@@ -735,7 +735,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `mergeEditor.changeBase.background` | `#b8565120` | **set** | #4B1818FF | The background color for changes in base. |
 | `mergeEditor.changeBase.word.background` | `#b8565140` | **set** | #6F1313FF | The background color for word changes in base. |
 | `mergeEditor.conflict.input1.background` | `#68948a33` | inherited | transparent(merge.currentHeaderBackground, 0.4) | The background color of decorations in input 1. |
-| `mergeEditor.conflict.input2.background` | `#72966c33` | inherited | transparent(merge.incomingHeaderBackground, 0.4) | The background color of decorations in input 2. |
+| `mergeEditor.conflict.input2.background` | `#8f9a5233` | inherited | transparent(merge.incomingHeaderBackground, 0.4) | The background color of decorations in input 2. |
 
 ## Panel colors
 
@@ -752,7 +752,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `panelTitleBadge.foreground` | `#000000` | inherited | activityBarBadge.foreground | Panel title badge foreground color. Panels are shown below the editor area and contain views like output and integrated terminal. |
 | `panelInput.border` | `#3d3835` | **set** | input.border | Input box border for inputs in the panel. |
 | `panelSection.border` | `#070808` | **set** | panel.border | Panel section border color used when multiple views are stacked horizontally in the panel. Panels are shown below the editor area and contain views like output and integrated terminal. Panel sections are views nested within the panels. |
-| `panelSection.dropBackground` | `#3d383560` | inherited | editorGroup.dropBackground | Drag and drop feedback color for the panel sections. The color should have transparency so that the panel sections can still shine through. Panels are shown below the editor area and contain views like output and integrated terminal. Panel sections are views nested within the panels. |
+| `panelSection.dropBackground` | `#665c5450` | inherited | editorGroup.dropBackground | Drag and drop feedback color for the panel sections. The color should have transparency so that the panel sections can still shine through. Panels are shown below the editor area and contain views like output and integrated terminal. Panel sections are views nested within the panels. |
 | `panelSectionHeader.background` | `#000000` | **set** | #80808033 | Panel section header background color. Panels are shown below the editor area and contain views like output and integrated terminal. Panel sections are views nested within the panels. |
 | `panelSectionHeader.foreground` | — | not drawn | — | Panel section header foreground color. Panels are shown below the editor area and contain views like output and integrated terminal. Panel sections are views nested within the panels. |
 | `panelStickyScroll.background` | `#000000` | inherited | panel.background | Background color of sticky scroll in the panel. |
@@ -818,15 +818,15 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
 | `menubar.selectionForeground` | `#a89984` | inherited | titleBar.activeForeground | Foreground color of the selected menu item in the menubar. |
-| `menubar.selectionBackground` | `#000000` | **set** | toolbar.hoverBackground | Background color of the selected menu item in the menubar. |
+| `menubar.selectionBackground` | `#665c5450` | **set** | toolbar.hoverBackground | Background color of the selected menu item in the menubar. |
 | `menubar.selectionBorder` | `#000000` | **set** | — | Border color of the selected menu item in the menubar. |
 | `menu.foreground` | `#a89984` | **set** | dropdown.foreground | Foreground color of menu items. |
 | `menu.background` | `#000000` | **set** | dropdown.background | Background color of menu items. |
 | `menu.selectionForeground` | `#d4be98` | **set** | list.activeSelectionForeground | Foreground color of the selected menu item in menus. |
-| `menu.selectionBackground` | `#2a2827` | **set** | list.activeSelectionBackground | Background color of the selected menu item in menus. |
+| `menu.selectionBackground` | `#665c5450` | **set** | list.activeSelectionBackground | Background color of the selected menu item in menus. |
 | `menu.selectionBorder` | — | not drawn | — | Border color of the selected menu item in menus. |
 | `menu.separatorBackground` | `#3d3835` | **set** | transparent(foreground, 0.2) | Color of a separator menu item in menus. |
-| `menu.border` | — | not drawn | — | Border color of menus. |
+| `menu.border` | `#3d3835` | **set** | — | Border color of menus. |
 
 ## Command Center colors
 
@@ -862,7 +862,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
-| `banner.background` | `#3d383560` | inherited | list.activeSelectionBackground | Banner background color. The banner is shown under the title bar of the window. |
+| `banner.background` | `#665c5480` | inherited | list.activeSelectionBackground | Banner background color. The banner is shown under the title bar of the window. |
 | `banner.foreground` | `#d4be98` | inherited | list.activeSelectionForeground | Banner foreground color. The banner is shown under the title bar of the window. |
 | `banner.iconForeground` | `#68948a` | inherited | editorInfo.foreground | Banner icon color. The banner is shown under the title bar of the window. |
 
@@ -873,11 +873,11 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `extensionButton.prominentForeground` | `#000000` | **set** | button.foreground | Button foreground color for extension actions that stand out (e.g. install button). |
 | `extensionButton.prominentBackground` | `#a89984` | **set** | button.background | Button background color for extension actions that stand out (e.g. install button). |
 | `extensionButton.prominentHoverBackground` | `#928374` | **set** | button.hoverBackground | Button background hover color for extension actions that stand out (e.g. install button). |
-| `extensionButton.background` | `#32302f` | inherited | button.secondaryBackground | Button background color for extension actions. |
+| `extensionButton.background` | `#3d3835` | inherited | button.secondaryBackground | Button background color for extension actions. |
 | `extensionButton.foreground` | `#d4be98` | inherited | button.secondaryForeground | Button foreground color for extension actions. |
-| `extensionButton.hoverBackground` | `#3d3835` | inherited | button.secondaryHoverBackground | Button background hover color for extension actions. |
+| `extensionButton.hoverBackground` | `#514945` | inherited | button.secondaryHoverBackground | Button background hover color for extension actions. |
 | `extensionButton.separator` | `#00000066` | inherited | button.separator | Button separator color for extension actions |
-| `extensionButton.border` | `#32302f` | inherited | button.secondaryBorder | Button border color for extension actions. |
+| `extensionButton.border` | `#3d3835` | inherited | button.secondaryBorder | Button border color for extension actions. |
 | `extensionBadge.remoteBackground` | `#a89984` | **set** | activityBarBadge.background | Background color for the remote badge in the extensions view. |
 | `extensionBadge.remoteForeground` | `#000000` | **set** | activityBarBadge.foreground | Foreground color for the remote badge in the extensions view. |
 | `extensionIcon.starForeground` | `#89b482` | **set** | #FF8E00 | The icon color for extension ratings. |
@@ -895,7 +895,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `pickerGroup.foreground` | `#d4be98` | **set** | #3794FF | Quick picker color for grouping labels. |
 | `quickInput.background` | `#2a2827` | inherited | editorWidget.background | Quick picker background color. The quick picker widget is the container for pickers like the command palette. |
 | `quickInput.foreground` | `#d4be98` | inherited | editorWidget.foreground | Quick picker foreground color. The quick picker widget is the container for pickers like the command palette. |
-| `quickInputList.focusBackground` | `#3d383560` | inherited | oneOf(quickInput.list.focusBackground, list.activeSelectionBackground) | Quick picker background color for the focused item. |
+| `quickInputList.focusBackground` | `#665c5480` | inherited | oneOf(quickInput.list.focusBackground, list.activeSelectionBackground) | Quick picker background color for the focused item. |
 | `quickInputList.focusForeground` | `#d4be98` | inherited | list.activeSelectionForeground | Quick picker foreground color for the focused item. |
 | `quickInputList.focusIconForeground` | — | not drawn | list.activeSelectionIconForeground | Quick picker icon foreground color for the focused item. |
 | `quickInputTitle.background` | `#32302f` | **set** | #ffffff1b | Quick picker title background color. The quick picker widget is the container for pickers like the command palette. |
@@ -944,14 +944,14 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `terminal.selectionBackground` | `#545652` | **set** | editor.selectionBackground | The selection background color of the terminal. |
 | `terminal.selectionForeground` | `#ffffff` | **set** | — | The selection foreground color of the terminal. When this is null the selection foreground will be retained and have the minimum contrast ratio feature applied. |
 | `terminal.inactiveSelectionBackground` | `#54565280` | inherited | transparent(terminal.selectionBackground, 0.5) | The selection background color of the terminal when it does not have focus. |
-| `terminal.findMatchBackground` | `#bd6f3e40` | inherited | editor.findMatchBackground | Color of the current search match in the terminal. The color must not be opaque so as not to hide underlying terminal content. |
+| `terminal.findMatchBackground` | `#bd6f3e80` | inherited | editor.findMatchBackground | Color of the current search match in the terminal. The color must not be opaque so as not to hide underlying terminal content. |
 | `terminal.findMatchBorder` | — | not drawn | — | Border color of the current search match in the terminal. |
 | `terminal.findMatchHighlightBackground` | `#8f9a5240` | inherited | editor.findMatchHighlightBackground | Color of the other search matches in the terminal. The color must not be opaque so as not to hide underlying terminal content. |
 | `terminal.findMatchHighlightBorder` | — | not drawn | — | Border color of the other search matches in the terminal. |
 | `terminal.hoverHighlightBackground` | `#46403d58` | inherited | transparent(editor.hoverHighlightBackground, 0.5) | Highlight below the word for which a hover is shown. The color must not be opaque so as not to hide underlying decorations. |
 | `terminalCursor.background` | — | not drawn | — | The background color of the terminal cursor. Allows customizing the color of a character overlapped by a block cursor. |
 | `terminalCursor.foreground` | `#ffffff` | **set** | — | The foreground color of the terminal cursor. |
-| `terminal.dropBackground` | `#3d383560` | inherited | editorGroup.dropBackground | Background color when dragging on top of terminals. The color should have transparency so that the terminal contents can still shine through. |
+| `terminal.dropBackground` | `#665c5450` | inherited | editorGroup.dropBackground | Background color when dragging on top of terminals. The color should have transparency so that the terminal contents can still shine through. |
 | `terminal.tab.activeBorder` | `#a89984` | inherited | tab.activeBorder | Border on the side of the terminal tab in the panel. This defaults to tab.activeBorder. |
 | `terminalCommandDecoration.defaultBackground` | `#7c6f64` | **set** | #ffffff40 | The default terminal command decoration background color. |
 | `terminalCommandDecoration.successBackground` | `#a9b665` | **set** | #1B81A8 | The terminal command decoration background color for successful commands. |
@@ -963,7 +963,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `terminalStickyScrollHover.background` | `#2e2c2b` | **set** | #2A2D2E | The background color of the sticky scroll overlay in the terminal when hovered. |
 | `terminal.initialHintForeground` | `#665c54` | **set** | #ffffff56 | Foreground color of the terminal initial hint. |
 | `terminalOverviewRuler.border` | `#00000000` | transparent | editorOverviewRuler.border | The overview ruler left-side border color. |
-| `terminalCommandGuide.foreground` | `#3d383548` | inherited | transparent(list.inactiveSelectionBackground, 1) | The foreground color of the terminal command guide that appears to the left of a command and its output on hover. |
+| `terminalCommandGuide.foreground` | `#665c5460` | inherited | transparent(list.inactiveSelectionBackground, 1) | The foreground color of the terminal command guide that appears to the left of a command and its output on hover. |
 | `terminalSymbolIcon.aliasForeground` | `#a9b665` | inherited | symbolIcon.methodForeground | The foreground color for an alias icon. These icons will appear in the terminal suggest widget. |
 | `terminalSymbolIcon.branchForeground` | `#d4be98` | inherited | symbolIcon.fileForeground | The foreground color for a branch icon. These icons will appear in the terminal suggest widget. |
 | `terminalSymbolIcon.commitForeground` | `#d4be98` | inherited | symbolIcon.fileForeground | The foreground color for a commit icon. These icons will appear in the terminal suggest widget. |
@@ -991,11 +991,11 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `debugToolBar.background` | `#2a2827` | **set** | #333333 | Debug toolbar background color. |
 | `debugToolBar.border` | — | not drawn | — | Debug toolbar border color. |
 | `editor.stackFrameHighlightBackground` | `#c18f4140` | **set** | #ffff0033 | Background color for the highlight of line at the top stack frame position. |
-| `editor.focusedStackFrameHighlightBackground` | `#8f9a5240` | **set** | #7abd7a4d | Background color for the highlight of line at focused stack frame position. |
+| `editor.focusedStackFrameHighlightBackground` | `#68948a50` | **set** | #7abd7a4d | Background color for the highlight of line at focused stack frame position. |
 | `editor.inlineValuesForeground` | `#a89984` | **set** | #ffffff80 | Color for the debug inline value text. |
 | `editor.inlineValuesBackground` | `#32302f` | **set** | #ffc80033 | Color for the debug inline value background. |
-| `debugView.exceptionLabelForeground` | `#d4be98` | **set** | foreground | Foreground color for a label shown in the CALL STACK view when the debugger breaks on an exception. |
-| `debugView.exceptionLabelBackground` | `#b85651` | **set** | #6C2022 | Background color for a label shown in the CALL STACK view when the debugger breaks on an exception. |
+| `debugView.exceptionLabelForeground` | `#000000` | **set** | foreground | Foreground color for a label shown in the CALL STACK view when the debugger breaks on an exception. |
+| `debugView.exceptionLabelBackground` | `#ea6962` | **set** | #6C2022 | Background color for a label shown in the CALL STACK view when the debugger breaks on an exception. |
 | `debugView.stateLabelForeground` | `#a89984` | inherited | foreground | Foreground color for a label in the CALL STACK view showing the current session's or thread's state. |
 | `debugView.stateLabelBackground` | `#3d3835` | **set** | #88888844 | Background color for a label in the CALL STACK view showing the current session's or thread's state. |
 | `debugView.valueChangedHighlight` | `#68948a` | **set** | #569CD6 | Color used to highlight value changes in the debug views (ie. in the Variables view). |
@@ -1031,20 +1031,20 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `testing.message.info.lineBackground` | — | not drawn | — | Margin color beside info messages shown inline in the editor. |
 | `testing.messagePeekBorder` | `#68948a` | inherited | editorInfo.foreground | Color of the peek view borders and arrow when peeking a logged message. |
 | `testing.messagePeekHeaderBackground` | `#68948a1a` | inherited | transparent(editorInfo.foreground, 0.1) | Color of the peek view borders and arrow when peeking a logged message. |
-| `testing.coveredBackground` | `#72966c40` | inherited | diffEditor.insertedTextBackground | Background color of text that was covered. |
-| `testing.coveredBorder` | `#72966c30` | inherited | transparent(testing.coveredBackground, 0.75) | Border color of text that was covered. |
-| `testing.coveredGutterBackground` | `#72966c27` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Gutter color of regions where code was covered. |
-| `testing.uncoveredBranchBackground` | `#5c2b28` | inherited | opaque(transparent(diffEditor.removedTextBackground, 2) on editor.background) | Background of the widget shown for an uncovered branch. |
-| `testing.uncoveredBackground` | `#b8565140` | inherited | diffEditor.removedTextBackground | Background color of text that was not covered. |
-| `testing.uncoveredBorder` | `#b8565130` | inherited | transparent(testing.uncoveredBackground, 0.75) | Border color of text that was not covered. |
-| `testing.uncoveredGutterBackground` | `#b8565160` | inherited | transparent(diffEditor.removedTextBackground, 1.5) | Gutter color of regions where code not covered. |
+| `testing.coveredBackground` | `#72966c58` | inherited | diffEditor.insertedTextBackground | Background color of text that was covered. |
+| `testing.coveredBorder` | `#72966c42` | inherited | transparent(testing.coveredBackground, 0.75) | Border color of text that was covered. |
+| `testing.coveredGutterBackground` | `#72966c35` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Gutter color of regions where code was covered. |
+| `testing.uncoveredBranchBackground` | `#7e3b37` | inherited | opaque(transparent(diffEditor.removedTextBackground, 2) on editor.background) | Background of the widget shown for an uncovered branch. |
+| `testing.uncoveredBackground` | `#b8565158` | inherited | diffEditor.removedTextBackground | Background color of text that was not covered. |
+| `testing.uncoveredBorder` | `#b8565142` | inherited | transparent(testing.uncoveredBackground, 0.75) | Border color of text that was not covered. |
+| `testing.uncoveredGutterBackground` | `#b8565184` | inherited | transparent(diffEditor.removedTextBackground, 1.5) | Gutter color of regions where code not covered. |
 | `testing.coverCountBadgeBackground` | `#a89984` | inherited | badge.background | Background for the badge indicating execution count |
 | `testing.coverCountBadgeForeground` | `#000000` | inherited | badge.foreground | Foreground for the badge indicating execution count |
 | `testing.message.error.badgeBackground` | `#ea6962` | inherited | activityErrorBadge.background | Background color of test error messages shown inline in the editor. |
 | `testing.message.error.badgeBorder` | `#ea6962` | inherited | testing.message.error.badgeBackground | Border color of test error messages shown inline in the editor. |
 | `testing.message.error.badgeForeground` | `#000000` | inherited | activityErrorBadge.foreground | Text color of test error messages shown inline in the editor. |
-| `testing.coveredMinimapBackground` | `#72966c27` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Minimap color of regions where code was covered. |
-| `testing.uncoveredMinimapBackground` | `#b8565160` | inherited | transparent(diffEditor.removedTextBackground, 1.5) | Minimap color of regions where code was not covered. |
+| `testing.coveredMinimapBackground` | `#72966c35` | inherited | transparent(diffEditor.insertedTextBackground, 0.6) | Minimap color of regions where code was covered. |
+| `testing.uncoveredMinimapBackground` | `#b8565184` | inherited | transparent(diffEditor.removedTextBackground, 1.5) | Minimap color of regions where code was not covered. |
 
 ## Welcome page colors
 
@@ -1063,16 +1063,16 @@ Values are the dark defaults. Alpha is the last two hex digits.
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
-| `gitDecoration.addedResourceForeground` | `#a9b665a0` | **set** | #81b88b | Color for added resources. |
-| `gitDecoration.modifiedResourceForeground` | `#7daea3a0` | **set** | #E2C08D | Color for modified resources. |
-| `gitDecoration.deletedResourceForeground` | `#ea6962a0` | **set** | #c74e39 | Color for deleted resources. |
-| `gitDecoration.renamedResourceForeground` | `#a9b665a0` | **set** | #73C991 | Color for renamed or copied resources. |
-| `gitDecoration.stageModifiedResourceForeground` | `#89b482a0` | **set** | #E2C08D | Color for modified resources which have been staged. |
-| `gitDecoration.stageDeletedResourceForeground` | `#89b482a0` | **set** | #c74e39 | Color for deleted resources which have been staged. |
-| `gitDecoration.untrackedResourceForeground` | `#d8a657a0` | **set** | #73C991 | Color for untracked resources. |
-| `gitDecoration.ignoredResourceForeground` | `#514945` | **set** | #8C8C8C | Color for ignored resources. |
-| `gitDecoration.conflictingResourceForeground` | `#d3869ba0` | **set** | #e4676b | Color for resources with conflicts. |
-| `gitDecoration.submoduleResourceForeground` | `#e78a4ea0` | **set** | #8db9e2 | Color for submodule resources. |
+| `gitDecoration.addedResourceForeground` | `#a9b665c8` | **set** | #81b88b | Color for added resources. |
+| `gitDecoration.modifiedResourceForeground` | `#7daea3c8` | **set** | #E2C08D | Color for modified resources. |
+| `gitDecoration.deletedResourceForeground` | `#ea6962c8` | **set** | #c74e39 | Color for deleted resources. |
+| `gitDecoration.renamedResourceForeground` | `#89b482c8` | **set** | #73C991 | Color for renamed or copied resources. |
+| `gitDecoration.stageModifiedResourceForeground` | `#89b482c8` | **set** | #E2C08D | Color for modified resources which have been staged. |
+| `gitDecoration.stageDeletedResourceForeground` | `#89b482c8` | **set** | #c74e39 | Color for deleted resources which have been staged. |
+| `gitDecoration.untrackedResourceForeground` | `#d8a657c8` | **set** | #73C991 | Color for untracked resources. |
+| `gitDecoration.ignoredResourceForeground` | `#665c54` | **set** | #8C8C8C | Color for ignored resources. |
+| `gitDecoration.conflictingResourceForeground` | `#d3869bc8` | **set** | #e4676b | Color for resources with conflicts. |
+| `gitDecoration.submoduleResourceForeground` | `#e78a4ec8` | **set** | #8db9e2 | Color for submodule resources. |
 | `git.blame.editorDecorationForeground` | `#7c6f64` | **set** | editorInlayHint.foreground | Color for the blame editor decoration. |
 
 ## Source Control Graph colors
@@ -1083,7 +1083,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `scmGraph.foreground1` | `#d8a657` | **set** | #FFB000 | Source control graph foreground color (1). |
 | `scmGraph.foreground2` | `#d3869b` | **set** | #DC267F | Source control graph foreground color (2). |
 | `scmGraph.foreground3` | `#a9b665` | **set** | #994F00 | Source control graph foreground color (3). |
-| `scmGraph.foreground4` | `#89b482` | **set** | #40B0A6 | Source control graph foreground color (4). |
+| `scmGraph.foreground4` | `#a89984` | **set** | #40B0A6 | Source control graph foreground color (4). |
 | `scmGraph.foreground5` | `#7daea3` | **set** | #B66DFF | Source control graph foreground color (5). |
 | `scmGraph.historyItemHoverAdditionsForeground` | `#a9b665` | **set** | #81B88B | History item hover additions foreground color. |
 | `scmGraph.historyItemHoverDeletionsForeground` | `#ea6962` | **set** | #C74E39 | History item hover deletions foreground color. |
@@ -1114,7 +1114,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | `settings.numberInputForeground` | `#d3869b` | **set** | input.foreground | Settings editor number input box foreground. |
 | `settings.numberInputBorder` | `#514945` | **set** | input.border | Settings editor number input box border. |
 | `settings.focusedRowBackground` | `#2a2827` | **set** | transparent(list.hoverBackground, 0.6) | The background color of a settings row when focused. |
-| `settings.focusedRowBorder` | `#3d383500` | transparent | focusBorder | The color of the row's top and bottom border when the row is focused. |
+| `settings.focusedRowBorder` | `#00000000` | **set** | focusBorder | The color of the row's top and bottom border when the row is focused. |
 | `settings.headerBorder` | `#000000` | inherited | panel.border | The color of the header container border. |
 | `settings.sashBorder` | `#000000` | inherited | panel.border | The color of the Settings editor splitview sash border. |
 | `settings.settingsHeaderHoverForeground` | `#a89984b3` | inherited | transparent(settings.headerForeground, 0.7) | The foreground color for a section header or hovered title. |
@@ -1206,25 +1206,25 @@ Values are the dark defaults. Alpha is the last two hex digits.
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
 | `notebook.editorBackground` | `#000000` | inherited | editorPane.background | Notebook background color. |
-| `notebook.cellBorderColor` | `#514945` | **set** | transparent(list.inactiveSelectionBackground, 1) | The border color for notebook cells. |
+| `notebook.cellBorderColor` | `#3d3835` | **set** | transparent(list.inactiveSelectionBackground, 1) | The border color for notebook cells. |
 | `notebook.cellHoverBackground` | `#000000` | **set** | transparent(notebook.focusedCellBackground, 0.5) | The background color of a cell when the cell is hovered. |
 | `notebook.cellInsertionIndicator` | `#928374` | **set** | focusBorder | The color of the notebook cell insertion indicator. |
 | `notebook.cellStatusBarItemHoverBackground` | `#32302f` | **set** | #ffffff26 | The background color of notebook cell status bar items. |
 | `notebook.cellToolbarSeparator` | `#514945` | **set** | #80808059 | The color of the separator in the cell bottom toolbar |
 | `notebook.cellEditorBackground` | `#000000` | inherited | sideBar.background | Cell editor background color. |
 | `notebook.focusedCellBackground` | `#000000` | **set** | — | The background color of a cell when the cell is focused. |
-| `notebook.focusedCellBorder` | `#514945` | **set** | focusBorder | The color of the cell's focus indicator borders when the cell is focused. |
-| `notebook.focusedEditorBorder` | `#514945` | **set** | focusBorder | The color of the notebook cell editor border. |
-| `notebook.inactiveFocusedCellBorder` | `#514945` | **set** | notebook.cellBorderColor | The color of the cell's top and bottom border when a cell is focused while the primary focus is outside of the editor. |
+| `notebook.focusedCellBorder` | `#7c6f64` | **set** | focusBorder | The color of the cell's focus indicator borders when the cell is focused. |
+| `notebook.focusedEditorBorder` | `#7c6f64` | **set** | focusBorder | The color of the notebook cell editor border. |
+| `notebook.inactiveFocusedCellBorder` | `#665c54` | **set** | notebook.cellBorderColor | The color of the cell's top and bottom border when a cell is focused while the primary focus is outside of the editor. |
 | `notebook.inactiveSelectedCellBorder` | — | not drawn | — | The color of the cell's borders when multiple cells are selected. |
 | `notebook.outputContainerBackgroundColor` | `#2a2827` | **set** | — | The color of the notebook output container background. |
 | `notebook.outputContainerBorderColor` | — | not drawn | — | The border color of the notebook output container. |
-| `notebook.selectedCellBackground` | `#3d383548` | inherited | list.inactiveSelectionBackground | The background color of a cell when the cell is selected. |
-| `notebook.selectedCellBorder` | `#514945` | **set** | notebook.cellBorderColor | The color of the cell's top and bottom border when the cell is selected but not focused. |
+| `notebook.selectedCellBackground` | `#665c5460` | inherited | list.inactiveSelectionBackground | The background color of a cell when the cell is selected. |
+| `notebook.selectedCellBorder` | `#665c54` | **set** | notebook.cellBorderColor | The color of the cell's top and bottom border when the cell is selected but not focused. |
 | `notebook.symbolHighlightBackground` | `#2e2c2b` | **set** | #ffffff0b | Background color of highlighted cell |
-| `notebookScrollbarSlider.activeBackground` | `#7c6f6464` | inherited | scrollbarSlider.activeBackground | Notebook scrollbar slider background color when clicked on. |
+| `notebookScrollbarSlider.activeBackground` | `#7c6f64c0` | inherited | scrollbarSlider.activeBackground | Notebook scrollbar slider background color when clicked on. |
 | `notebookScrollbarSlider.background` | `#7c6f6464` | inherited | scrollbarSlider.background | Notebook scrollbar slider background color. |
-| `notebookScrollbarSlider.hoverBackground` | `#7c6f6464` | inherited | scrollbarSlider.hoverBackground | Notebook scrollbar slider background color when hovering. |
+| `notebookScrollbarSlider.hoverBackground` | `#7c6f6490` | inherited | scrollbarSlider.hoverBackground | Notebook scrollbar slider background color when hovering. |
 | `notebookStatusErrorIcon.foreground` | `#ea6962` | **set** | errorForeground | The error icon color of notebook cells in the cell status bar. |
 | `notebookStatusRunningIcon.foreground` | `#7daea3` | **set** | foreground | The running icon color of notebook cells in the cell status bar. |
 | `notebookStatusSuccessIcon.foreground` | `#a9b665` | **set** | debugIcon.startForeground | The error icon color of notebook cells in the cell status bar. |
@@ -1263,7 +1263,7 @@ Values are the dark defaults. Alpha is the last two hex digits.
 
 | Color | Atelier | Status | VS Code default (dark) | Description |
 | --- | --- | --- | --- | --- |
-| `actionBar.toggledBackground` | `#3d383500` | transparent | inputOption.activeBackground | Background color for toggled action items in action bar. |
+| `actionBar.toggledBackground` | `#5a524c66` | inherited | inputOption.activeBackground | Background color for toggled action items in action bar. |
 
 ## Simple Find Widget colors
 

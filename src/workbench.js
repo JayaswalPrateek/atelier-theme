@@ -7,7 +7,7 @@
 module.exports = (p) => ({
 
   // Base colors
-  "focusBorder": p.bg5 + "00", // no focus rings
+  "focusBorder": p.bg8, // quiet grey, one step above the bg5 control outlines
   "foreground": p.grey2,
   "disabledForeground": p.bg9,
   "widget.shadow": p.bg8 + "75",
@@ -32,16 +32,16 @@ module.exports = (p) => ({
   "textSeparator.foreground": p.bg7,
 
   // Action colors
-  "toolbar.hoverBackground": p.bg1,
+  "toolbar.hoverBackground": p.bg9 + "80",
 
   // Button control
   "button.background": p.grey2,
   "button.foreground": p.bg,
   "button.hoverBackground": p.grey1,
   "button.secondaryForeground": p.fg,
-  "button.secondaryBackground": p.bg2,
-  "button.secondaryHoverBackground": p.bg5,
-  "button.secondaryBorder": p.bg2, // border = fill
+  "button.secondaryBackground": p.bg5,
+  "button.secondaryHoverBackground": p.bg7,
+  "button.secondaryBorder": p.bg5, // border = fill
   "checkbox.background": p.bg,
   "checkbox.foreground": p.orange,
   "checkbox.disabled.background": p.bg2,
@@ -63,25 +63,25 @@ module.exports = (p) => ({
   "input.background": p.bg + "00",
   "input.border": p.bg5,
   "input.foreground": p.fg,
-  "input.placeholderForeground": p.grey0,
+  "input.placeholderForeground": p.grey1,
   "inputOption.activeBorder": p.aqua,
   "inputOption.activeForeground": p.fg,
   "inputOption.hoverBackground": p.bg3,
-  "inputValidation.errorBackground": p.dimRed,
+  "inputValidation.errorBackground": p.bg0,
   "inputValidation.errorForeground": p.fg,
   "inputValidation.errorBorder": p.red,
-  "inputValidation.infoBackground": p.dimBlue,
+  "inputValidation.infoBackground": p.bg0,
   "inputValidation.infoForeground": p.fg,
   "inputValidation.infoBorder": p.blue,
-  "inputValidation.warningBackground": p.dimYellow,
+  "inputValidation.warningBackground": p.bg0,
   "inputValidation.warningForeground": p.fg,
   "inputValidation.warningBorder": p.yellow,
 
   // Scrollbar control
   "scrollbar.shadow": p.neutral + "75",
-  "scrollbarSlider.activeBackground": p.grey0 + "64",
+  "scrollbarSlider.activeBackground": p.grey0 + "c0",
   "scrollbarSlider.background": p.grey0 + "64",
-  "scrollbarSlider.hoverBackground": p.grey0 + "64",
+  "scrollbarSlider.hoverBackground": p.grey0 + "90",
 
   // Badge
   "badge.foreground": p.bg,
@@ -91,17 +91,18 @@ module.exports = (p) => ({
   "progressBar.background": p.green,
 
   // Lists and trees
-  "list.activeSelectionBackground": p.bg5 + "60",
+  "list.activeSelectionBackground": p.bg9 + "80", // rows use translucent bg9 so they show on black, glass and warm grey alike
   "list.activeSelectionForeground": p.fg,
-  "list.dropBackground": p.bg0 + "80",
-  "list.focusBackground": p.bg5 + "60",
+  "list.dropBackground": p.bg9 + "60",
+  "list.focusBackground": p.bg9 + "60", // keyboard cursor, a step below the selected row
   "list.focusForeground": p.fg,
+  "list.focusOutline": p.bg + "00", // the fill marks the row, no ring on top
   "list.highlightForeground": p.green,
-  "list.hoverBackground": p.bg + "00",
+  "list.hoverBackground": p.bg9 + "50", // also the selected row in context menus and Quick Fix
   "list.hoverForeground": p.fg,
-  "list.inactiveSelectionBackground": p.bg5 + "48",
+  "list.inactiveSelectionBackground": p.bg9 + "60",
   "list.inactiveSelectionForeground": p.grey2,
-  "list.inactiveFocusBackground": p.bg5 + "48",
+  "list.inactiveFocusBackground": p.bg9 + "60",
   "list.invalidItemForeground": p.dimRed,
   "list.errorForeground": p.red,
   "list.warningForeground": p.yellow,
@@ -153,13 +154,14 @@ module.exports = (p) => ({
 
   // Editor Groups & Tabs
   "editorGroup.border": p.line, // hairline
-  "editorGroup.dropBackground": p.bg5 + "60",
+  "editorGroup.dropBackground": p.bg9 + "50",
   "editorGroupHeader.noTabsBackground": p.bg,
   "editorGroupHeader.tabsBackground": p.bg,
   "tab.activeBackground": p.bg,
   "tab.activeForeground": p.fg,
   "tab.border": p.bg,
   "tab.activeBorder": p.grey2,
+  "tab.selectedBorderTop": p.bg + "00", // defaults to focusBorder; the underline is the only marker
   "tab.unfocusedActiveBorder": p.grey1,
   "tab.lastPinnedBorder": p.grey2,
   "tab.inactiveBackground": p.bg,
@@ -174,16 +176,16 @@ module.exports = (p) => ({
   // Editor colors
   "editor.background": p.bg,
   "editor.foreground": p.fg,
-  "editorLineNumber.foreground": p.bg9,
+  "editorLineNumber.foreground": p.grey0,
   "editorLineNumber.activeForeground": p.grey1,
   "editorCursor.foreground": p.fg,
   "editor.compositionBorder": p.fg,
   "editor.selectionBackground": p.bg6 + "b0",
-  "editor.inactiveSelectionBackground": p.bg6 + "58",
-  "editor.selectionHighlightBackground": p.bg6 + "58",
-  "editor.wordHighlightBackground": p.bg6 + "58",
+  "editor.inactiveSelectionBackground": p.bg6 + "80",
+  "editor.selectionHighlightBackground": p.bg6 + "80",
+  "editor.wordHighlightBackground": p.bg6 + "80",
   "editor.wordHighlightStrongBackground": p.bg6 + "b0",
-  "editor.findMatchBackground": p.dimOrange + "40",
+  "editor.findMatchBackground": p.dimOrange + "80",
   "editor.findMatchHighlightBackground": p.dimGreen + "40",
   "editor.findRangeHighlightBackground": p.bg6 + "58",
   "editor.hoverHighlightBackground": p.bg6 + "b0",
@@ -204,7 +206,7 @@ module.exports = (p) => ({
   "inlineEdit.gutterIndicator.primaryForeground": p.fg, // button text is black, but this sits on a 40% wash, not the button fill
   "editorRuler.foreground": p.bg8 + "a0",
   "editor.linkedEditingBackground": p.dimRed + "40",
-  "editorCodeLens.foreground": p.bg9,
+  "editorCodeLens.foreground": p.grey0,
   "editorLightBulb.foreground": p.yellow,
   "editorLightBulbAutoFix.foreground": p.aqua,
   "editorBracketMatch.background": p.grey0 + "80",
@@ -253,11 +255,11 @@ module.exports = (p) => ({
   "editorCommentsWidget.rangeActiveBackground": p.dimBlue + "30",
 
   // Diff editor colors
-  "diffEditor.insertedTextBackground": p.dimAqua + "40",
-  "diffEditor.removedTextBackground": p.dimRed + "40",
+  "diffEditor.insertedTextBackground": p.dimAqua + "58",
+  "diffEditor.removedTextBackground": p.dimRed + "58",
   "diffEditor.diagonalFill": p.bg6,
-  "diffEditor.insertedLineBackground": p.dimAqua + "20",
-  "diffEditor.removedLineBackground": p.dimRed + "20",
+  "diffEditor.insertedLineBackground": p.dimAqua + "30",
+  "diffEditor.removedLineBackground": p.dimRed + "30",
   "diffEditor.unchangedRegionShadow": p.bg,
   "diffEditor.unchangedCodeBackground": p.bg2 + "40",
   "diffEditor.move.border": p.bg9,
@@ -281,7 +283,7 @@ module.exports = (p) => ({
   "chat.mcpCompatibilityWarningForeground": p.yellow,
   "chat.fusionBadgeGradientStart": p.aqua,
   "chat.fusionBadgeGradientEnd": p.purple,
-  "chat.voiceGlowBaseColor": p.grey2, // defaults to focusBorder, which is transparent here
+  "chat.voiceGlowBaseColor": p.grey2, // defaults to focusBorder, too dim for a glow
 
   // Agent sessions colors
   "agentsPanel.border": p.bg,
@@ -302,14 +304,14 @@ module.exports = (p) => ({
   "editorWidget.background": p.bg0,
   "editorWidget.border": p.bg9,
   "editorSuggestWidget.background": p.bg1,
-  "editorSuggestWidget.border": p.bg1,
+  "editorSuggestWidget.border": p.bg7, // pop-ups over code need an edge, same as editorHoverWidget.border
   "editorSuggestWidget.foreground": p.fg,
   "editorSuggestWidget.highlightForeground": p.green,
-  "editorSuggestWidget.selectedBackground": p.bg5,
+  "editorSuggestWidget.selectedBackground": p.bg9 + "80",
   "editorHoverWidget.background": p.bg0,
-  "editorHoverWidget.border": p.bg6,
+  "editorHoverWidget.border": p.bg7,
   "editorGhostText.background": p.bg + "00",
-  "editorGhostText.foreground": p.bg9,
+  "editorGhostText.foreground": p.grey0,
   "editorStickyScrollHover.background": p.bg1,
   "debugExceptionWidget.background": p.bg0,
   "debugExceptionWidget.border": p.dimRed,
@@ -336,13 +338,13 @@ module.exports = (p) => ({
   // Merge conflicts colors
   "merge.currentHeaderBackground": p.dimBlue + "80",
   "merge.currentContentBackground": p.dimBlue + "40",
-  "merge.incomingHeaderBackground": p.dimAqua + "80",
-  "merge.incomingContentBackground": p.dimAqua + "40",
+  "merge.incomingHeaderBackground": p.dimGreen + "80", // aqua was too close to the blue of the current side
+  "merge.incomingContentBackground": p.dimGreen + "40",
   "merge.border": p.bg + "00",
   "merge.commonContentBackground": p.grey0 + "40",
   "merge.commonHeaderBackground": p.grey0 + "80",
   "editorOverviewRuler.currentContentForeground": p.dimBlue,
-  "editorOverviewRuler.incomingContentForeground": p.dimAqua,
+  "editorOverviewRuler.incomingContentForeground": p.dimGreen,
   "editorOverviewRuler.commonContentForeground": p.grey1,
   "mergeEditor.change.background": p.dimAqua + "20",
   "mergeEditor.change.word.background": p.dimAqua + "40",
@@ -399,12 +401,13 @@ module.exports = (p) => ({
   "titleBar.border": p.bg,
 
   // Menu Bar colors
-  "menubar.selectionBackground": p.bg,
+  "menubar.selectionBackground": p.bg9 + "50",
   "menubar.selectionBorder": p.bg,
   "menu.foreground": p.grey2,
   "menu.background": p.bg,
+  "menu.border": p.bg5, // black menu on a black editor needs an edge, like dropdowns
   "menu.selectionForeground": p.fg,
-  "menu.selectionBackground": p.bg0,
+  "menu.selectionBackground": p.bg9 + "50", // same as list.hoverBackground
   "menu.separatorBackground": p.bg5,
 
   // Command Center colors
@@ -485,11 +488,11 @@ module.exports = (p) => ({
   // Debug colors
   "debugToolBar.background": p.bg0,
   "editor.stackFrameHighlightBackground": p.dimYellow + "40",
-  "editor.focusedStackFrameHighlightBackground": p.dimGreen + "40",
+  "editor.focusedStackFrameHighlightBackground": p.dimBlue + "50",
   "editor.inlineValuesForeground": p.grey2,
   "editor.inlineValuesBackground": p.bg2,
-  "debugView.exceptionLabelForeground": p.fg,
-  "debugView.exceptionLabelBackground": p.dimRed,
+  "debugView.exceptionLabelForeground": p.bg,
+  "debugView.exceptionLabelBackground": p.red,
   "debugView.stateLabelBackground": p.bg5,
   "debugView.valueChangedHighlight": p.dimBlue,
   "debugTokenExpression.name": p.blue,
@@ -517,23 +520,23 @@ module.exports = (p) => ({
   "walkthrough.stepTitle.foreground": p.fg,
 
   // Git colors
-  "gitDecoration.addedResourceForeground": p.green + "a0",
-  "gitDecoration.modifiedResourceForeground": p.blue + "a0",
-  "gitDecoration.deletedResourceForeground": p.red + "a0",
-  "gitDecoration.renamedResourceForeground": p.green + "a0",
-  "gitDecoration.stageModifiedResourceForeground": p.aqua + "a0",
-  "gitDecoration.stageDeletedResourceForeground": p.aqua + "a0",
-  "gitDecoration.untrackedResourceForeground": p.yellow + "a0",
-  "gitDecoration.ignoredResourceForeground": p.bg7,
-  "gitDecoration.conflictingResourceForeground": p.purple + "a0",
-  "gitDecoration.submoduleResourceForeground": p.orange + "a0",
+  "gitDecoration.addedResourceForeground": p.green + "c8",
+  "gitDecoration.modifiedResourceForeground": p.blue + "c8",
+  "gitDecoration.deletedResourceForeground": p.red + "c8",
+  "gitDecoration.renamedResourceForeground": p.aqua + "c8", // renames are always staged
+  "gitDecoration.stageModifiedResourceForeground": p.aqua + "c8",
+  "gitDecoration.stageDeletedResourceForeground": p.aqua + "c8",
+  "gitDecoration.untrackedResourceForeground": p.yellow + "c8",
+  "gitDecoration.ignoredResourceForeground": p.bg9,
+  "gitDecoration.conflictingResourceForeground": p.purple + "c8",
+  "gitDecoration.submoduleResourceForeground": p.orange + "c8",
   "git.blame.editorDecorationForeground": p.grey0, // would inherit the black inlay-hint text and vanish
 
   // Source Control Graph colors
   "scmGraph.foreground1": p.yellow,
   "scmGraph.foreground2": p.purple,
   "scmGraph.foreground3": p.green,
-  "scmGraph.foreground4": p.aqua,
+  "scmGraph.foreground4": p.grey2, // aqua sat between green and blue
   "scmGraph.foreground5": p.blue,
   "scmGraph.historyItemHoverAdditionsForeground": p.green,
   "scmGraph.historyItemHoverDeletionsForeground": p.red,
@@ -557,6 +560,7 @@ module.exports = (p) => ({
   "settings.numberInputForeground": p.purple,
   "settings.numberInputBorder": p.bg7,
   "settings.focusedRowBackground": p.bg0,
+  "settings.focusedRowBorder": p.bg + "00", // the fill marks the row
 
   // Breadcrumbs colors
   "breadcrumb.foreground": p.grey1,
@@ -626,17 +630,17 @@ module.exports = (p) => ({
   "debugConsoleInputIcon.foreground": p.aqua,
 
   // Notebook colors
-  "notebook.cellBorderColor": p.bg7,
+  "notebook.cellBorderColor": p.bg5,
   "notebook.cellHoverBackground": p.bg,
-  "notebook.cellInsertionIndicator": p.grey1, // defaults to focusBorder, which is transparent here
+  "notebook.cellInsertionIndicator": p.grey1, // brighter than its focusBorder default
   "notebook.cellStatusBarItemHoverBackground": p.bg2,
   "notebook.cellToolbarSeparator": p.bg7,
   "notebook.focusedCellBackground": p.bg,
-  "notebook.focusedCellBorder": p.bg7,
-  "notebook.focusedEditorBorder": p.bg7,
-  "notebook.inactiveFocusedCellBorder": p.bg7,
+  "notebook.focusedCellBorder": p.grey0,
+  "notebook.focusedEditorBorder": p.grey0,
+  "notebook.inactiveFocusedCellBorder": p.bg9,
   "notebook.outputContainerBackgroundColor": p.bg0,
-  "notebook.selectedCellBorder": p.bg7,
+  "notebook.selectedCellBorder": p.bg9,
   "notebook.symbolHighlightBackground": p.bg1,
   "notebookStatusErrorIcon.foreground": p.red,
   "notebookStatusRunningIcon.foreground": p.blue,
@@ -658,7 +662,7 @@ module.exports = (p) => ({
   "ports.iconRunningProcessForeground": p.orange,
 
   // Comments View colors
-  "commentsView.unresolvedIcon": p.blue, // defaults to focusBorder, which is transparent here
+  "commentsView.unresolvedIcon": p.blue, // info color, not its focusBorder default
 
   // Simple Find Widget colors
   "simpleFindWidget.sashBorder": p.bg5,
@@ -726,17 +730,17 @@ module.exports = (p) => ({
   "errorLens.statusBarIconWarningForeground": p.yellow,
 
   // Remote Repositories: same as gitDecoration.*
-  "remoteHub.decorations.addedForegroundColor": p.green + "a0",
-  "remoteHub.decorations.modifiedForegroundColor": p.blue + "a0",
-  "remoteHub.decorations.deletedForegroundColor": p.red + "a0",
-  "remoteHub.decorations.submoduleForegroundColor": p.orange + "a0",
-  "remoteHub.decorations.conflictForegroundColor": p.purple + "a0",
-  "remoteHub.decorations.incomingAddedForegroundColor": p.green + "a0",
-  "remoteHub.decorations.incomingModifiedForegroundColor": p.blue + "a0",
-  "remoteHub.decorations.incomingDeletedForegroundColor": p.red + "a0",
-  "remoteHub.decorations.incomingRenamedForegroundColor": p.green + "a0",
-  "remoteHub.decorations.ignoredResourceForeground": p.bg7,
-  "remoteHub.decorations.workspaceRepositoriesView.hasUncommittedChangesForegroundColor": p.blue + "a0",
+  "remoteHub.decorations.addedForegroundColor": p.green + "c8",
+  "remoteHub.decorations.modifiedForegroundColor": p.blue + "c8",
+  "remoteHub.decorations.deletedForegroundColor": p.red + "c8",
+  "remoteHub.decorations.submoduleForegroundColor": p.orange + "c8",
+  "remoteHub.decorations.conflictForegroundColor": p.purple + "c8",
+  "remoteHub.decorations.incomingAddedForegroundColor": p.green + "c8",
+  "remoteHub.decorations.incomingModifiedForegroundColor": p.blue + "c8",
+  "remoteHub.decorations.incomingDeletedForegroundColor": p.red + "c8",
+  "remoteHub.decorations.incomingRenamedForegroundColor": p.aqua + "c8",
+  "remoteHub.decorations.ignoredResourceForeground": p.bg9,
+  "remoteHub.decorations.workspaceRepositoriesView.hasUncommittedChangesForegroundColor": p.blue + "c8",
 
   // Rainbow CSV column tracking (drawn as 1px borders)
   "rainbowtrack1": p.red,
