@@ -48,6 +48,7 @@ src/semantic.js    semanticTokenColors
 src/build.js       writes themes/atelier-dark-color-theme.json (fails on unknown palette names or bad hex)
 tools/audit.js     resolves every VS Code color against the built theme and writes reference/COLORS.md
 tools/extract-registry.js, tools/sync-vscode.sh   refresh the VS Code color registry and docs
+tools/vscode-repatch.js, tools/vscode-fullscreen-noborder.sh   personal VS Code patches, see ui/MY-CUSTOMIZATIONS.md section 7
 reference/         upstream docs, VS Code's default themes, the registry snapshot, COLORS.md
 atelier            the original patched Gruvbox Material JSON, kept for reference
 extensions/        the companion extensions, each packaged and published on its own

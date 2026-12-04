@@ -83,11 +83,11 @@ into issue links. Open VSX was never published (needs a token from open-vsx.org)
 
 ## 4. What can break with updates
 
-**Every VS Code update: all custom CSS/JS stops loading.** Updates replace
-VS Code's own files, which removes the injected CSS. Items 1-5 above and the
-older Smooth UI tweaks (blur, rounded widgets, fonts) disappear together.
-Fix: Command Palette → **Reload Custom CSS and JS**, then restart. Dismiss the
-"installation appears to be corrupt" warning; it's caused by the injection.
+**Every VS Code update replaces VS Code's own files**, which removes the
+injected CSS/JS and the fullscreen-border patch (section 7). Since 2026-12-04
+this is re-applied automatically, see section 7. By hand: Command Palette →
+**Reload Custom CSS and JS**, run `tools/vscode-fullscreen-noborder.sh`, then
+restart.
 
 **CSS relying on VS Code's internal DOM (may break in any release):**
 
@@ -158,7 +158,7 @@ crash). Fix by inspecting with Developer Tools and adjusting the checks in
 
 ## 6. After a VS Code update, check
 
-1. Run **Reload Custom CSS and JS** and restart.
+1. The custom CSS loaded (section 7 does this; if not, see its log).
 2. Inlay hints have space around them.
 3. The panel chevron flips when the panel opens.
 4. The branch name has no icon.
@@ -167,3 +167,46 @@ crash). Fix by inspecting with Developer Tools and adjusting the checks in
 6. At the top of a file (no symbol) and with a multi-line selection the
    breadcrumbs show one chevron, which flips while its dropdown is open.
 7. Selecting text leaves the Ln/Col item without `(N selected)`.
+
+
+## 7. Fullscreen edge outline and automatic re-patching (2026-12-04)
+
+**Edge outline.** In fullscreen (`window.nativeFullScreen: false`) macOS drew
+a 1pt light outline around the screen edges. It belongs to the window shadow,
+outside the web page, so CSS can't reach it. `tools/vscode-fullscreen-noborder.sh`
+patches `out/mainImpl.js` so `setSimpleFullScreen` also calls
+`setHasShadow(!fullscreen)`. Measured before/after on screenshots: the 2px
+lighter edge pixels are gone. `--check` / `--undo` are available; `--undo`
+only sticks while the LaunchAgent below is unloaded.
+
+**Scroll shadow.** The strip along the top of a scrolled editor, list or
+terminal is `scrollbar.shadow`, made transparent in `settings.json`
+(`workbench.colorCustomizations`), not in the theme.
+
+**Re-patching after updates.** LaunchAgent `local.vscode-repatch`
+(`~/Library/LaunchAgents/local.vscode-repatch.plist`) runs
+`tools/vscode-repatch.js` through VS Code's own binary in Node mode
+(`ELECTRON_RUN_AS_NODE=1`), so macOS lets it write inside the app bundle. It:
+
+1. inlines `vscode_custom_css.imports` into `workbench.html` exactly like the
+   Custom CSS extension's Reload command (same markers and `.bak-custom-css`
+   backup, so the extension's commands still work);
+2. sets `workbench.html`'s checksum in `product.json`, so there is no
+   "installation appears to be corrupt" warning;
+3. applies the fullscreen-border patch;
+4. if 1 or 3 had to be redone and VS Code started under 3 minutes ago (the
+   update just relaunched it), quits and reopens VS Code; otherwise posts a
+   notification.
+
+It runs when `/Applications` changes (updater or brew swapping the bundle),
+when `ui/css.css`, `ui/js.js` or `settings.json` change (so CSS edits only need
+**Developer: Reload Window**), every 30 minutes, and at login. It logs only
+when it changes something: `~/Library/Logs/vscode-repatch.log` (Electron's
+harmless codesign line goes to `vscode-repatch.stderr.log`).
+`vscode-repatch.js --dry-run` shows what it would do. Stop it with
+`launchctl bootout gui/$(id -u)/local.vscode-repatch`.
+
+**Risk: medium.** The border patch matches the minified
+`setSimpleFullScreen(x){let y=this.win;` shape; if a release changes it, the
+log says `pattern not found` and the outline comes back (nothing breaks).
+The CSS step depends on the extension's marker format staying the same.
