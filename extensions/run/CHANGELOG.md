@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Inside tode, the run's pane no longer has kitty's green border line between it and the editor. The line is hidden while the pane is open, and kitty's configured border colours come back when it closes or is closed mid-run. Other kitty splits keep their borders.
+
 ## 0.2.0
 
 - Inside tode (VS Code drawn in a kitty window), a run opens as a half-height pane under the editor, in tode's own kitty window, instead of a new full-screen kitty. `atelierRun.tode` chooses `below` (default), `right`, `tab` or `window`. Needs kitty's `listen_on`; without it, runs fall back to a full-screen window with a warning.

@@ -2,7 +2,7 @@
 	"name": "atelier-run",
 	"displayName": "Atelier Run",
 	"description": "Two status bar buttons that run the current C++, Python, JS/TS, Go or Java file in a full-screen kitty window (or, inside tode, a pane beside the editor) and finish with a detailed execution report.",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"publisher": "jayaswalprateek",
 	"author": {
 		"name": "Prateek Jayaswal"

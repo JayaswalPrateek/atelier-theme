@@ -192,3 +192,12 @@ test("atelierRun.tode setting lists every placement", () => {
 	assert.deepEqual(prop.enum, [...Object.keys(lib.TODE_PLACEMENTS), "window"]);
 	assert.equal(prop.default, "below");
 });
+
+test("wrapperScript hides kitty's pane border only when asked, and always restores it", () => {
+	const plain = lib.wrapperScript("true", "/a/x.py", "dev");
+	assert.ok(!plain.includes("set-colors"));
+	const s = lib.wrapperScript("true", "/a/x.py", "dev", { hideBorders: true }).split("\n");
+	assert.equal(s[1], lib.HIDE_BORDERS, "hidden right after job control is set up");
+	assert.equal(s.at(-1), lib.RESTORE_BORDERS, "restored after the report");
+	assert.ok(s.find(l => l.startsWith("function __atelier_run_cleanup")).includes(lib.RESTORE_BORDERS), "restored when the pane is closed mid-run");
+});

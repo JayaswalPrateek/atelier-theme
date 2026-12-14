@@ -51,19 +51,28 @@ function commandFor(filePath, profile, map) {
 }
 
 // The fish script kitty runs: the command, the report, then wait for Enter (other keys ignored).
-function wrapperScript(cmd, filePath, profile) {
+// kitty draws a line between split panes, and its colours are per kitty process,
+// not per pane. Inside tode the run's pane hides that line while it is open and
+// puts kitty's configured colours back when it ends or is closed.
+const HIDE_BORDERS = "kitten @ set-colors --all active_border_color=none inactive_border_color=(kitten @ get-colors | string match -rg '^background\\s+(\\S+)') 2>/dev/null";
+const RESTORE_BORDERS = "kitten @ set-colors --all --reset 2>/dev/null";
+
+function wrapperScript(cmd, filePath, profile, { hideBorders = false } = {}) {
+	const restore = hideBorders ? `${RESTORE_BORDERS}; ` : "";
 	return [
 		// fish -c has job control off, so Ctrl+C would also cancel this script and skip the
 		// report. With it on, the program runs in its own process group and gets Ctrl+C alone.
 		"status job-control full",
+		...(hideBorders ? [HIDE_BORDERS] : []),
 		"set -g s (mktemp -t atelier-run)",
 		// Closing the window mid-run (SIGHUP) still removes the stats file.
-		"function __atelier_run_cleanup --on-signal HUP --on-signal TERM; rm -f $s; exit 129; end",
+		`function __atelier_run_cleanup --on-signal HUP --on-signal TERM; rm -f $s; ${restore}exit 129; end`,
 		cmd,
 		"echo",
 		`runstat report $s --source ${fishQuote(filePath)} --profile ${profile}`,
 		"rm -f $s",
 		"runstat wait-enter",
+		...(hideBorders ? [RESTORE_BORDERS] : []),
 	].join("\n");
 }
 
@@ -153,5 +162,5 @@ function appBundleFrom(appRoot) {
 
 module.exports = {
 	BUTTON_GAP, TOOLTIPS, DEFAULT_COMMANDS, mergeCommands, fishQuote, commandFor, wrapperScript, kittyArgs, appBundleFrom,
-	TODE_BRIDGE, TODE_PLACEMENTS, kittySockets, todeWindow, kittenLayoutArgs, kittenLaunchArgs, kittenCloseArgs, kittenPath,
+	TODE_BRIDGE, TODE_PLACEMENTS, HIDE_BORDERS, RESTORE_BORDERS, kittySockets, todeWindow, kittenLayoutArgs, kittenLaunchArgs, kittenCloseArgs, kittenPath,
 };

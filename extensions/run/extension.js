@@ -68,7 +68,9 @@ async function runActive(profile) {
 
 	const script = lib.wrapperScript(cmd, file, profile);
 	if (inTode() && config().tode !== "window") {
-		if (await runInTode(kitty, path.dirname(file), `Run: ${path.basename(file)}`, script)) return;
+		// a tab has no neighbour, so only panes need the border line hidden
+		const paneScript = lib.wrapperScript(cmd, file, profile, { hideBorders: config().tode !== "tab" });
+		if (await runInTode(kitty, path.dirname(file), `Run: ${path.basename(file)}`, paneScript)) return;
 	}
 
 	// Every click is a clean re-run: close the previous window first.

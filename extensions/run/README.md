@@ -44,7 +44,7 @@ Both buttons are also commands (**Atelier Run: Run Current File**, **…Optimize
 
 ## Inside tode
 
-When VS Code runs inside kitty through [tode](https://terminal-code.com), a run opens as a pane in the bottom half of tode's own kitty window rather than a second, full-screen kitty. It takes focus, and when you press Enter after the report it closes and tode has the whole window again. A second click replaces the pane. `atelierRun.tode` picks the right half, a tab, or the desktop behaviour instead.
+When VS Code runs inside kitty through [tode](https://terminal-code.com), a run opens as a pane in the bottom half of tode's own kitty window rather than a second, full-screen kitty. It takes focus, and when you press Enter after the report it closes and tode has the whole window again. A second click replaces the pane. kitty's border line between the pane and tode is hidden while the pane is open (kitty's border colours are shared by all its windows, so they come back when the pane closes). `atelierRun.tode` picks the right half, a tab, or the desktop behaviour instead.
 
 This uses kitty's remote control, so kitty.conf needs `allow_remote_control yes` (or `socket-only`) and `listen_on unix:kitty`, and kitty has to be restarted once after adding them. Without the socket, runs fall back to a full-screen window and a warning says what's missing.
 
