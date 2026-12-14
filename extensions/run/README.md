@@ -37,9 +37,16 @@ The kitty window uses your own kitty config, so it goes full-screen the way your
 |---|---|---|
 | `atelierRun.commands` | `{}` | Extra or replacement commands per file extension, merged over the built-in ones, e.g. `{ ".py": "pyx -p python3.14 {profile} {file}" }`. |
 | `atelierRun.kitty` | `/opt/homebrew/bin/kitty` | kitty executable. |
+| `atelierRun.tode` | `below` | Inside tode: `below` or `right` (a half-size pane of tode's kitty window), `tab`, or `window` (full-screen, as on the desktop). |
 | `atelierRun.priority` | `100.49` | Position on the right side of the status bar; higher sits further left. The default lands right after Ln/Col (`100.5`). |
 
 Both buttons are also commands (**Atelier Run: Run Current File**, **…Optimized**), so the shortcuts can be changed in Keyboard Shortcuts.
+
+## Inside tode
+
+When VS Code runs inside kitty through [tode](https://terminal-code.com), a run opens as a pane in the bottom half of tode's own kitty window rather than a second, full-screen kitty. It takes focus, and when you press Enter after the report it closes and tode has the whole window again. A second click replaces the pane. `atelierRun.tode` picks the right half, a tab, or the desktop behaviour instead.
+
+This uses kitty's remote control, so kitty.conf needs `allow_remote_control yes` (or `socket-only`) and `listen_on unix:kitty`, and kitty has to be restarted once after adding them. Without the socket, runs fall back to a full-screen window and a warning says what's missing.
 
 ## runstat
 

@@ -1,20 +1,25 @@
 // Atelier Run: status bar buttons that run the active file in a full-screen kitty window
 // through the per-language fish commands, show runstat's report, and come back to VS Code.
+// Inside tode (VS Code drawn in a kitty window) the run opens as a pane of that window.
 const vscode = require("vscode");
+const fs = require("fs");
+const os = require("os");
 const path = require("path");
-const { spawn } = require("child_process");
+const { spawn, execFile } = require("child_process");
 const lib = require("./lib.js");
 
 const PROFILES = { "atelierRun.run": "dev", "atelierRun.fast": "fast" };
 
 let items = [];
 let current = null; // the kitty process of the run in progress
+let currentPane = null; // inside tode: { socket, id } of the kitty window of the run
 
 function config() {
 	const c = vscode.workspace.getConfiguration("atelierRun");
 	return {
 		commands: lib.mergeCommands(c.get("commands")),
 		kitty: c.get("kitty") || "/opt/homebrew/bin/kitty",
+		tode: c.get("tode") || "below",
 		priority: c.get("priority"),
 	};
 }
@@ -61,6 +66,11 @@ async function runActive(profile) {
 	}
 	if (doc.isDirty && !(await doc.save())) return;
 
+	const script = lib.wrapperScript(cmd, file, profile);
+	if (inTode() && config().tode !== "window") {
+		if (await runInTode(kitty, path.dirname(file), `Run: ${path.basename(file)}`, script)) return;
+	}
+
 	// Every click is a clean re-run: close the previous window first.
 	if (current) {
 		const old = current;
@@ -68,7 +78,6 @@ async function runActive(profile) {
 		old.kill("SIGTERM");
 	}
 
-	const script = lib.wrapperScript(cmd, file, profile);
 	const [bin, ...args] = lib.kittyArgs(kitty, path.dirname(file), `Run: ${path.basename(file)}`, script);
 	let child;
 	try {
@@ -88,6 +97,66 @@ async function runActive(profile) {
 	current = child;
 }
 
+// ---- tode ---------------------------------------------------------------------
+
+function inTode() {
+	return Boolean(vscode.extensions.getExtension(lib.TODE_BRIDGE));
+}
+
+function kitten(kitty, args) {
+	return new Promise((resolve, reject) => {
+		execFile(lib.kittenPath(kitty), args, { timeout: 5000 }, (err, stdout, stderr) =>
+			err ? reject(new Error((stderr || err.message).trim())) : resolve(stdout));
+	});
+}
+
+const alive = pid => {
+	try { process.kill(pid, 0); return true; } catch { return false; }
+};
+
+// The kitty socket and window that show this tode window, or null.
+async function findTodeWindow(kitty) {
+	const dir = os.tmpdir();
+	let names = [];
+	try { names = fs.readdirSync(dir); } catch { return null; }
+	for (const socket of lib.kittySockets(dir, names, alive)) {
+		try {
+			const id = lib.todeWindow(JSON.parse(await kitten(kitty, ["@", "--to", `unix:${socket}`, "ls"])));
+			if (id !== null) return { socket, id };
+		} catch { /* a stale or foreign socket: try the next */ }
+	}
+	return null;
+}
+
+let warnedNoSocket = false;
+
+// Opens the run as a pane next to tode. False when that isn't possible, so the
+// caller falls back to a full-screen kitty window.
+async function runInTode(kitty, dir, title, script) {
+	const { tode: placement } = config();
+	const where = await findTodeWindow(kitty);
+	if (!where) {
+		if (!warnedNoSocket) {
+			warnedNoSocket = true;
+			vscode.window.showWarningMessage("Atelier Run: kitty's remote control socket isn't reachable, so this run opens in its own window. Add \"listen_on unix:kitty\" to kitty.conf and restart kitty to run inside tode.");
+		}
+		return false;
+	}
+	if (currentPane) {
+		const old = currentPane;
+		currentPane = null;
+		await kitten(kitty, lib.kittenCloseArgs(old.socket, old.id)).catch(() => {});
+	}
+	try {
+		if (placement !== "tab") await kitten(kitty, lib.kittenLayoutArgs(where.socket, where.id));
+		const id = (await kitten(kitty, lib.kittenLaunchArgs(where.socket, where.id, placement, dir, title, script))).trim();
+		currentPane = { socket: where.socket, id };
+	} catch (err) {
+		vscode.window.showErrorMessage(`Atelier Run: kitty didn't open the pane (${err.message}).`);
+	}
+	return true; // handled either way: never also open a second window
+}
+
 function activate(context) {
 	createItems();
 	context.subscriptions.push(
@@ -103,6 +172,7 @@ function activate(context) {
 
 function deactivate() {
 	if (current) current.kill("SIGTERM");
+	if (currentPane) execFile(lib.kittenPath(config().kitty), lib.kittenCloseArgs(currentPane.socket, currentPane.id), () => {});
 }
 
 module.exports = { activate, deactivate };

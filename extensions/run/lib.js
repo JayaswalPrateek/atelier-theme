@@ -78,6 +78,69 @@ function kittyArgs(kittyPath, dir, title, script) {
 	];
 }
 
+// ---- tode (terminal-code: VS Code drawn inside a kitty window) ----------------
+// There the editor already lives in kitty, so a run opens as a pane of that same
+// kitty window (or a tab) through kitty's remote control instead of a second,
+// full-screen kitty. That needs kitty's socket: `listen_on unix:kitty` in kitty.conf,
+// which makes kitty listen on $TMPDIR/kitty-<pid>.
+
+// tode installs this extension into every window it opens.
+const TODE_BRIDGE = "tode.tode-bridge";
+
+// atelierRun.tode → how `kitten @ launch` places the run.
+const TODE_PLACEMENTS = {
+	below: ["--type=window", "--location=hsplit"],
+	right: ["--type=window", "--location=vsplit"],
+	tab: ["--type=tab"],
+};
+
+// Sockets of running kitty processes among the names in dir ($TMPDIR).
+function kittySockets(dir, names, alive) {
+	return names
+		.filter(n => /^kitty-\d+$/.test(n) && alive(Number(n.slice("kitty-".length))))
+		.map(n => path.join(dir, n));
+}
+
+// In `kitten @ ls` output, the kitty window showing tode: the focused one if any,
+// else the active one in its tab. tode's fish wrapper sets the user var in_tode;
+// panes tode opens itself run its Electron with .../lib/tode/dist/main.js.
+function todeWindow(osWindows) {
+	const runsTode = w => Boolean(w.user_vars?.in_tode)
+		|| [w.cmdline || [], ...(w.foreground_processes || []).map(p => p.cmdline || [])]
+			.some(argv => argv.some(a => a.includes("/lib/tode/dist/")));
+	const found = [];
+	for (const os of osWindows || []) {
+		for (const tab of os.tabs || []) {
+			for (const w of tab.windows || []) {
+				if (runsTode(w)) found.push({ id: w.id, focused: Boolean(w.is_focused), active: Boolean(w.is_active) });
+			}
+		}
+	}
+	const pick = found.find(w => w.focused) || found.find(w => w.active) || found[0];
+	return pick ? pick.id : null;
+}
+
+// `kitten @` arguments: switch the tode window's tab to the splits layout (only
+// that layout has split locations), open the run, close a previous run.
+function kittenLayoutArgs(socket, windowId) {
+	return ["@", "--to", `unix:${socket}`, "goto-layout", "--match", `window_id:${windowId}`, "splits"];
+}
+
+function kittenLaunchArgs(socket, windowId, placement, dir, title, script) {
+	const where = TODE_PLACEMENTS[placement] || TODE_PLACEMENTS.below;
+	const next = where.includes("--type=tab") ? ["--match", `window_id:${windowId}`] : ["--next-to", `id:${windowId}`, "--bias=50"];
+	return ["@", "--to", `unix:${socket}`, "launch", ...where, ...next, "--cwd", dir, "--title", title, FISH, "--login", "-c", script];
+}
+
+function kittenCloseArgs(socket, windowId) {
+	return ["@", "--to", `unix:${socket}`, "close-window", "--match", `id:${windowId}`, "--ignore-no-match"];
+}
+
+// "/opt/homebrew/bin/kitty" → "/opt/homebrew/bin/kitten" (both ship in kitty.app and Homebrew links both)
+function kittenPath(kittyPath) {
+	return path.join(path.dirname(kittyPath), "kitten");
+}
+
 // "/Applications/Visual Studio Code.app/Contents/Resources/app" → "/Applications/Visual Studio Code.app"
 function appBundleFrom(appRoot) {
 	let dir = appRoot;
@@ -88,4 +151,7 @@ function appBundleFrom(appRoot) {
 	return null;
 }
 
-module.exports = { BUTTON_GAP, TOOLTIPS, DEFAULT_COMMANDS, mergeCommands, fishQuote, commandFor, wrapperScript, kittyArgs, appBundleFrom };
+module.exports = {
+	BUTTON_GAP, TOOLTIPS, DEFAULT_COMMANDS, mergeCommands, fishQuote, commandFor, wrapperScript, kittyArgs, appBundleFrom,
+	TODE_BRIDGE, TODE_PLACEMENTS, kittySockets, todeWindow, kittenLayoutArgs, kittenLaunchArgs, kittenCloseArgs, kittenPath,
+};

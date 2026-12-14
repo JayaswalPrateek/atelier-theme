@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Inside tode (VS Code drawn in a kitty window), a run opens as a half-height pane under the editor, in tode's own kitty window, instead of a new full-screen kitty. `atelierRun.tode` chooses `below` (default), `right`, `tab` or `window`. Needs kitty's `listen_on`; without it, runs fall back to a full-screen window with a warning.
+
 ## 0.1.0
 
 First release.

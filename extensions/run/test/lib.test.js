@@ -128,3 +128,67 @@ test("shortcut scope covers every mapped extension", () => {
 	for (const ext of Object.keys(lib.DEFAULT_COMMANDS)) assert.match(ext, re, ext);
 	assert.doesNotMatch(".h", re);
 });
+
+// ---- tode -------------------------------------------------------------------
+
+test("kittySockets keeps live kitty-<pid> sockets only", () => {
+	const names = ["kitty-101", "kitty-202", "kitty", "kitty-x1", "other-303", "kitty-303.lock"];
+	const got = lib.kittySockets("/T", names, pid => pid === 202);
+	assert.deepEqual(got, ["/T/kitty-202"]);
+});
+
+const lsOf = windows => [{ is_focused: true, tabs: [{ is_focused: true, windows }] }];
+
+test("todeWindow prefers the focused tode window", () => {
+	const ls = lsOf([
+		{ id: 1, is_focused: false, is_active: true, user_vars: { in_tode: "1" } },
+		{ id: 2, is_focused: true, is_active: false, user_vars: { in_tode: "1" } },
+		{ id: 3, is_focused: false, user_vars: {} },
+	]);
+	assert.equal(lib.todeWindow(ls), 2);
+});
+
+test("todeWindow recognises panes tode opened itself, by command line", () => {
+	const ls = lsOf([
+		{ id: 7, cmdline: ["/opt/homebrew/bin/fish"], foreground_processes: [{ cmdline: ["vim"] }] },
+		{ id: 8, cmdline: ["/Users/u/.local/lib/tode/node_modules/x/Electron Helper", "/Users/u/.local/lib/tode/dist/main.js", "--window"] },
+	]);
+	assert.equal(lib.todeWindow(ls), 8);
+	const fg = lsOf([{ id: 9, cmdline: ["fish"], foreground_processes: [{ cmdline: ["node", "/Users/u/.local/lib/tode/dist/main.js"] }] }]);
+	assert.equal(lib.todeWindow(fg), 9);
+});
+
+test("todeWindow is null without tode", () => {
+	assert.equal(lib.todeWindow(lsOf([{ id: 1, cmdline: ["fish"], user_vars: {} }])), null);
+	assert.equal(lib.todeWindow([]), null);
+});
+
+test("kittenLaunchArgs opens a half-height pane under the tode window by default", () => {
+	const a = lib.kittenLaunchArgs("/T/kitty-5", 8, "below", "/src", "Run: a.py", "echo hi");
+	assert.deepEqual(a.slice(0, 4), ["@", "--to", "unix:/T/kitty-5", "launch"]);
+	for (const x of ["--type=window", "--location=hsplit", "--bias=50"]) assert.ok(a.includes(x), x);
+	assert.equal(a[a.indexOf("--next-to") + 1], "id:8");
+	assert.equal(a[a.indexOf("--cwd") + 1], "/src");
+	assert.deepEqual(a.slice(-4), ["/opt/homebrew/bin/fish", "--login", "-c", "echo hi"]);
+	assert.ok(lib.kittenLaunchArgs("/s", 8, "right", "/", "t", "x").includes("--location=vsplit"));
+	assert.ok(lib.kittenLaunchArgs("/s", 8, "bogus", "/", "t", "x").includes("--location=hsplit"));
+});
+
+test("kittenLaunchArgs opens a tab in tode's OS window", () => {
+	const a = lib.kittenLaunchArgs("/s", 8, "tab", "/", "t", "x");
+	assert.ok(a.includes("--type=tab"));
+	assert.equal(a[a.indexOf("--match") + 1], "window_id:8");
+	assert.ok(!a.includes("--next-to"));
+});
+
+test("layout, close and kitten path helpers", () => {
+	assert.deepEqual(lib.kittenLayoutArgs("/s", 8), ["@", "--to", "unix:/s", "goto-layout", "--match", "window_id:8", "splits"]);
+	assert.deepEqual(lib.kittenCloseArgs("/s", "12"), ["@", "--to", "unix:/s", "close-window", "--match", "id:12", "--ignore-no-match"]);
+	assert.equal(lib.kittenPath("/opt/homebrew/bin/kitty"), "/opt/homebrew/bin/kitten");
+});
+
+test("atelierRun.tode setting lists every placement", () => {
+	const prop = require("../package.json").contributes.configuration.properties["atelierRun.tode"];
+	assert.deepEqual(prop.enum, [...Object.keys(lib.TODE_PLACEMENTS), "window"]);
+	assert.equal(prop.default, "below");
+});

@@ -1,8 +1,8 @@
 {
 	"name": "atelier-run",
 	"displayName": "Atelier Run",
-	"description": "Two status bar buttons that run the current C++, Python, JS/TS, Go or Java file in a full-screen kitty window and finish with a detailed execution report.",
-	"version": "0.1.0",
+	"description": "Two status bar buttons that run the current C++, Python, JS/TS, Go or Java file in a full-screen kitty window (or, inside tode, a pane beside the editor) and finish with a detailed execution report.",
+	"version": "0.2.0",
 	"publisher": "jayaswalprateek",
 	"author": {
 		"name": "Prateek Jayaswal"
@@ -68,6 +68,23 @@
 					"type": "string",
 					"default": "/opt/homebrew/bin/kitty",
 					"description": "Path to the kitty executable."
+				},
+				"atelierRun.tode": {
+					"type": "string",
+					"enum": [
+						"below",
+						"right",
+						"tab",
+						"window"
+					],
+					"enumDescriptions": [
+						"A pane in the bottom half of tode's kitty window.",
+						"A pane in the right half of tode's kitty window.",
+						"A new kitty tab next to tode.",
+						"A full-screen kitty window, as in desktop VS Code."
+					],
+					"default": "below",
+					"markdownDescription": "Where a run opens when VS Code runs inside kitty through [tode](https://terminal-code.com). Panes and tabs need kitty's remote control socket: `listen_on unix:kitty` in kitty.conf."
 				},
 				"atelierRun.priority": {
 					"type": "number",
