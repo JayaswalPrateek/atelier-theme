@@ -60,6 +60,6 @@ if git diff --quiet "$BEFORE" HEAD -- "$PREFIX/css.css" "$PREFIX/js.js"; then
 else
     echo "vscode-ui: merged changes to:"
     git --no-pager diff --stat "$BEFORE" HEAD -- "$PREFIX/css.css" "$PREFIX/js.js"
-    echo "vscode-ui: review the new rules against Atelier, then in VS Code run"
-    echo "  'Reload Custom CSS and JS' and restart. Undo with: git -C $REPO reset --hard $BEFORE"
+    echo "vscode-ui: local.vscode-repatch puts them into VS Code by itself; reload its window to see them."
+    echo "  Undo with: git -C $REPO reset --hard $BEFORE"
 fi

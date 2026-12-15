@@ -16,6 +16,8 @@
 //      was started under 3 minutes ago, i.e. by the update itself, it quits
 //      and reopens VS Code so the patches load. Otherwise it posts a
 //      notification instead of interrupting.
+//   5. If VS Code's code changed so much that a patch no longer fits, VS Code is
+//      left as it is and a notification says so, once per VS Code version.
 //
 //   vscode-repatch.js [--dry-run] [--no-restart]
 "use strict";
@@ -34,6 +36,7 @@ const MAIN = path.join(APPDIR, "out/mainImpl.js");
 const PRODUCT = path.join(APPDIR, "product.json");
 const NOSHADOW_MARK = "/*atelier-noshadow*/";
 const RESTART_WINDOW_S = 180;
+const ALERTED = process.env.VSCODE_REPATCH_ALERTED || path.join(os.homedir(), ".local/state/vscode-repatch/alerted");
 
 const DRY = process.argv.includes("--dry-run");
 const NO_RESTART = process.argv.includes("--no-restart");
@@ -115,6 +118,7 @@ async function patchCustomCss() {
         const ind = indicatorJs();
         if (ind) want = want.replace(/(<\/body>)/, ind + "\n</body>");
     }
+    if (!want.includes("VSCODE-CUSTOM-CSS-START")) return "pattern not found";   // no </head> to put it before
     if (want === html) return "ok";
 
     if (fresh) {   // back up the stock file the way the extension does
@@ -161,8 +165,20 @@ function runningMainPid() {
     return null;
 }
 
-function notify(text) {
-    spawnSync("/usr/bin/osascript", ["-e", `display notification ${JSON.stringify(text)} with title "VS Code patched"`]);
+function notify(text, title = "VS Code patched") {
+    spawnSync("/usr/bin/osascript", ["-e", `display notification ${JSON.stringify(text)} with title ${JSON.stringify(title)}`]);
+}
+
+// The job runs every 30 min, so say it once per VS Code version, not every time.
+function alertOnce(what) {
+    if (DRY) return;
+    const version = JSON.parse(fs.readFileSync(path.join(APPDIR, "package.json"), "utf8")).version;
+    const key = `${version} ${what}`;
+    const old = fs.existsSync(ALERTED) ? fs.readFileSync(ALERTED, "utf8") : "";
+    if (old.split("\n").includes(key)) return;
+    fs.mkdirSync(path.dirname(ALERTED), { recursive: true });
+    fs.writeFileSync(ALERTED, `${old}${key}\n`);
+    notify(`VS Code ${version}: ${what}. VS Code itself is fine. Log: ~/Library/Logs/vscode-repatch.log`, "VS Code patch needs a look");
 }
 
 function restartIfJustUpdated() {
@@ -193,8 +209,14 @@ function restartIfJustUpdated() {
     const css = await patchCustomCss();
     const checksum = fixChecksum();
     const border = patchNoBorder();
+    if (css === "pattern not found") alertOnce("the custom CSS/JS couldn't be added");
+    if (border === "pattern not found") alertOnce("the fullscreen border patch no longer fits");
     const updated = [css, border].some((s) => s.includes("after update"));
     const restart = updated ? restartIfJustUpdated() : "not needed";
     const changed = [css, checksum, border].some((s) => s !== "ok") || updated;
     if (changed || DRY) log(JSON.stringify({ dry: DRY, css, checksum, border, restart }));
-})().catch((e) => { log("error:", e.stack || e); process.exitCode = 1; });
+})().catch((e) => {
+    log("error:", e.stack || e);
+    process.exitCode = 1;
+    try { alertOnce("re-applying the patches failed"); } catch { /* mid-update: next run */ }
+});

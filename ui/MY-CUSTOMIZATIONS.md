@@ -208,5 +208,6 @@ harmless codesign line goes to `vscode-repatch.stderr.log`).
 
 **Risk: medium.** The border patch matches the minified
 `setSimpleFullScreen(x){let y=this.win;` shape; if a release changes it, the
-log says `pattern not found` and the outline comes back (nothing breaks).
+log says `pattern not found`, a notification says so once for that VS Code
+version, and the outline comes back (nothing breaks).
 The CSS step depends on the extension's marker format staying the same.
