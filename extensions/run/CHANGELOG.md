@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The fish command `cxx` also works on Linux, for use outside the extension: `leak` uses LeakSanitizer, `prof` keeps debug info in the binary, and clang links thin LTO with lld. Nothing changes on macOS.
+
 ## 0.2.1
 
 - Inside tode, the run's pane no longer has kitty's green border line between it and the editor. The line is hidden while the pane is open, and kitty's configured border colours come back when it closes or is closed mid-run. Other kitty splits keep their borders.

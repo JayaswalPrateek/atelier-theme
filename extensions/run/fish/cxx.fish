@@ -7,7 +7,8 @@
 #            uninitialized locals filled with a 0xAA pattern so they fail loudly
 #   san      dev + AddressSanitizer + UndefinedBehaviorSanitizer, stop at the first error
 #   tsan     ThreadSanitizer, for data races (clang only; can't combine with san)
-#   leak     dev build run under macOS `leaks` (LeakSanitizer doesn't work on macOS)
+#   leak     dev build run under macOS `leaks` (LeakSanitizer doesn't work on macOS);
+#            on Linux: LeakSanitizer
 #   release  -O2, tuned for this CPU, LTO, cheap hardening kept on (bounds checks, fortify, stack protector)
 #   fast     -O3, tuned for this CPU, LTO, no hardening: maximum speed
 #   prof     fast + debug info + frame pointers + .dSYM, for Instruments / xctrace / samply
@@ -88,6 +89,13 @@ function cxx --description 'Build/run C++ with a flag profile: dev san tsan leak
             echo "cxx: compiler must be llvm, apple or gcc" >&2
             return 2
     end
+    # Also runs in the `linux` container machine (see lx). What differs there is under $linux.
+    set -l linux
+    test (uname) = Linux; and set linux 1
+    if test -n "$linux"; and test "$_flag_compiler" = apple
+        echo "cxx: no Apple clang on Linux; use llvm or gcc" >&2
+        return 2
+    end
     if test $family = gcc; and contains -- $profile tsan pgo cov
         echo "cxx: '$profile' needs clang (GCC's ThreadSanitizer and profiling runtimes don't work on macOS)" >&2
         return 2
@@ -120,6 +128,12 @@ function cxx --description 'Build/run C++ with a flag profile: dev san tsan leak
         set stdcheck_fast -D_GLIBCXX_ASSERTIONS
         set lto -flto=auto
     end
+    if test -n "$linux"; and test $family = clang
+        # clang uses GCC's standard library there, and thin LTO needs LLVM's linker
+        set stdcheck_debug -D_GLIBCXX_DEBUG -D_GLIBCXX_DEBUG_PEDANTIC
+        set stdcheck_fast -D_GLIBCXX_ASSERTIONS
+        set -a lto -fuse-ld=lld
+    end
     set -l speed -DNDEBUG -mcpu=native $lto
     set -l harden -D_FORTIFY_SOURCE=3 -fstack-protector-strong -ftrivial-auto-var-init=zero $stdcheck_fast
 
@@ -127,6 +141,7 @@ function cxx --description 'Build/run C++ with a flag profile: dev san tsan leak
     switch $profile
         case dev leak
             set flags $debug $stdcheck_debug
+            test -n "$linux"; and test $profile = leak; and set -a flags -fsanitize=leak
         case san
             set flags $debug $stdcheck_debug -fsanitize=address,undefined -fno-sanitize-recover=all
             test $family = clang; and set -a flags -fsanitize=float-divide-by-zero
@@ -154,7 +169,7 @@ function cxx --description 'Build/run C++ with a flag profile: dev san tsan leak
     set -q _flag_out; and set out $_flag_out
     # LTO puts debug info in a temp object that's deleted after linking; keep it so dsymutil
     # can build a .dSYM and profilers can symbolize.
-    if test $profile = prof; and test $family = clang
+    if test $profile = prof; and test $family = clang; and test -z "$linux"
         set -a flags -Wl,-object_path_lto,$out.lto
     end
 
@@ -242,15 +257,23 @@ function cxx --description 'Build/run C++ with a flag profile: dev san tsan leak
     set -l st 0
     switch $profile
         case prof
-            __cxx_do dsymutil $out
-            set st $status
-            test $dry -eq 1; or echo (set_color green)"cxx: built $out with $out.dSYM"(set_color normal) >&2
+            if test -n "$linux" # debug info is inside the binary
+                test $dry -eq 1; or echo (set_color green)"cxx: built $out"(set_color normal) >&2
+            else
+                __cxx_do dsymutil $out
+                set st $status
+                test $dry -eq 1; or echo (set_color green)"cxx: built $out with $out.dSYM"(set_color normal) >&2
+            end
             if set -q _flag_run
                 __cxx_run $out $runargs
                 set st $status
             end
         case leak
-            __cxx_do env MallocStackLogging=1 leaks --atExit -- $out $runargs
+            if test -n "$linux"
+                __cxx_do $out $runargs
+            else
+                __cxx_do env MallocStackLogging=1 leaks --atExit -- $out $runargs
+            end
             set st $status
         case cov
             set -l raw $dir/$name.profraw
